@@ -267,6 +267,112 @@ html, body {
   font-weight: 600;
 }
 
+/* Time Machine bar */
+.timebar {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elev) 70%, var(--bg));
+}
+
+.timebar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.timebar-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.time-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.time-badge.live {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--up);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.time-badge.archive {
+  background: rgba(251, 146, 60, 0.16);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+}
+
+.time-date {
+  font-size: 0.88rem;
+}
+
+.time-teaser {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.timebar-controls {
+  flex: 1;
+  min-width: 260px;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.time-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.time-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.time-btn.playing {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.time-bound {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.time-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 5px;
+}
+
 /* Main */
 .main-container {
   max-width: 1440px;

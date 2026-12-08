@@ -247,7 +247,11 @@ function renderMatrix(container, days, series, callbacks) {
         .on("click", () => {
           if (pt.score > 0) {
             hideTooltip();
-            callbacks.onInspectCountry(country.iso3);
+            if (callbacks.onInspectCountryAtDay) {
+              callbacks.onInspectCountryAtDay(country.iso3, pt.day);
+            } else {
+              callbacks.onInspectCountry(country.iso3);
+            }
           }
         });
     });

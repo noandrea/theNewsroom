@@ -8,7 +8,7 @@ import json
 import logging
 from calendar import timegm
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
@@ -342,24 +342,41 @@ def export_static_data(
     db: NewsroomDB,
     output_dir: Path | str = Path("www/data"),
     matcher: CountryMatcher | None = None,
+    *,
+    rebuild_archive: bool = False,
+    archive_refresh_days: int = 14,
 ) -> dict[str, object]:
     matcher = matcher or CountryMatcher()
     out = Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    archive_dir = out / "archive"
+    archive_dir.mkdir(parents=True, exist_ok=True)
 
     now_iso = datetime.now(UTC).isoformat()
-    ref_day = db.fetch_latest_article_day() or datetime.now(UTC).date()
+    active_days = db.fetch_active_days()
+    ref_day = active_days[-1] if active_days else datetime.now(UTC).date()
 
-    # Load 60 days of signals so 30d trend comparisons have full prior-period context
-    since_day = ref_day - timedelta(days=60)
-    signals = db.fetch_signals(since_day=since_day)
+    # Determine which daily archive files need (re)generation
+    refresh_cutoff = ref_day - timedelta(days=archive_refresh_days - 1)
+    days_to_export = [
+        d
+        for d in active_days
+        if rebuild_archive or d >= refresh_cutoff or not (archive_dir / f"{d.isoformat()}.json").exists()
+    ]
+
+    # Load enough history for accurate 30d + prior-period trend calculations across all exported days
+    if active_days and (rebuild_archive or any(d < refresh_cutoff for d in days_to_export)):
+        signals = db.fetch_signals(since_day=None)
+    else:
+        since_day = (min(days_to_export) if days_to_export else ref_day) - timedelta(days=60)
+        signals = db.fetch_signals(since_day=since_day)
+
     daily_metrics = compute_daily_metrics(signals)
 
-    def serialize_rankings(window_days: int, use_decay: bool) -> list[dict]:
+    def serialize_rankings(target_day: date, window_days: int, use_decay: bool) -> list[dict]:
         ranked = compute_window_rankings(
             signals,
             daily_metrics,
-            reference_day=ref_day,
+            reference_day=target_day,
             window_days=window_days,
             use_decay=use_decay,
         )
@@ -387,14 +404,104 @@ def export_static_data(
             )
         return items
 
-    rankings_1d = serialize_rankings(1, use_decay=False)
-    rankings_7d = serialize_rankings(7, use_decay=True)
-    rankings_30d = serialize_rankings(30, use_decay=True)
+    def build_network(target_day: date, r7d: list[dict], r30d: list[dict]) -> dict:
+        top_net_isos = {r["iso3"] for r in r7d[:30]}
+        net_window = 7
+        edges = compute_cooccurrence_edges(
+            signals, reference_day=target_day, window_days=7, top_countries=top_net_isos, min_shared=2
+        )
+        if len(edges) < 5:
+            net_window = 30
+            top_net_isos = {r["iso3"] for r in r30d[:30]}
+            edges = compute_cooccurrence_edges(
+                signals, reference_day=target_day, window_days=30, top_countries=top_net_isos, min_shared=1
+            )
+        connected_isos = {e["source"] for e in edges} | {e["target"] for e in edges}
+        rank_lookup = {r["iso3"]: r for r in r7d}
+        nodes = []
+        for iso3 in sorted(connected_isos, key=lambda i: rank_lookup.get(i, {}).get("score", 0), reverse=True):
+            c_info = matcher.countries.get(iso3)
+            r_meta = rank_lookup.get(iso3, {})
+            nodes.append(
+                {
+                    "iso3": iso3,
+                    "name": c_info.name if c_info else iso3,
+                    "continent": c_info.continent if c_info else "Unknown",
+                    "continent_code": c_info.continent_code if c_info else "UN",
+                    "score": r_meta.get("score", 0),
+                    "articles": r_meta.get("articles", 0),
+                }
+            )
+        return {
+            "updated_at": now_iso,
+            "window_days": net_window,
+            "nodes": nodes,
+            "edges": edges[:80],
+        }
+
+    rankings_1d = serialize_rankings(ref_day, 1, use_decay=False)
+    rankings_7d = serialize_rankings(ref_day, 7, use_decay=True)
+    rankings_30d = serialize_rankings(ref_day, 30, use_decay=True)
+
+    # Export per-day Time Machine snapshots (archive/YYYY-MM-DD.json)
+    signals_by_day: dict[date, list] = defaultdict(list)
+    for sig in signals:
+        signals_by_day[sig.article_day].append(sig)
+
+    for day in days_to_export:
+        day_r1 = rankings_1d if day == ref_day else serialize_rankings(day, 1, use_decay=False)
+        day_r7 = rankings_7d if day == ref_day else serialize_rankings(day, 7, use_decay=True)
+        day_r30 = rankings_30d if day == ref_day else serialize_rankings(day, 30, use_decay=True)
+        day_headlines = db.fetch_headlines_for_day(day, limit=500)
+        day_sigs = signals_by_day.get(day, [])
+        day_stats = {
+            "articles": len({s.article_hash for s in day_sigs}),
+            "publishers": len({s.publisher for s in day_sigs if s.publisher}),
+            "countries": len({s.country_iso3 for s in day_sigs}),
+        }
+        snapshot = {
+            "day": day.isoformat(),
+            "updated_at": now_iso,
+            "stats": day_stats,
+            "rankings": {
+                "1d": day_r1,
+                "7d": day_r7,
+                "30d": day_r30,
+            },
+            "headlines": day_headlines,
+            "network": build_network(day, day_r7, day_r30),
+        }
+        (archive_dir / f"{day.isoformat()}.json").write_text(
+            json.dumps(snapshot, separators=(",", ":"), ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    # Build lightweight date index for the UI Time Machine slider
+    top_by_day: dict[date, tuple[str, str, float]] = {}
+    for m in daily_metrics:
+        prev = top_by_day.get(m.day)
+        if prev is None or m.score > prev[2]:
+            c_info = matcher.countries.get(m.iso3)
+            top_by_day[m.day] = (m.iso3, c_info.name if c_info else m.iso3, m.score)
+
+    available_days = []
+    for d in active_days:
+        day_sigs = signals_by_day.get(d, [])
+        top_info = top_by_day.get(d)
+        available_days.append(
+            {
+                "day": d.isoformat(),
+                "articles": len({s.article_hash for s in day_sigs}) if day_sigs else None,
+                "top_iso3": top_info[0] if top_info else None,
+                "top_country": top_info[1] if top_info else None,
+            }
+        )
 
     counts = db.summary_counts()
     summary = {
         "updated_at": now_iso,
         "reference_day": ref_day.isoformat(),
+        "available_days": available_days,
         "stats": counts,
         "scoring_model": {
             "version": "2026.1",
@@ -478,39 +585,8 @@ def export_static_data(
     }
     (out / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Bilateral country co-occurrence network (top 30 countries over 7d, fallback to 30d if sparse)
-    top_net_isos = {r["iso3"] for r in rankings_7d[:30]}
-    edges = compute_cooccurrence_edges(
-        signals, reference_day=ref_day, window_days=7, top_countries=top_net_isos, min_shared=2
-    )
-    if len(edges) < 5:
-        top_net_isos = {r["iso3"] for r in rankings_30d[:30]}
-        edges = compute_cooccurrence_edges(
-            signals, reference_day=ref_day, window_days=30, top_countries=top_net_isos, min_shared=1
-        )
-    connected_isos = {e["source"] for e in edges} | {e["target"] for e in edges}
-    rank_lookup = {r["iso3"]: r for r in rankings_7d}
-    nodes = []
-    for iso3 in sorted(connected_isos, key=lambda i: rank_lookup.get(i, {}).get("score", 0), reverse=True):
-        c_info = matcher.countries.get(iso3)
-        r_meta = rank_lookup.get(iso3, {})
-        nodes.append(
-            {
-                "iso3": iso3,
-                "name": c_info.name if c_info else iso3,
-                "continent": c_info.continent if c_info else "Unknown",
-                "continent_code": c_info.continent_code if c_info else "UN",
-                "score": r_meta.get("score", 0),
-                "articles": r_meta.get("articles", 0),
-            }
-        )
-
-    network = {
-        "updated_at": now_iso,
-        "window_days": 7,
-        "nodes": nodes,
-        "edges": edges[:80],
-    }
+    # Bilateral country co-occurrence network
+    network = build_network(ref_day, rankings_7d, rankings_30d)
     (out / "network.json").write_text(json.dumps(network, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Sources report
@@ -521,17 +597,20 @@ def export_static_data(
     )
 
     log.info(
-        "Exported static JSON to %s (%d countries in 7d, %d headlines, %d network edges)",
+        "Exported static JSON to %s (%d countries in 7d, %d headlines, %d network edges, %d archive snapshots)",
         out,
         len(rankings_7d),
         len(headlines),
-        len(edges),
+        len(network["edges"]),
+        len(days_to_export),
     )
     return {
         "output_dir": str(out),
         "countries_7d": len(rankings_7d),
         "headlines": len(headlines),
-        "edges": len(edges),
+        "edges": len(network["edges"]),
+        "archive_days_written": len(days_to_export),
+        "available_days": len(active_days),
     }
 
 
@@ -568,7 +647,7 @@ def run_full_pipeline(
             )
         )
         analyze_res = analyze_articles(db, matcher=matcher, reanalyze=reanalyze)
-        export_res = export_static_data(db, output_dir=output_dir, matcher=matcher)
+        export_res = export_static_data(db, output_dir=output_dir, matcher=matcher, rebuild_archive=reanalyze)
     return {
         "fetch": fetch_res,
         "extract": extract_res,

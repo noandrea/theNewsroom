@@ -1,15 +1,15 @@
-import { countryColor, escapeHtml, formatRelativeTime } from "../data.js";
+import { countryColor, escapeHtml, formatDayLabel, formatRelativeTime } from "../data.js";
 
 export function renderSpotlight(state, callbacks) {
-  const { data, windowKey, continent, selectedCountry, colorByContinent, searchQuery, intlOnly } = state;
+  const { data, windowKey, continent, selectedCountry, selectedDay, colorByContinent, searchQuery, intlOnly } = state;
   const rawRankings = data.summary.rankings[windowKey] || [];
   const filtered = continent === "ALL"
     ? rawRankings
     : rawRankings.filter((r) => r.continent_code === continent);
 
   renderRainbow(filtered, selectedCountry, colorByContinent, callbacks.onSelectCountry);
-  renderInspector(filtered, rawRankings, selectedCountry);
-  renderHeadlines(data.headlines.items || [], selectedCountry, searchQuery, intlOnly, callbacks.onSelectCountry);
+  renderInspector(filtered, rawRankings, selectedCountry, selectedDay);
+  renderHeadlines(data.headlines.items || [], selectedCountry, selectedDay, searchQuery, intlOnly, callbacks.onSelectCountry);
 }
 
 function renderRainbow(rankings, selectedCountry, byContinent, onSelectCountry) {
@@ -71,17 +71,20 @@ function renderRainbow(rankings, selectedCountry, byContinent, onSelectCountry) 
   });
 }
 
-function renderInspector(filteredRankings, allRankings, selectedCountry) {
+function renderInspector(filteredRankings, allRankings, selectedCountry, selectedDay) {
   const inspector = document.getElementById("country-inspector");
   const heading = document.getElementById("feed-heading");
   const sub = document.getElementById("feed-subheading");
   const clearBtn = document.getElementById("clear-country-btn");
+  const daySuffix = selectedDay ? ` · ${formatDayLabel(selectedDay)}` : "";
 
   if (!selectedCountry) {
     inspector.classList.add("hidden");
     clearBtn.classList.add("hidden");
-    heading.textContent = "Latest Headlines";
-    sub.textContent = "Substantive world stories across all tracked sources";
+    heading.textContent = selectedDay ? `Headlines (${formatDayLabel(selectedDay)})` : "Latest Headlines";
+    sub.textContent = selectedDay
+      ? `Archived stories published on ${formatDayLabel(selectedDay)}`
+      : "Substantive world stories across all tracked sources";
     return;
   }
 
@@ -90,7 +93,7 @@ function renderInspector(filteredRankings, allRankings, selectedCountry) {
     allRankings.find((r) => r.iso3 === selectedCountry);
 
   clearBtn.classList.remove("hidden");
-  heading.textContent = info ? `${info.name} Headlines` : `${selectedCountry} Headlines`;
+  heading.textContent = info ? `${info.name} Headlines${daySuffix}` : `${selectedCountry} Headlines${daySuffix}`;
   sub.textContent = info
     ? `${info.continent} · Ranked #${info.rank} (${info.share_pct.toFixed(1)}% global share)`
     : "Filtered stories";
@@ -121,7 +124,7 @@ function renderInspector(filteredRankings, allRankings, selectedCountry) {
   `;
 }
 
-function renderHeadlines(items, selectedCountry, searchQuery, intlOnly, onSelectCountry) {
+function renderHeadlines(items, selectedCountry, selectedDay, searchQuery, intlOnly, onSelectCountry) {
   const container = document.getElementById("headlines-list");
   const q = (searchQuery || "").trim().toLowerCase();
 
@@ -144,7 +147,10 @@ function renderHeadlines(items, selectedCountry, searchQuery, intlOnly, onSelect
   });
 
   if (!matching.length) {
-    container.innerHTML = `<div class="empty-state">No headlines match the current filters.</div>`;
+    const emptyMsg = selectedDay
+      ? `No stories matching this filter on ${formatDayLabel(selectedDay)}.`
+      : "No headlines match the current filters.";
+    container.innerHTML = `<div class="empty-state">${escapeHtml(emptyMsg)}</div>`;
     return;
   }
 
@@ -161,12 +167,15 @@ function renderHeadlines(items, selectedCountry, searchQuery, intlOnly, onSelect
       const summary = item.summary
         ? `<p class="headline-summary">${escapeHtml(item.summary)}</p>`
         : "";
+      const timeText = selectedDay
+        ? `${item.day}${item.published ? " · " + item.published.slice(11, 16) + "Z" : ""}`
+        : formatRelativeTime(item.published);
 
       return `
         <article class="headline-item">
           <div class="headline-top">
             <span class="headline-source">${escapeHtml(item.source)}</span>
-            <span class="mono">${escapeHtml(formatRelativeTime(item.published))}</span>
+            <span class="mono">${escapeHtml(timeText)}</span>
           </div>
           <a class="headline-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
           ${summary}

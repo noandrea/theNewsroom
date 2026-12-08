@@ -350,32 +350,18 @@ class NewsroomDB:
             return date.fromisoformat(row["max_day"])
         return None
 
-    def fetch_recent_headlines(self, limit: int = 500) -> list[dict]:
+    def fetch_active_days(self) -> list[date]:
         rows = self.conn.execute(
             """
-            SELECT
-                a.hash,
-                a.title,
-                a.url,
-                a.published,
-                a.article_day,
-                a.description,
-                f.name AS source_name,
-                f.publisher,
-                f.region AS feed_region,
-                f.origin_country
-            FROM articles a
-            JOIN feeds f ON f.feed_id = a.feed_id
-            WHERE EXISTS (
-                SELECT 1 FROM article_country ac
-                WHERE ac.article_hash = a.hash AND ac.is_substantive = 1
-            )
-            ORDER BY a.published DESC
-            LIMIT ?
-            """,
-            (limit,),
+            SELECT DISTINCT article_day
+            FROM article_country
+            WHERE is_substantive = 1
+            ORDER BY article_day ASC
+            """
         ).fetchall()
+        return [date.fromisoformat(r["article_day"]) for r in rows]
 
+    def _hydrate_headlines(self, rows: list[sqlite3.Row]) -> list[dict]:
         if not rows:
             return []
 
@@ -424,6 +410,61 @@ class NewsroomDB:
                 }
             )
         return headlines
+
+    def fetch_recent_headlines(self, limit: int = 500) -> list[dict]:
+        rows = self.conn.execute(
+            """
+            SELECT
+                a.hash,
+                a.title,
+                a.url,
+                a.published,
+                a.article_day,
+                a.description,
+                f.name AS source_name,
+                f.publisher,
+                f.region AS feed_region,
+                f.origin_country
+            FROM articles a
+            JOIN feeds f ON f.feed_id = a.feed_id
+            WHERE EXISTS (
+                SELECT 1 FROM article_country ac
+                WHERE ac.article_hash = a.hash AND ac.is_substantive = 1
+            )
+            ORDER BY a.published DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        return self._hydrate_headlines(rows)
+
+    def fetch_headlines_for_day(self, day: date, limit: int = 500) -> list[dict]:
+        rows = self.conn.execute(
+            """
+            SELECT
+                a.hash,
+                a.title,
+                a.url,
+                a.published,
+                a.article_day,
+                a.description,
+                f.name AS source_name,
+                f.publisher,
+                f.region AS feed_region,
+                f.origin_country
+            FROM articles a
+            JOIN feeds f ON f.feed_id = a.feed_id
+            WHERE a.article_day = ?
+              AND EXISTS (
+                SELECT 1 FROM article_country ac
+                WHERE ac.article_hash = a.hash AND ac.is_substantive = 1
+            )
+            ORDER BY a.published DESC
+            LIMIT ?
+            """,
+            (day.isoformat(), limit),
+        ).fetchall()
+        return self._hydrate_headlines(rows)
 
     def fetch_source_stats(self) -> list[dict]:
         rows = self.conn.execute(

@@ -32,6 +32,41 @@ export async function loadAllData() {
   return { summary, headlines, timeline, network, sources };
 }
 
+const archiveCache = new Map();
+
+export async function loadArchiveDay(dayStr) {
+  if (archiveCache.has(dayStr)) {
+    return archiveCache.get(dayStr);
+  }
+  const base = getDataBaseUrl();
+  const snapshot = await fetchJson(`${base}/archive/${encodeURIComponent(dayStr)}.json`);
+  archiveCache.set(dayStr, snapshot);
+  return snapshot;
+}
+
+export function formatDayLabel(dayStr) {
+  if (!dayStr) return "—";
+  const dt = new Date(`${dayStr}T12:00:00Z`);
+  if (Number.isNaN(dt.getTime())) return dayStr;
+  return dt.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function formatShortDay(dayStr) {
+  if (!dayStr) return "";
+  const dt = new Date(`${dayStr}T12:00:00Z`);
+  if (Number.isNaN(dt.getTime())) return dayStr;
+  return dt.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export const CONTINENT_COLORS = {
   EU: "#38bdf8",
   AS: "#fb923c",

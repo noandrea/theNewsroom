@@ -77,6 +77,27 @@
     </div>
   </section>
 
+  <section class="timebar hidden" id="timebar" aria-label="Time Machine">
+    <div class="timebar-inner">
+      <div class="timebar-status">
+        <span class="time-badge live" id="time-badge">LIVE</span>
+        <strong class="time-date mono" id="time-date-label">—</strong>
+        <span class="time-teaser" id="time-teaser"></span>
+      </div>
+
+      <div class="timebar-controls">
+        <button id="time-prev" class="time-btn" title="Previous day" aria-label="Previous day">◀</button>
+        <button id="time-play" class="time-btn" title="Play timeline animation" aria-label="Play or pause">▶</button>
+        <span class="time-bound mono" id="time-min-label"></span>
+        <input type="range" id="time-slider" class="time-slider" min="0" max="0" value="0" step="1" aria-label="Select historical date" />
+        <span class="time-bound mono" id="time-max-label"></span>
+        <button id="time-next" class="time-btn" title="Next day" aria-label="Next day">▶</button>
+      </div>
+
+      <button id="time-live-btn" class="ghost-btn hidden">Back to Live</button>
+    </div>
+  </section>
+
   <main class="main-container">
     <div id="loading-banner" class="loading-banner">Loading global news spotlight…</div>
     <div id="error-banner" class="error-banner hidden"></div>

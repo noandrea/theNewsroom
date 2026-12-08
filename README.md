@@ -64,7 +64,7 @@ All commands accept `--db <path>` (default: `newsroom.db`) and `--debug`.
 | `thenewsroom fetch [--max-entries 30] [--max-age-days 14] [--force]` | Concurrently fetch new entries from active feeds (ETag / `Last-Modified` aware, strips tracking query params) |
 | `thenewsroom extract [--limit N] [--rss-only]` | Concurrently extract article text with `trafilatura`, falling back gracefully to cleaned RSS summaries on paywalls/blocks |
 | `thenewsroom analyze [--reanalyze]` | Match countries against titles and bodies and write per-country relevance metrics (`--reanalyze` re-scores all stored articles) |
-| `thenewsroom export [-o www/data]` | Generate static JSON datasets (`summary.json`, `headlines.json`, `timeline.json`, `network.json`, `sources.json`) |
+| `thenewsroom export [-o www/data] [--rebuild-archive]` | Generate static JSON datasets plus per-day `archive/YYYY-MM-DD.json` Time Machine snapshots |
 | `thenewsroom run` | Execute the full pipeline end-to-end (`import → fetch → extract → analyze → export`) |
 | `thenewsroom stats` | Print database counts and the current 7-day Top 15 Spotlight ranking |
 | `thenewsroom serve [--dir www] [--host 127.0.0.1] [--port 8080]` | Start a local static HTTP server for the web UI |
@@ -156,11 +156,12 @@ $$\text{score}(c, d) = \ln(1 + A_{c,d}) \cdot \bigl(1 + \ln(1 + S_{c,d})\bigr) \
 
 ## Web UI & Static Hosting
 
-The frontend in `www/` provides five interactive views with dark/light theme support, `24h` / `7d` / `30d` window toggles, and continent filtering:
+The frontend in `www/` provides five interactive views with dark/light theme support, `24h` / `7d` / `30d` window toggles, continent filtering, and a **Time Machine** date slider:
 
+- **Time Machine Slider**: Scrub backward/forward across any archived day, click **Play** to animate the World Map or Spotlight Spectrum day by day, click any archived headline to open its original URL, or share a direct link via `?date=YYYY-MM-DD`.
 1. **Spotlight**: Modernized *Rainbow Spectrum* proportional bars (rainbow or continent-colored) paired with a searchable Live Headlines panel, country inspector card, and cross-border-only filter.
 2. **World Map**: Interactive D3 v7 Natural Earth choropleth (`world-atlas@2` joined by exact ISO numeric code) with zoom/pan, rich hover tooltips, and click-to-inspect.
-3. **Timeline**: Toggle between a 30-day **Streamgraph** and a **Country × Day Heatmap Matrix**.
+3. **Timeline**: Toggle between a 30-day **Streamgraph** and a **Country × Day Heatmap Matrix** (click any cell to jump the Time Machine to that country and day).
 4. **Relations**: Interactive D3 v7 **Co-occurrence Chord** diagram and top bilateral country pairs.
 5. **Sources & Math**: Live feed roster health table and scoring methodology breakdown.
 
@@ -190,6 +191,7 @@ Refresh every 4 hours on a server:
 | `timeline.json` | Daily scores, article counts, and publisher counts for top countries and continents over the last 30 days |
 | `network.json` | Top co-occurring country nodes and bilateral shared-story edges with Jaccard strength |
 | `sources.json` | Per-feed health status, HTTP codes, article totals, full-text extraction counts, and countries covered |
+| `archive/YYYY-MM-DD.json` | Per-day Time Machine snapshot (`1d`/`7d`/`30d` rankings as of that date, clickable headlines with URLs, and co-occurrence network) |
 
 ---
 

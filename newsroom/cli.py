@@ -79,10 +79,11 @@ def cmd_analyze(args: argparse.Namespace) -> None:
 
 def cmd_export(args: argparse.Namespace) -> None:
     with NewsroomDB(args.db) as db:
-        res = export_static_data(db, output_dir=args.output)
+        res = export_static_data(db, output_dir=args.output, rebuild_archive=args.rebuild_archive)
     print(
         f"Exported to {res['output_dir']} "
-        f"({res['countries_7d']} ranked countries, {res['headlines']} headlines, {res['edges']} edges)"
+        f"({res['countries_7d']} ranked countries, {res['headlines']} headlines, "
+        f"{res['edges']} edges, {res['archive_days_written']}/{res['available_days']} archive days)"
     )
 
 
@@ -174,6 +175,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_export = sub.add_parser("export", help="Export static JSON datasets to www/data")
     p_export.add_argument("-o", "--output", default="www/data", help="Output directory")
+    p_export.add_argument(
+        "--rebuild-archive",
+        action="store_true",
+        help="Regenerate all historical archive/YYYY-MM-DD.json snapshots",
+    )
     p_export.set_defaults(func=cmd_export)
 
     p_run = sub.add_parser("run", help="Run full pipeline: import -> fetch -> extract -> analyze -> export")
