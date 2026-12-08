@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="globe">
+      <circle cx="32" cy="33" r="20.5" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded dark editorial tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Globe base -->
+  <circle cx="32" cy="33" r="20.5" fill="#131f38" />
+
+  <!-- Rainbow Spotlight bars clipped inside the globe -->
+  <g clip-path="url(#globe)">
+    <rect x="10" y="15.5" width="44" height="7" rx="3.5" fill="#c084fc" />
+    <rect x="10" y="25" width="38" height="7" rx="3.5" fill="#38bdf8" />
+    <rect x="10" y="34.5" width="31" height="7" rx="3.5" fill="#34d399" />
+    <rect x="10" y="44" width="24" height="6.5" rx="3.25" fill="#fb923c" />
+    <!-- Subtle meridian arc for instant globe silhouette -->
+    <ellipse cx="32" cy="33" rx="10.5" ry="20.5" fill="none" stroke="#0b0e14" stroke-opacity="0.38" stroke-width="2" />
+    <ellipse cx="32" cy="33" rx="10.5" ry="20.5" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+  </g>
+
+  <!-- Crisp globe rim -->
+  <circle cx="32" cy="33" r="20.5" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="1.6" />
+
+  <!-- Live spotlight beacon -->
+  <circle cx="48.5" cy="15.5" r="7" fill="#38bdf8" fill-opacity="0.28" />
+  <circle cx="48.5" cy="15.5" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6" />
+</svg>
