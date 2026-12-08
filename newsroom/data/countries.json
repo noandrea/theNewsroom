@@ -1,0 +1,3583 @@
+{
+  "countries": [
+    {
+      "iso3": "AFG",
+      "iso2": "AF",
+      "name": "Afghanistan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Kabul",
+      "keywords": [
+        "Afghanistan",
+        "Kabul",
+        "Afghan",
+        "Afghans",
+        "Taliban"
+      ],
+      "iso_numeric": "004"
+    },
+    {
+      "iso3": "ALB",
+      "iso2": "AL",
+      "name": "Albania",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Tirana",
+      "keywords": [
+        "Albania",
+        "Tirana",
+        "Albanian",
+        "Albanians"
+      ],
+      "iso_numeric": "008"
+    },
+    {
+      "iso3": "DZA",
+      "iso2": "DZ",
+      "name": "Algeria",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Algiers",
+      "keywords": [
+        "Algeria",
+        "Algiers",
+        "Algerian",
+        "Algerians"
+      ],
+      "iso_numeric": "012"
+    },
+    {
+      "iso3": "ASM",
+      "iso2": "AS",
+      "name": "American Samoa",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Pago Pago",
+      "keywords": [
+        "American Samoa",
+        "Pago Pago"
+      ],
+      "iso_numeric": "016"
+    },
+    {
+      "iso3": "AND",
+      "iso2": "AD",
+      "name": "Andorra",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Andorra la Vella",
+      "keywords": [
+        "Andorra",
+        "Andorra la Vella"
+      ],
+      "iso_numeric": "020"
+    },
+    {
+      "iso3": "AGO",
+      "iso2": "AO",
+      "name": "Angola",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Luanda",
+      "keywords": [
+        "Angola",
+        "Luanda",
+        "Angolan"
+      ],
+      "iso_numeric": "024"
+    },
+    {
+      "iso3": "AIA",
+      "iso2": "AI",
+      "name": "Anguilla",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "The Valley",
+      "keywords": [
+        "Anguilla"
+      ],
+      "iso_numeric": "660"
+    },
+    {
+      "iso3": "ATA",
+      "iso2": "AQ",
+      "name": "Antarctica",
+      "continent_code": "AN",
+      "continent": "Antarctica",
+      "capital": "",
+      "keywords": [
+        "Antarctica"
+      ],
+      "iso_numeric": "010"
+    },
+    {
+      "iso3": "ATG",
+      "iso2": "AG",
+      "name": "Antigua and Barbuda",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "St. John's",
+      "keywords": [
+        "Antigua and Barbuda"
+      ],
+      "iso_numeric": "028"
+    },
+    {
+      "iso3": "ARG",
+      "iso2": "AR",
+      "name": "Argentina",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Buenos Aires",
+      "keywords": [
+        "Argentina",
+        "Buenos Aires",
+        "Argentine",
+        "Argentines",
+        "Argentinian"
+      ],
+      "iso_numeric": "032"
+    },
+    {
+      "iso3": "ARM",
+      "iso2": "AM",
+      "name": "Armenia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Yerevan",
+      "keywords": [
+        "Armenia",
+        "Yerevan",
+        "Armenian",
+        "Armenians"
+      ],
+      "iso_numeric": "051"
+    },
+    {
+      "iso3": "ABW",
+      "iso2": "AW",
+      "name": "Aruba",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Oranjestad",
+      "keywords": [
+        "Aruba"
+      ],
+      "iso_numeric": "533"
+    },
+    {
+      "iso3": "AUS",
+      "iso2": "AU",
+      "name": "Australia",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Canberra",
+      "keywords": [
+        "Australia",
+        "Canberra",
+        "Australian",
+        "Australians",
+        "Sydney",
+        "Melbourne"
+      ],
+      "iso_numeric": "036"
+    },
+    {
+      "iso3": "AUT",
+      "iso2": "AT",
+      "name": "Austria",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Vienna",
+      "keywords": [
+        "Austria",
+        "Vienna",
+        "Austrian",
+        "Austrians"
+      ],
+      "iso_numeric": "040"
+    },
+    {
+      "iso3": "AZE",
+      "iso2": "AZ",
+      "name": "Azerbaijan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Baku",
+      "keywords": [
+        "Azerbaijan",
+        "Baku",
+        "Azerbaijani",
+        "Azerbaijanis"
+      ],
+      "iso_numeric": "031"
+    },
+    {
+      "iso3": "BHS",
+      "iso2": "BS",
+      "name": "Bahamas",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Nassau",
+      "keywords": [
+        "Bahamas",
+        "Nassau"
+      ],
+      "iso_numeric": "044"
+    },
+    {
+      "iso3": "BHR",
+      "iso2": "BH",
+      "name": "Bahrain",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Manama",
+      "keywords": [
+        "Bahrain",
+        "Manama",
+        "Bahraini"
+      ],
+      "iso_numeric": "048"
+    },
+    {
+      "iso3": "BGD",
+      "iso2": "BD",
+      "name": "Bangladesh",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Dhaka",
+      "keywords": [
+        "Bangladesh",
+        "Dhaka",
+        "Bangladeshi",
+        "Bangladeshis"
+      ],
+      "iso_numeric": "050"
+    },
+    {
+      "iso3": "BRB",
+      "iso2": "BB",
+      "name": "Barbados",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Bridgetown",
+      "keywords": [
+        "Barbados"
+      ],
+      "iso_numeric": "052"
+    },
+    {
+      "iso3": "BLR",
+      "iso2": "BY",
+      "name": "Belarus",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Minsk",
+      "keywords": [
+        "Belarus",
+        "Minsk",
+        "Belarusian",
+        "Belarusians"
+      ],
+      "iso_numeric": "112"
+    },
+    {
+      "iso3": "BEL",
+      "iso2": "BE",
+      "name": "Belgium",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Brussels",
+      "keywords": [
+        "Belgium",
+        "Belgian",
+        "Belgians"
+      ],
+      "iso_numeric": "056"
+    },
+    {
+      "iso3": "BLZ",
+      "iso2": "BZ",
+      "name": "Belize",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Belmopan",
+      "keywords": [
+        "Belize",
+        "Belmopan"
+      ],
+      "iso_numeric": "084"
+    },
+    {
+      "iso3": "BEN",
+      "iso2": "BJ",
+      "name": "Benin",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Porto-Novo",
+      "keywords": [
+        "Benin"
+      ],
+      "iso_numeric": "204"
+    },
+    {
+      "iso3": "BMU",
+      "iso2": "BM",
+      "name": "Bermuda",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Hamilton",
+      "keywords": [
+        "Bermuda"
+      ],
+      "iso_numeric": "060"
+    },
+    {
+      "iso3": "BTN",
+      "iso2": "BT",
+      "name": "Bhutan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Thimphu",
+      "keywords": [
+        "Bhutan",
+        "Thimphu"
+      ],
+      "iso_numeric": "064"
+    },
+    {
+      "iso3": "BOL",
+      "iso2": "BO",
+      "name": "Bolivia",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Sucre",
+      "keywords": [
+        "Bolivia",
+        "Bolivian",
+        "Bolivians",
+        "La Paz"
+      ],
+      "iso_numeric": "068"
+    },
+    {
+      "iso3": "BES",
+      "iso2": "BQ",
+      "name": "Bonaire",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "",
+      "keywords": [
+        "Bonaire"
+      ],
+      "iso_numeric": "535"
+    },
+    {
+      "iso3": "BIH",
+      "iso2": "BA",
+      "name": "Bosnia and Herzegovina",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Sarajevo",
+      "keywords": [
+        "Bosnia and Herzegovina",
+        "Sarajevo",
+        "Bosnia",
+        "Bosnian",
+        "Bosnians"
+      ],
+      "iso_numeric": "070"
+    },
+    {
+      "iso3": "BWA",
+      "iso2": "BW",
+      "name": "Botswana",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Gaborone",
+      "keywords": [
+        "Botswana",
+        "Gaborone"
+      ],
+      "iso_numeric": "072"
+    },
+    {
+      "iso3": "BVT",
+      "iso2": "BV",
+      "name": "Bouvet Island",
+      "continent_code": "AN",
+      "continent": "Antarctica",
+      "capital": "",
+      "keywords": [
+        "Bouvet Island"
+      ],
+      "iso_numeric": "074"
+    },
+    {
+      "iso3": "BRA",
+      "iso2": "BR",
+      "name": "Brazil",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Brasília",
+      "keywords": [
+        "Brazil",
+        "Brasília",
+        "Brazilian",
+        "Brazilians",
+        "Brasilia",
+        "São Paulo",
+        "Sao Paulo",
+        "Rio de Janeiro"
+      ],
+      "iso_numeric": "076"
+    },
+    {
+      "iso3": "IOT",
+      "iso2": "IO",
+      "name": "British Indian Ocean Territory",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "",
+      "keywords": [
+        "British Indian Ocean Territory"
+      ],
+      "iso_numeric": "086"
+    },
+    {
+      "iso3": "VGB",
+      "iso2": "VG",
+      "name": "British Virgin Islands",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Road Town",
+      "keywords": [
+        "British Virgin Islands"
+      ],
+      "iso_numeric": "092"
+    },
+    {
+      "iso3": "BRN",
+      "iso2": "BN",
+      "name": "Brunei",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Bandar Seri Begawan",
+      "keywords": [
+        "Brunei",
+        "Bandar Seri Begawan"
+      ],
+      "iso_numeric": "096"
+    },
+    {
+      "iso3": "BGR",
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Sofia",
+      "keywords": [
+        "Bulgaria",
+        "Sofia",
+        "Bulgarian",
+        "Bulgarians"
+      ],
+      "iso_numeric": "100"
+    },
+    {
+      "iso3": "BFA",
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Ouagadougou",
+      "keywords": [
+        "Burkina Faso",
+        "Ouagadougou",
+        "Burkinabe"
+      ],
+      "iso_numeric": "854"
+    },
+    {
+      "iso3": "BDI",
+      "iso2": "BI",
+      "name": "Burundi",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Gitega",
+      "keywords": [
+        "Burundi",
+        "Gitega"
+      ],
+      "iso_numeric": "108"
+    },
+    {
+      "iso3": "CPV",
+      "iso2": "CV",
+      "name": "Cabo Verde",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Praia",
+      "keywords": [
+        "Cabo Verde",
+        "Praia",
+        "Cape Verde"
+      ],
+      "iso_numeric": "132"
+    },
+    {
+      "iso3": "KHM",
+      "iso2": "KH",
+      "name": "Cambodia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Phnom Penh",
+      "keywords": [
+        "Cambodia",
+        "Phnom Penh",
+        "Cambodian",
+        "Cambodians"
+      ],
+      "iso_numeric": "116"
+    },
+    {
+      "iso3": "CMR",
+      "iso2": "CM",
+      "name": "Cameroon",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Yaoundé",
+      "keywords": [
+        "Cameroon",
+        "Yaoundé",
+        "Cameroonian",
+        "Yaounde"
+      ],
+      "iso_numeric": "120"
+    },
+    {
+      "iso3": "CAN",
+      "iso2": "CA",
+      "name": "Canada",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Ottawa",
+      "keywords": [
+        "Canada",
+        "Ottawa",
+        "Canadian",
+        "Canadians",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ],
+      "iso_numeric": "124"
+    },
+    {
+      "iso3": "CYM",
+      "iso2": "KY",
+      "name": "Cayman Islands",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "George Town",
+      "keywords": [
+        "Cayman Islands"
+      ],
+      "iso_numeric": "136"
+    },
+    {
+      "iso3": "CAF",
+      "iso2": "CF",
+      "name": "Central African Republic",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Bangui",
+      "keywords": [
+        "Central African Republic",
+        "Bangui"
+      ],
+      "iso_numeric": "140"
+    },
+    {
+      "iso3": "TCD",
+      "iso2": "TD",
+      "name": "Chad",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "N'Djamena",
+      "keywords": [
+        "Chad",
+        "N'Djamena"
+      ],
+      "iso_numeric": "148"
+    },
+    {
+      "iso3": "CHL",
+      "iso2": "CL",
+      "name": "Chile",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Santiago",
+      "keywords": [
+        "Chile",
+        "Santiago",
+        "Chilean",
+        "Chileans"
+      ],
+      "iso_numeric": "152"
+    },
+    {
+      "iso3": "CHN",
+      "iso2": "CN",
+      "name": "China",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Beijing",
+      "keywords": [
+        "China",
+        "Beijing",
+        "Chinese",
+        "Shanghai",
+        "PRC"
+      ],
+      "iso_numeric": "156"
+    },
+    {
+      "iso3": "CXR",
+      "iso2": "CX",
+      "name": "Christmas Island",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "The Settlement",
+      "keywords": [
+        "Christmas Island"
+      ],
+      "iso_numeric": "162"
+    },
+    {
+      "iso3": "CCK",
+      "iso2": "CC",
+      "name": "Cocos Islands",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "West Island",
+      "keywords": [
+        "Cocos Islands"
+      ],
+      "iso_numeric": "166"
+    },
+    {
+      "iso3": "COL",
+      "iso2": "CO",
+      "name": "Colombia",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Bogotá",
+      "keywords": [
+        "Colombia",
+        "Bogotá",
+        "Colombian",
+        "Colombians",
+        "Bogota",
+        "Medellín",
+        "Medellin"
+      ],
+      "iso_numeric": "170"
+    },
+    {
+      "iso3": "COM",
+      "iso2": "KM",
+      "name": "Comoros",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Moroni",
+      "keywords": [
+        "Comoros",
+        "Moroni"
+      ],
+      "iso_numeric": "174"
+    },
+    {
+      "iso3": "COK",
+      "iso2": "CK",
+      "name": "Cook Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Avarua",
+      "keywords": [
+        "Cook Islands"
+      ],
+      "iso_numeric": "184"
+    },
+    {
+      "iso3": "CRI",
+      "iso2": "CR",
+      "name": "Costa Rica",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "San José",
+      "keywords": [
+        "Costa Rica",
+        "Costa Rican",
+        "Costa Ricans"
+      ],
+      "iso_numeric": "188"
+    },
+    {
+      "iso3": "HRV",
+      "iso2": "HR",
+      "name": "Croatia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Zagreb",
+      "keywords": [
+        "Croatia",
+        "Zagreb",
+        "Croatian",
+        "Croats"
+      ],
+      "iso_numeric": "191"
+    },
+    {
+      "iso3": "CUB",
+      "iso2": "CU",
+      "name": "Cuba",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Havana",
+      "keywords": [
+        "Cuba",
+        "Havana",
+        "Cuban",
+        "Cubans"
+      ],
+      "iso_numeric": "192"
+    },
+    {
+      "iso3": "CUW",
+      "iso2": "CW",
+      "name": "Curaçao",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Willemstad",
+      "keywords": [
+        "Curaçao"
+      ],
+      "iso_numeric": "531"
+    },
+    {
+      "iso3": "CYP",
+      "iso2": "CY",
+      "name": "Cyprus",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Nicosia",
+      "keywords": [
+        "Cyprus",
+        "Nicosia",
+        "Cypriot",
+        "Cypriots"
+      ],
+      "iso_numeric": "196"
+    },
+    {
+      "iso3": "CZE",
+      "iso2": "CZ",
+      "name": "Czechia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Prague",
+      "keywords": [
+        "Czechia",
+        "Prague",
+        "Czech Republic",
+        "Czech",
+        "Czechs"
+      ],
+      "iso_numeric": "203"
+    },
+    {
+      "iso3": "COD",
+      "iso2": "CD",
+      "name": "Democratic Republic of the Congo",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Kinshasa",
+      "keywords": [
+        "Democratic Republic of the Congo",
+        "Kinshasa",
+        "DR Congo",
+        "DRC",
+        "Congolese"
+      ],
+      "iso_numeric": "180"
+    },
+    {
+      "iso3": "DNK",
+      "iso2": "DK",
+      "name": "Denmark",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Copenhagen",
+      "keywords": [
+        "Denmark",
+        "Copenhagen",
+        "Danish",
+        "Danes"
+      ],
+      "iso_numeric": "208"
+    },
+    {
+      "iso3": "DJI",
+      "iso2": "DJ",
+      "name": "Djibouti",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Djibouti",
+      "keywords": [
+        "Djibouti"
+      ],
+      "iso_numeric": "262"
+    },
+    {
+      "iso3": "DMA",
+      "iso2": "DM",
+      "name": "Dominica",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Roseau",
+      "keywords": [
+        "Dominica"
+      ],
+      "iso_numeric": "212"
+    },
+    {
+      "iso3": "DOM",
+      "iso2": "DO",
+      "name": "Dominican Republic",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Santo Domingo",
+      "keywords": [
+        "Dominican Republic",
+        "Santo Domingo",
+        "Dominican"
+      ],
+      "iso_numeric": "214"
+    },
+    {
+      "iso3": "ECU",
+      "iso2": "EC",
+      "name": "Ecuador",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Quito",
+      "keywords": [
+        "Ecuador",
+        "Quito",
+        "Ecuadorian",
+        "Ecuadorians",
+        "Guayaquil"
+      ],
+      "iso_numeric": "218"
+    },
+    {
+      "iso3": "EGY",
+      "iso2": "EG",
+      "name": "Egypt",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Cairo",
+      "keywords": [
+        "Egypt",
+        "Cairo",
+        "Egyptian",
+        "Egyptians"
+      ],
+      "iso_numeric": "818"
+    },
+    {
+      "iso3": "SLV",
+      "iso2": "SV",
+      "name": "El Salvador",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "San Salvador",
+      "keywords": [
+        "El Salvador",
+        "San Salvador",
+        "Salvadoran"
+      ],
+      "iso_numeric": "222"
+    },
+    {
+      "iso3": "GNQ",
+      "iso2": "GQ",
+      "name": "Equatorial Guinea",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Malabo",
+      "keywords": [
+        "Equatorial Guinea",
+        "Malabo"
+      ],
+      "iso_numeric": "226"
+    },
+    {
+      "iso3": "ERI",
+      "iso2": "ER",
+      "name": "Eritrea",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Asmara",
+      "keywords": [
+        "Eritrea",
+        "Asmara"
+      ],
+      "iso_numeric": "232"
+    },
+    {
+      "iso3": "EST",
+      "iso2": "EE",
+      "name": "Estonia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Tallinn",
+      "keywords": [
+        "Estonia",
+        "Tallinn",
+        "Estonian",
+        "Estonians"
+      ],
+      "iso_numeric": "233"
+    },
+    {
+      "iso3": "SWZ",
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Mbabane",
+      "keywords": [
+        "Eswatini",
+        "Mbabane",
+        "Swaziland"
+      ],
+      "iso_numeric": "748"
+    },
+    {
+      "iso3": "ETH",
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Addis Ababa",
+      "keywords": [
+        "Ethiopia",
+        "Addis Ababa",
+        "Ethiopian",
+        "Ethiopians"
+      ],
+      "iso_numeric": "231"
+    },
+    {
+      "iso3": "FLK",
+      "iso2": "FK",
+      "name": "Falkland Islands",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Stanley",
+      "keywords": [
+        "Falkland Islands"
+      ],
+      "iso_numeric": "238"
+    },
+    {
+      "iso3": "FRO",
+      "iso2": "FO",
+      "name": "Faroe Islands",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Tórshavn",
+      "keywords": [
+        "Faroe Islands"
+      ],
+      "iso_numeric": "234"
+    },
+    {
+      "iso3": "FJI",
+      "iso2": "FJ",
+      "name": "Fiji",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Suva",
+      "keywords": [
+        "Fiji",
+        "Suva",
+        "Fijian"
+      ],
+      "iso_numeric": "242"
+    },
+    {
+      "iso3": "FIN",
+      "iso2": "FI",
+      "name": "Finland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Helsinki",
+      "keywords": [
+        "Finland",
+        "Helsinki",
+        "Finnish",
+        "Finns"
+      ],
+      "iso_numeric": "246"
+    },
+    {
+      "iso3": "FRA",
+      "iso2": "FR",
+      "name": "France",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Paris",
+      "keywords": [
+        "France",
+        "Paris",
+        "French",
+        "Élysée",
+        "Elysee",
+        "Marseille"
+      ],
+      "iso_numeric": "250"
+    },
+    {
+      "iso3": "GUF",
+      "iso2": "GF",
+      "name": "French Guiana",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Cayenne",
+      "keywords": [
+        "French Guiana"
+      ],
+      "iso_numeric": "254"
+    },
+    {
+      "iso3": "PYF",
+      "iso2": "PF",
+      "name": "French Polynesia",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Papeete",
+      "keywords": [
+        "French Polynesia"
+      ],
+      "iso_numeric": "258"
+    },
+    {
+      "iso3": "ATF",
+      "iso2": "TF",
+      "name": "French Southern Territories",
+      "continent_code": "AN",
+      "continent": "Antarctica",
+      "capital": "Port-aux-Français",
+      "keywords": [
+        "French Southern Territories"
+      ],
+      "iso_numeric": "260"
+    },
+    {
+      "iso3": "GAB",
+      "iso2": "GA",
+      "name": "Gabon",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Libreville",
+      "keywords": [
+        "Gabon",
+        "Libreville"
+      ],
+      "iso_numeric": "266"
+    },
+    {
+      "iso3": "GMB",
+      "iso2": "GM",
+      "name": "Gambia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Banjul",
+      "keywords": [
+        "Gambia",
+        "Banjul"
+      ],
+      "iso_numeric": "270"
+    },
+    {
+      "iso3": "GEO",
+      "iso2": "GE",
+      "name": "Georgia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Tbilisi",
+      "keywords": [
+        "Georgia",
+        "Tbilisi",
+        "Georgian",
+        "Georgians"
+      ],
+      "iso_numeric": "268"
+    },
+    {
+      "iso3": "DEU",
+      "iso2": "DE",
+      "name": "Germany",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Berlin",
+      "keywords": [
+        "Germany",
+        "Berlin",
+        "German",
+        "Germans",
+        "Munich",
+        "Frankfurt"
+      ],
+      "iso_numeric": "276"
+    },
+    {
+      "iso3": "GHA",
+      "iso2": "GH",
+      "name": "Ghana",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Accra",
+      "keywords": [
+        "Ghana",
+        "Accra",
+        "Ghanaian",
+        "Ghanaians"
+      ],
+      "iso_numeric": "288"
+    },
+    {
+      "iso3": "GIB",
+      "iso2": "GI",
+      "name": "Gibraltar",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Gibraltar",
+      "keywords": [
+        "Gibraltar"
+      ],
+      "iso_numeric": "292"
+    },
+    {
+      "iso3": "GRC",
+      "iso2": "GR",
+      "name": "Greece",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Athens",
+      "keywords": [
+        "Greece",
+        "Athens",
+        "Greek",
+        "Greeks"
+      ],
+      "iso_numeric": "300"
+    },
+    {
+      "iso3": "GRL",
+      "iso2": "GL",
+      "name": "Greenland",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Nuuk",
+      "keywords": [
+        "Greenland",
+        "Nuuk",
+        "Greenlandic"
+      ],
+      "iso_numeric": "304"
+    },
+    {
+      "iso3": "GRD",
+      "iso2": "GD",
+      "name": "Grenada",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "St. George's",
+      "keywords": [
+        "Grenada"
+      ],
+      "iso_numeric": "308"
+    },
+    {
+      "iso3": "GLP",
+      "iso2": "GP",
+      "name": "Guadeloupe",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Basse-Terre",
+      "keywords": [
+        "Guadeloupe"
+      ],
+      "iso_numeric": "312"
+    },
+    {
+      "iso3": "GUM",
+      "iso2": "GU",
+      "name": "Guam",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Hagåtña",
+      "keywords": [
+        "Guam"
+      ],
+      "iso_numeric": "316"
+    },
+    {
+      "iso3": "GTM",
+      "iso2": "GT",
+      "name": "Guatemala",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Guatemala City",
+      "keywords": [
+        "Guatemala",
+        "Guatemalan",
+        "Guatemala City"
+      ],
+      "iso_numeric": "320"
+    },
+    {
+      "iso3": "GGY",
+      "iso2": "GG",
+      "name": "Guernsey",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "St Peter Port",
+      "keywords": [
+        "Guernsey"
+      ],
+      "iso_numeric": "831"
+    },
+    {
+      "iso3": "GIN",
+      "iso2": "GN",
+      "name": "Guinea",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Conakry",
+      "keywords": [
+        "Guinea",
+        "Conakry"
+      ],
+      "iso_numeric": "324"
+    },
+    {
+      "iso3": "GNB",
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Bissau",
+      "keywords": [
+        "Guinea-Bissau",
+        "Bissau"
+      ],
+      "iso_numeric": "624"
+    },
+    {
+      "iso3": "GUY",
+      "iso2": "GY",
+      "name": "Guyana",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Georgetown",
+      "keywords": [
+        "Guyana"
+      ],
+      "iso_numeric": "328"
+    },
+    {
+      "iso3": "HTI",
+      "iso2": "HT",
+      "name": "Haiti",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Port-au-Prince",
+      "keywords": [
+        "Haiti",
+        "Haitian",
+        "Haitians",
+        "Port-au-Prince"
+      ],
+      "iso_numeric": "332"
+    },
+    {
+      "iso3": "HMD",
+      "iso2": "HM",
+      "name": "Heard Island and McDonald Islands",
+      "continent_code": "AN",
+      "continent": "Antarctica",
+      "capital": "",
+      "keywords": [
+        "Heard Island and McDonald Islands"
+      ],
+      "iso_numeric": "334"
+    },
+    {
+      "iso3": "HND",
+      "iso2": "HN",
+      "name": "Honduras",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Tegucigalpa",
+      "keywords": [
+        "Honduras",
+        "Tegucigalpa",
+        "Honduran"
+      ],
+      "iso_numeric": "340"
+    },
+    {
+      "iso3": "HKG",
+      "iso2": "HK",
+      "name": "Hong Kong",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Hong Kong",
+      "keywords": [
+        "Hong Kong",
+        "Hong Konger",
+        "Hong Kongers"
+      ],
+      "iso_numeric": "344"
+    },
+    {
+      "iso3": "HUN",
+      "iso2": "HU",
+      "name": "Hungary",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Budapest",
+      "keywords": [
+        "Hungary",
+        "Budapest",
+        "Hungarian",
+        "Hungarians"
+      ],
+      "iso_numeric": "348"
+    },
+    {
+      "iso3": "ISL",
+      "iso2": "IS",
+      "name": "Iceland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Reykjavik",
+      "keywords": [
+        "Iceland",
+        "Reykjavik",
+        "Icelandic"
+      ],
+      "iso_numeric": "352"
+    },
+    {
+      "iso3": "IND",
+      "iso2": "IN",
+      "name": "India",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "New Delhi",
+      "keywords": [
+        "India",
+        "New Delhi",
+        "Indian",
+        "Indians",
+        "Delhi",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "iso_numeric": "356"
+    },
+    {
+      "iso3": "IDN",
+      "iso2": "ID",
+      "name": "Indonesia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Jakarta",
+      "keywords": [
+        "Indonesia",
+        "Jakarta",
+        "Indonesian",
+        "Indonesians"
+      ],
+      "iso_numeric": "360"
+    },
+    {
+      "iso3": "IRN",
+      "iso2": "IR",
+      "name": "Iran",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Tehran",
+      "keywords": [
+        "Iran",
+        "Tehran",
+        "Iranian",
+        "Iranians"
+      ],
+      "iso_numeric": "364"
+    },
+    {
+      "iso3": "IRQ",
+      "iso2": "IQ",
+      "name": "Iraq",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Baghdad",
+      "keywords": [
+        "Iraq",
+        "Baghdad",
+        "Iraqi",
+        "Iraqis"
+      ],
+      "iso_numeric": "368"
+    },
+    {
+      "iso3": "IRL",
+      "iso2": "IE",
+      "name": "Ireland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Dublin",
+      "keywords": [
+        "Ireland",
+        "Dublin",
+        "Irish"
+      ],
+      "iso_numeric": "372"
+    },
+    {
+      "iso3": "IMN",
+      "iso2": "IM",
+      "name": "Isle of Man",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Douglas",
+      "keywords": [
+        "Isle of Man"
+      ],
+      "iso_numeric": "833"
+    },
+    {
+      "iso3": "ISR",
+      "iso2": "IL",
+      "name": "Israel",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Jerusalem",
+      "keywords": [
+        "Israel",
+        "Jerusalem",
+        "Israeli",
+        "Israelis",
+        "Tel Aviv",
+        "Knesset"
+      ],
+      "iso_numeric": "376"
+    },
+    {
+      "iso3": "ITA",
+      "iso2": "IT",
+      "name": "Italy",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Rome",
+      "keywords": [
+        "Italy",
+        "Rome",
+        "Italian",
+        "Italians",
+        "Milan"
+      ],
+      "iso_numeric": "380"
+    },
+    {
+      "iso3": "CIV",
+      "iso2": "CI",
+      "name": "Ivory Coast",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Yamoussoukro",
+      "keywords": [
+        "Ivory Coast",
+        "Yamoussoukro",
+        "Côte d'Ivoire",
+        "Cote d'Ivoire",
+        "Ivorian",
+        "Abidjan"
+      ],
+      "iso_numeric": "384"
+    },
+    {
+      "iso3": "JAM",
+      "iso2": "JM",
+      "name": "Jamaica",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Kingston",
+      "keywords": [
+        "Jamaica",
+        "Jamaican",
+        "Jamaicans"
+      ],
+      "iso_numeric": "388"
+    },
+    {
+      "iso3": "JPN",
+      "iso2": "JP",
+      "name": "Japan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Tokyo",
+      "keywords": [
+        "Japan",
+        "Tokyo",
+        "Japanese",
+        "Osaka"
+      ],
+      "iso_numeric": "392"
+    },
+    {
+      "iso3": "JEY",
+      "iso2": "JE",
+      "name": "Jersey",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Saint Helier",
+      "keywords": [
+        "Jersey"
+      ],
+      "iso_numeric": "832"
+    },
+    {
+      "iso3": "JOR",
+      "iso2": "JO",
+      "name": "Jordan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Amman",
+      "keywords": [
+        "Jordan",
+        "Amman",
+        "Jordanian",
+        "Jordanians"
+      ],
+      "iso_numeric": "400"
+    },
+    {
+      "iso3": "KAZ",
+      "iso2": "KZ",
+      "name": "Kazakhstan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Astana",
+      "keywords": [
+        "Kazakhstan",
+        "Astana",
+        "Kazakh",
+        "Kazakhs",
+        "Almaty"
+      ],
+      "iso_numeric": "398"
+    },
+    {
+      "iso3": "KEN",
+      "iso2": "KE",
+      "name": "Kenya",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Nairobi",
+      "keywords": [
+        "Kenya",
+        "Nairobi",
+        "Kenyan",
+        "Kenyans"
+      ],
+      "iso_numeric": "404"
+    },
+    {
+      "iso3": "KIR",
+      "iso2": "KI",
+      "name": "Kiribati",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Tarawa",
+      "keywords": [
+        "Kiribati"
+      ],
+      "iso_numeric": "296"
+    },
+    {
+      "iso3": "XKX",
+      "iso2": "XK",
+      "name": "Kosovo",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Pristina",
+      "keywords": [
+        "Kosovo",
+        "Pristina",
+        "Kosovar",
+        "Kosovars"
+      ],
+      "iso_numeric": ""
+    },
+    {
+      "iso3": "KWT",
+      "iso2": "KW",
+      "name": "Kuwait",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Kuwait City",
+      "keywords": [
+        "Kuwait",
+        "Kuwaiti",
+        "Kuwait City"
+      ],
+      "iso_numeric": "414"
+    },
+    {
+      "iso3": "KGZ",
+      "iso2": "KG",
+      "name": "Kyrgyzstan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Bishkek",
+      "keywords": [
+        "Kyrgyzstan",
+        "Bishkek"
+      ],
+      "iso_numeric": "417"
+    },
+    {
+      "iso3": "LAO",
+      "iso2": "LA",
+      "name": "Laos",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Vientiane",
+      "keywords": [
+        "Laos",
+        "Vientiane",
+        "Laotian"
+      ],
+      "iso_numeric": "418"
+    },
+    {
+      "iso3": "LVA",
+      "iso2": "LV",
+      "name": "Latvia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Riga",
+      "keywords": [
+        "Latvia",
+        "Riga",
+        "Latvian",
+        "Latvians"
+      ],
+      "iso_numeric": "428"
+    },
+    {
+      "iso3": "LBN",
+      "iso2": "LB",
+      "name": "Lebanon",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Beirut",
+      "keywords": [
+        "Lebanon",
+        "Beirut",
+        "Lebanese"
+      ],
+      "iso_numeric": "422"
+    },
+    {
+      "iso3": "LSO",
+      "iso2": "LS",
+      "name": "Lesotho",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Maseru",
+      "keywords": [
+        "Lesotho",
+        "Maseru"
+      ],
+      "iso_numeric": "426"
+    },
+    {
+      "iso3": "LBR",
+      "iso2": "LR",
+      "name": "Liberia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Monrovia",
+      "keywords": [
+        "Liberia",
+        "Monrovia"
+      ],
+      "iso_numeric": "430"
+    },
+    {
+      "iso3": "LBY",
+      "iso2": "LY",
+      "name": "Libya",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Tripoli",
+      "keywords": [
+        "Libya",
+        "Tripoli",
+        "Libyan",
+        "Libyans",
+        "Benghazi"
+      ],
+      "iso_numeric": "434"
+    },
+    {
+      "iso3": "LIE",
+      "iso2": "LI",
+      "name": "Liechtenstein",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Vaduz",
+      "keywords": [
+        "Liechtenstein",
+        "Vaduz"
+      ],
+      "iso_numeric": "438"
+    },
+    {
+      "iso3": "LTU",
+      "iso2": "LT",
+      "name": "Lithuania",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Vilnius",
+      "keywords": [
+        "Lithuania",
+        "Vilnius",
+        "Lithuanian",
+        "Lithuanians"
+      ],
+      "iso_numeric": "440"
+    },
+    {
+      "iso3": "LUX",
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Luxembourg",
+      "keywords": [
+        "Luxembourg"
+      ],
+      "iso_numeric": "442"
+    },
+    {
+      "iso3": "MAC",
+      "iso2": "MO",
+      "name": "Macau",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Macao",
+      "keywords": [
+        "Macau"
+      ],
+      "iso_numeric": "446"
+    },
+    {
+      "iso3": "MDG",
+      "iso2": "MG",
+      "name": "Madagascar",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Antananarivo",
+      "keywords": [
+        "Madagascar",
+        "Antananarivo"
+      ],
+      "iso_numeric": "450"
+    },
+    {
+      "iso3": "MWI",
+      "iso2": "MW",
+      "name": "Malawi",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Lilongwe",
+      "keywords": [
+        "Malawi",
+        "Lilongwe"
+      ],
+      "iso_numeric": "454"
+    },
+    {
+      "iso3": "MYS",
+      "iso2": "MY",
+      "name": "Malaysia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Kuala Lumpur",
+      "keywords": [
+        "Malaysia",
+        "Kuala Lumpur",
+        "Malaysian",
+        "Malaysians"
+      ],
+      "iso_numeric": "458"
+    },
+    {
+      "iso3": "MDV",
+      "iso2": "MV",
+      "name": "Maldives",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Malé",
+      "keywords": [
+        "Maldives"
+      ],
+      "iso_numeric": "462"
+    },
+    {
+      "iso3": "MLI",
+      "iso2": "ML",
+      "name": "Mali",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Bamako",
+      "keywords": [
+        "Mali",
+        "Bamako",
+        "Malian"
+      ],
+      "iso_numeric": "466"
+    },
+    {
+      "iso3": "MLT",
+      "iso2": "MT",
+      "name": "Malta",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Valletta",
+      "keywords": [
+        "Malta",
+        "Valletta"
+      ],
+      "iso_numeric": "470"
+    },
+    {
+      "iso3": "MHL",
+      "iso2": "MH",
+      "name": "Marshall Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Majuro",
+      "keywords": [
+        "Marshall Islands"
+      ],
+      "iso_numeric": "584"
+    },
+    {
+      "iso3": "MTQ",
+      "iso2": "MQ",
+      "name": "Martinique",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Fort-de-France",
+      "keywords": [
+        "Martinique"
+      ],
+      "iso_numeric": "474"
+    },
+    {
+      "iso3": "MRT",
+      "iso2": "MR",
+      "name": "Mauritania",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Nouakchott",
+      "keywords": [
+        "Mauritania",
+        "Nouakchott"
+      ],
+      "iso_numeric": "478"
+    },
+    {
+      "iso3": "MUS",
+      "iso2": "MU",
+      "name": "Mauritius",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Port Louis",
+      "keywords": [
+        "Mauritius"
+      ],
+      "iso_numeric": "480"
+    },
+    {
+      "iso3": "MYT",
+      "iso2": "YT",
+      "name": "Mayotte",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Mamoutzou",
+      "keywords": [
+        "Mayotte"
+      ],
+      "iso_numeric": "175"
+    },
+    {
+      "iso3": "MEX",
+      "iso2": "MX",
+      "name": "Mexico",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Mexico City",
+      "keywords": [
+        "Mexico",
+        "Mexican",
+        "Mexicans",
+        "Mexico City"
+      ],
+      "iso_numeric": "484"
+    },
+    {
+      "iso3": "FSM",
+      "iso2": "FM",
+      "name": "Micronesia",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Palikir",
+      "keywords": [
+        "Micronesia"
+      ],
+      "iso_numeric": "583"
+    },
+    {
+      "iso3": "MDA",
+      "iso2": "MD",
+      "name": "Moldova",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Chisinau",
+      "keywords": [
+        "Moldova",
+        "Chisinau",
+        "Moldovan",
+        "Moldovans",
+        "Chişinău"
+      ],
+      "iso_numeric": "498"
+    },
+    {
+      "iso3": "MCO",
+      "iso2": "MC",
+      "name": "Monaco",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Monaco",
+      "keywords": [
+        "Monaco"
+      ],
+      "iso_numeric": "492"
+    },
+    {
+      "iso3": "MNG",
+      "iso2": "MN",
+      "name": "Mongolia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Ulan Bator",
+      "keywords": [
+        "Mongolia",
+        "Ulan Bator"
+      ],
+      "iso_numeric": "496"
+    },
+    {
+      "iso3": "MNE",
+      "iso2": "ME",
+      "name": "Montenegro",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Podgorica",
+      "keywords": [
+        "Montenegro",
+        "Podgorica",
+        "Montenegrin"
+      ],
+      "iso_numeric": "499"
+    },
+    {
+      "iso3": "MSR",
+      "iso2": "MS",
+      "name": "Montserrat",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Plymouth",
+      "keywords": [
+        "Montserrat"
+      ],
+      "iso_numeric": "500"
+    },
+    {
+      "iso3": "MAR",
+      "iso2": "MA",
+      "name": "Morocco",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Rabat",
+      "keywords": [
+        "Morocco",
+        "Rabat",
+        "Moroccan",
+        "Moroccans",
+        "Casablanca"
+      ],
+      "iso_numeric": "504"
+    },
+    {
+      "iso3": "MOZ",
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Maputo",
+      "keywords": [
+        "Mozambique",
+        "Maputo",
+        "Mozambican"
+      ],
+      "iso_numeric": "508"
+    },
+    {
+      "iso3": "MMR",
+      "iso2": "MM",
+      "name": "Myanmar",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Naypyidaw",
+      "keywords": [
+        "Myanmar",
+        "Naypyidaw",
+        "Burma",
+        "Burmese",
+        "Yangon"
+      ],
+      "iso_numeric": "104"
+    },
+    {
+      "iso3": "NAM",
+      "iso2": "NA",
+      "name": "Namibia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Windhoek",
+      "keywords": [
+        "Namibia",
+        "Windhoek"
+      ],
+      "iso_numeric": "516"
+    },
+    {
+      "iso3": "NRU",
+      "iso2": "NR",
+      "name": "Nauru",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "",
+      "keywords": [
+        "Nauru"
+      ],
+      "iso_numeric": "520"
+    },
+    {
+      "iso3": "NPL",
+      "iso2": "NP",
+      "name": "Nepal",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Kathmandu",
+      "keywords": [
+        "Nepal",
+        "Kathmandu",
+        "Nepalese",
+        "Nepali"
+      ],
+      "iso_numeric": "524"
+    },
+    {
+      "iso3": "NLD",
+      "iso2": "NL",
+      "name": "Netherlands",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Amsterdam",
+      "keywords": [
+        "Netherlands",
+        "Amsterdam",
+        "Dutch",
+        "Holland",
+        "The Hague"
+      ],
+      "iso_numeric": "528"
+    },
+    {
+      "iso3": "NCL",
+      "iso2": "NC",
+      "name": "New Caledonia",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Noumea",
+      "keywords": [
+        "New Caledonia"
+      ],
+      "iso_numeric": "540"
+    },
+    {
+      "iso3": "NZL",
+      "iso2": "NZ",
+      "name": "New Zealand",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Wellington",
+      "keywords": [
+        "New Zealand",
+        "Wellington",
+        "New Zealander",
+        "New Zealanders",
+        "Kiwi",
+        "Auckland"
+      ],
+      "iso_numeric": "554"
+    },
+    {
+      "iso3": "NIC",
+      "iso2": "NI",
+      "name": "Nicaragua",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Managua",
+      "keywords": [
+        "Nicaragua",
+        "Managua",
+        "Nicaraguan"
+      ],
+      "iso_numeric": "558"
+    },
+    {
+      "iso3": "NER",
+      "iso2": "NE",
+      "name": "Niger",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Niamey",
+      "keywords": [
+        "Niger",
+        "Niamey",
+        "Nigerien"
+      ],
+      "iso_numeric": "562"
+    },
+    {
+      "iso3": "NGA",
+      "iso2": "NG",
+      "name": "Nigeria",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Abuja",
+      "keywords": [
+        "Nigeria",
+        "Abuja",
+        "Nigerian",
+        "Nigerians",
+        "Lagos"
+      ],
+      "iso_numeric": "566"
+    },
+    {
+      "iso3": "NIU",
+      "iso2": "NU",
+      "name": "Niue",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Alofi",
+      "keywords": [
+        "Niue"
+      ],
+      "iso_numeric": "570"
+    },
+    {
+      "iso3": "NFK",
+      "iso2": "NF",
+      "name": "Norfolk Island",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Kingston",
+      "keywords": [
+        "Norfolk Island"
+      ],
+      "iso_numeric": "574"
+    },
+    {
+      "iso3": "PRK",
+      "iso2": "KP",
+      "name": "North Korea",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Pyongyang",
+      "keywords": [
+        "North Korea",
+        "Pyongyang",
+        "North Korean",
+        "North Koreans",
+        "N. Korea",
+        "N. Korean"
+      ],
+      "iso_numeric": "408"
+    },
+    {
+      "iso3": "MKD",
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Skopje",
+      "keywords": [
+        "North Macedonia",
+        "Skopje",
+        "Macedonia",
+        "Macedonian"
+      ],
+      "iso_numeric": "807"
+    },
+    {
+      "iso3": "MNP",
+      "iso2": "MP",
+      "name": "Northern Mariana Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Saipan",
+      "keywords": [
+        "Northern Mariana Islands"
+      ],
+      "iso_numeric": "580"
+    },
+    {
+      "iso3": "NOR",
+      "iso2": "NO",
+      "name": "Norway",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Oslo",
+      "keywords": [
+        "Norway",
+        "Oslo",
+        "Norwegian",
+        "Norwegians"
+      ],
+      "iso_numeric": "578"
+    },
+    {
+      "iso3": "OMN",
+      "iso2": "OM",
+      "name": "Oman",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Muscat",
+      "keywords": [
+        "Oman",
+        "Muscat",
+        "Omani"
+      ],
+      "iso_numeric": "512"
+    },
+    {
+      "iso3": "PAK",
+      "iso2": "PK",
+      "name": "Pakistan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Islamabad",
+      "keywords": [
+        "Pakistan",
+        "Islamabad",
+        "Pakistani",
+        "Pakistanis",
+        "Karachi",
+        "Lahore",
+        "Balochistan"
+      ],
+      "iso_numeric": "586"
+    },
+    {
+      "iso3": "PLW",
+      "iso2": "PW",
+      "name": "Palau",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Ngerulmud",
+      "keywords": [
+        "Palau"
+      ],
+      "iso_numeric": "585"
+    },
+    {
+      "iso3": "PSE",
+      "iso2": "PS",
+      "name": "Palestine",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "",
+      "keywords": [
+        "Palestine",
+        "Palestinian",
+        "Palestinians",
+        "Gaza",
+        "West Bank",
+        "Ramallah"
+      ],
+      "iso_numeric": "275"
+    },
+    {
+      "iso3": "PAN",
+      "iso2": "PA",
+      "name": "Panama",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Panama City",
+      "keywords": [
+        "Panama",
+        "Panamanian",
+        "Panama City"
+      ],
+      "iso_numeric": "591"
+    },
+    {
+      "iso3": "PNG",
+      "iso2": "PG",
+      "name": "Papua New Guinea",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Port Moresby",
+      "keywords": [
+        "Papua New Guinea",
+        "Papua New Guinean",
+        "Port Moresby"
+      ],
+      "iso_numeric": "598"
+    },
+    {
+      "iso3": "PRY",
+      "iso2": "PY",
+      "name": "Paraguay",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Asunción",
+      "keywords": [
+        "Paraguay",
+        "Asunción",
+        "Paraguayan",
+        "Asuncion"
+      ],
+      "iso_numeric": "600"
+    },
+    {
+      "iso3": "PER",
+      "iso2": "PE",
+      "name": "Peru",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Lima",
+      "keywords": [
+        "Peru",
+        "Peruvian",
+        "Peruvians"
+      ],
+      "iso_numeric": "604"
+    },
+    {
+      "iso3": "PHL",
+      "iso2": "PH",
+      "name": "Philippines",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Manila",
+      "keywords": [
+        "Philippines",
+        "Manila",
+        "Philippine",
+        "Filipino",
+        "Filipinos"
+      ],
+      "iso_numeric": "608"
+    },
+    {
+      "iso3": "PCN",
+      "iso2": "PN",
+      "name": "Pitcairn Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Adamstown",
+      "keywords": [
+        "Pitcairn Islands"
+      ],
+      "iso_numeric": "612"
+    },
+    {
+      "iso3": "POL",
+      "iso2": "PL",
+      "name": "Poland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Warsaw",
+      "keywords": [
+        "Poland",
+        "Warsaw",
+        "Polish"
+      ],
+      "iso_numeric": "616"
+    },
+    {
+      "iso3": "PRT",
+      "iso2": "PT",
+      "name": "Portugal",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Lisbon",
+      "keywords": [
+        "Portugal",
+        "Lisbon",
+        "Portuguese"
+      ],
+      "iso_numeric": "620"
+    },
+    {
+      "iso3": "PRI",
+      "iso2": "PR",
+      "name": "Puerto Rico",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "San Juan",
+      "keywords": [
+        "Puerto Rico"
+      ],
+      "iso_numeric": "630"
+    },
+    {
+      "iso3": "QAT",
+      "iso2": "QA",
+      "name": "Qatar",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Doha",
+      "keywords": [
+        "Qatar",
+        "Doha",
+        "Qatari",
+        "Qataris"
+      ],
+      "iso_numeric": "634"
+    },
+    {
+      "iso3": "COG",
+      "iso2": "CG",
+      "name": "Republic of the Congo",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Brazzaville",
+      "keywords": [
+        "Republic of the Congo",
+        "Brazzaville",
+        "Congo-Brazzaville"
+      ],
+      "iso_numeric": "178"
+    },
+    {
+      "iso3": "ROU",
+      "iso2": "RO",
+      "name": "Romania",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Bucharest",
+      "keywords": [
+        "Romania",
+        "Bucharest",
+        "Romanian",
+        "Romanians"
+      ],
+      "iso_numeric": "642"
+    },
+    {
+      "iso3": "RUS",
+      "iso2": "RU",
+      "name": "Russia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Moscow",
+      "keywords": [
+        "Russia",
+        "Moscow",
+        "Russian",
+        "Russians",
+        "Kremlin"
+      ],
+      "iso_numeric": "643"
+    },
+    {
+      "iso3": "RWA",
+      "iso2": "RW",
+      "name": "Rwanda",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Kigali",
+      "keywords": [
+        "Rwanda",
+        "Kigali",
+        "Rwandan",
+        "Rwandans"
+      ],
+      "iso_numeric": "646"
+    },
+    {
+      "iso3": "REU",
+      "iso2": "RE",
+      "name": "Réunion",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Saint-Denis",
+      "keywords": [
+        "Réunion"
+      ],
+      "iso_numeric": "638"
+    },
+    {
+      "iso3": "BLM",
+      "iso2": "BL",
+      "name": "Saint Barthélemy",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Gustavia",
+      "keywords": [
+        "Saint Barthélemy"
+      ],
+      "iso_numeric": "652"
+    },
+    {
+      "iso3": "SHN",
+      "iso2": "SH",
+      "name": "Saint Helena",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Jamestown",
+      "keywords": [
+        "Saint Helena"
+      ],
+      "iso_numeric": "654"
+    },
+    {
+      "iso3": "KNA",
+      "iso2": "KN",
+      "name": "Saint Kitts and Nevis",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Basseterre",
+      "keywords": [
+        "Saint Kitts and Nevis",
+        "Basseterre"
+      ],
+      "iso_numeric": "659"
+    },
+    {
+      "iso3": "LCA",
+      "iso2": "LC",
+      "name": "Saint Lucia",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Castries",
+      "keywords": [
+        "Saint Lucia"
+      ],
+      "iso_numeric": "662"
+    },
+    {
+      "iso3": "MAF",
+      "iso2": "MF",
+      "name": "Saint Martin",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Marigot",
+      "keywords": [
+        "Saint Martin"
+      ],
+      "iso_numeric": "663"
+    },
+    {
+      "iso3": "SPM",
+      "iso2": "PM",
+      "name": "Saint Pierre and Miquelon",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Saint-Pierre",
+      "keywords": [
+        "Saint Pierre and Miquelon"
+      ],
+      "iso_numeric": "666"
+    },
+    {
+      "iso3": "VCT",
+      "iso2": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Kingstown",
+      "keywords": [
+        "Saint Vincent and the Grenadines"
+      ],
+      "iso_numeric": "670"
+    },
+    {
+      "iso3": "WSM",
+      "iso2": "WS",
+      "name": "Samoa",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Apia",
+      "keywords": [
+        "Samoa"
+      ],
+      "iso_numeric": "882"
+    },
+    {
+      "iso3": "SMR",
+      "iso2": "SM",
+      "name": "San Marino",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "San Marino",
+      "keywords": [
+        "San Marino"
+      ],
+      "iso_numeric": "674"
+    },
+    {
+      "iso3": "SAU",
+      "iso2": "SA",
+      "name": "Saudi Arabia",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Riyadh",
+      "keywords": [
+        "Saudi Arabia",
+        "Riyadh",
+        "Saudi",
+        "Saudis",
+        "Jeddah"
+      ],
+      "iso_numeric": "682"
+    },
+    {
+      "iso3": "SEN",
+      "iso2": "SN",
+      "name": "Senegal",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Dakar",
+      "keywords": [
+        "Senegal",
+        "Dakar",
+        "Senegalese"
+      ],
+      "iso_numeric": "686"
+    },
+    {
+      "iso3": "SRB",
+      "iso2": "RS",
+      "name": "Serbia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Belgrade",
+      "keywords": [
+        "Serbia",
+        "Belgrade",
+        "Serbian",
+        "Serbs"
+      ],
+      "iso_numeric": "688"
+    },
+    {
+      "iso3": "SYC",
+      "iso2": "SC",
+      "name": "Seychelles",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Victoria",
+      "keywords": [
+        "Seychelles"
+      ],
+      "iso_numeric": "690"
+    },
+    {
+      "iso3": "SLE",
+      "iso2": "SL",
+      "name": "Sierra Leone",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Freetown",
+      "keywords": [
+        "Sierra Leone",
+        "Freetown"
+      ],
+      "iso_numeric": "694"
+    },
+    {
+      "iso3": "SGP",
+      "iso2": "SG",
+      "name": "Singapore",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Singapore",
+      "keywords": [
+        "Singapore",
+        "Singaporean",
+        "Singaporeans"
+      ],
+      "iso_numeric": "702"
+    },
+    {
+      "iso3": "SXM",
+      "iso2": "SX",
+      "name": "Sint Maarten",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Philipsburg",
+      "keywords": [
+        "Sint Maarten"
+      ],
+      "iso_numeric": "534"
+    },
+    {
+      "iso3": "SVK",
+      "iso2": "SK",
+      "name": "Slovakia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Bratislava",
+      "keywords": [
+        "Slovakia",
+        "Bratislava",
+        "Slovak",
+        "Slovaks"
+      ],
+      "iso_numeric": "703"
+    },
+    {
+      "iso3": "SVN",
+      "iso2": "SI",
+      "name": "Slovenia",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Ljubljana",
+      "keywords": [
+        "Slovenia",
+        "Ljubljana",
+        "Slovenian",
+        "Slovene"
+      ],
+      "iso_numeric": "705"
+    },
+    {
+      "iso3": "SLB",
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Honiara",
+      "keywords": [
+        "Solomon Islands"
+      ],
+      "iso_numeric": "090"
+    },
+    {
+      "iso3": "SOM",
+      "iso2": "SO",
+      "name": "Somalia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Mogadishu",
+      "keywords": [
+        "Somalia",
+        "Mogadishu",
+        "Somali",
+        "Somalis"
+      ],
+      "iso_numeric": "706"
+    },
+    {
+      "iso3": "ZAF",
+      "iso2": "ZA",
+      "name": "South Africa",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Pretoria",
+      "keywords": [
+        "South Africa",
+        "Pretoria",
+        "South African",
+        "South Africans",
+        "Johannesburg",
+        "Cape Town"
+      ],
+      "iso_numeric": "710"
+    },
+    {
+      "iso3": "SGS",
+      "iso2": "GS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "continent_code": "AN",
+      "continent": "Antarctica",
+      "capital": "Grytviken",
+      "keywords": [
+        "South Georgia and the South Sandwich Islands"
+      ],
+      "iso_numeric": "239"
+    },
+    {
+      "iso3": "KOR",
+      "iso2": "KR",
+      "name": "South Korea",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Seoul",
+      "keywords": [
+        "South Korea",
+        "Seoul",
+        "South Korean",
+        "South Koreans",
+        "S. Korea",
+        "S. Korean"
+      ],
+      "iso_numeric": "410"
+    },
+    {
+      "iso3": "SSD",
+      "iso2": "SS",
+      "name": "South Sudan",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Juba",
+      "keywords": [
+        "South Sudan",
+        "Juba",
+        "South Sudanese"
+      ],
+      "iso_numeric": "728"
+    },
+    {
+      "iso3": "ESP",
+      "iso2": "ES",
+      "name": "Spain",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Madrid",
+      "keywords": [
+        "Spain",
+        "Madrid",
+        "Spanish",
+        "Spaniards",
+        "Barcelona"
+      ],
+      "iso_numeric": "724"
+    },
+    {
+      "iso3": "LKA",
+      "iso2": "LK",
+      "name": "Sri Lanka",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Colombo",
+      "keywords": [
+        "Sri Lanka",
+        "Colombo",
+        "Sri Lankan",
+        "Sri Lankans"
+      ],
+      "iso_numeric": "144"
+    },
+    {
+      "iso3": "SDN",
+      "iso2": "SD",
+      "name": "Sudan",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Khartoum",
+      "keywords": [
+        "Sudan",
+        "Khartoum",
+        "Sudanese",
+        "Darfur"
+      ],
+      "iso_numeric": "729"
+    },
+    {
+      "iso3": "SUR",
+      "iso2": "SR",
+      "name": "Suriname",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Paramaribo",
+      "keywords": [
+        "Suriname",
+        "Paramaribo"
+      ],
+      "iso_numeric": "740"
+    },
+    {
+      "iso3": "SJM",
+      "iso2": "SJ",
+      "name": "Svalbard and Jan Mayen",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Longyearbyen",
+      "keywords": [
+        "Svalbard and Jan Mayen"
+      ],
+      "iso_numeric": "744"
+    },
+    {
+      "iso3": "SWE",
+      "iso2": "SE",
+      "name": "Sweden",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Stockholm",
+      "keywords": [
+        "Sweden",
+        "Stockholm",
+        "Swedish",
+        "Swedes"
+      ],
+      "iso_numeric": "752"
+    },
+    {
+      "iso3": "CHE",
+      "iso2": "CH",
+      "name": "Switzerland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Bern",
+      "keywords": [
+        "Switzerland",
+        "Swiss",
+        "Geneva",
+        "Zurich",
+        "Bern"
+      ],
+      "iso_numeric": "756"
+    },
+    {
+      "iso3": "SYR",
+      "iso2": "SY",
+      "name": "Syria",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Damascus",
+      "keywords": [
+        "Syria",
+        "Damascus",
+        "Syrian",
+        "Syrians",
+        "Aleppo"
+      ],
+      "iso_numeric": "760"
+    },
+    {
+      "iso3": "STP",
+      "iso2": "ST",
+      "name": "São Tomé and Príncipe",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "São Tomé",
+      "keywords": [
+        "São Tomé and Príncipe",
+        "São Tomé"
+      ],
+      "iso_numeric": "678"
+    },
+    {
+      "iso3": "TWN",
+      "iso2": "TW",
+      "name": "Taiwan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Taipei",
+      "keywords": [
+        "Taiwan",
+        "Taipei",
+        "Taiwanese"
+      ],
+      "iso_numeric": "158"
+    },
+    {
+      "iso3": "TJK",
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Dushanbe",
+      "keywords": [
+        "Tajikistan",
+        "Dushanbe"
+      ],
+      "iso_numeric": "762"
+    },
+    {
+      "iso3": "TZA",
+      "iso2": "TZ",
+      "name": "Tanzania",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Dodoma",
+      "keywords": [
+        "Tanzania",
+        "Dodoma",
+        "Tanzanian",
+        "Tanzanians",
+        "Dar es Salaam"
+      ],
+      "iso_numeric": "834"
+    },
+    {
+      "iso3": "THA",
+      "iso2": "TH",
+      "name": "Thailand",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Bangkok",
+      "keywords": [
+        "Thailand",
+        "Bangkok",
+        "Thai"
+      ],
+      "iso_numeric": "764"
+    },
+    {
+      "iso3": "TLS",
+      "iso2": "TL",
+      "name": "Timor-Leste",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Dili",
+      "keywords": [
+        "Timor-Leste",
+        "Dili",
+        "East Timor"
+      ],
+      "iso_numeric": "626"
+    },
+    {
+      "iso3": "TGO",
+      "iso2": "TG",
+      "name": "Togo",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Lomé",
+      "keywords": [
+        "Togo",
+        "Lomé"
+      ],
+      "iso_numeric": "768"
+    },
+    {
+      "iso3": "TKL",
+      "iso2": "TK",
+      "name": "Tokelau",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "",
+      "keywords": [
+        "Tokelau"
+      ],
+      "iso_numeric": "772"
+    },
+    {
+      "iso3": "TON",
+      "iso2": "TO",
+      "name": "Tonga",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Nuku'alofa",
+      "keywords": [
+        "Tonga"
+      ],
+      "iso_numeric": "776"
+    },
+    {
+      "iso3": "TTO",
+      "iso2": "TT",
+      "name": "Trinidad and Tobago",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Port of Spain",
+      "keywords": [
+        "Trinidad and Tobago"
+      ],
+      "iso_numeric": "780"
+    },
+    {
+      "iso3": "TUN",
+      "iso2": "TN",
+      "name": "Tunisia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Tunis",
+      "keywords": [
+        "Tunisia",
+        "Tunis",
+        "Tunisian",
+        "Tunisians"
+      ],
+      "iso_numeric": "788"
+    },
+    {
+      "iso3": "TUR",
+      "iso2": "TR",
+      "name": "Turkey",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Ankara",
+      "keywords": [
+        "Turkey",
+        "Ankara",
+        "Türkiye",
+        "Turkiye",
+        "Turkish",
+        "Istanbul"
+      ],
+      "iso_numeric": "792"
+    },
+    {
+      "iso3": "TKM",
+      "iso2": "TM",
+      "name": "Turkmenistan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Ashgabat",
+      "keywords": [
+        "Turkmenistan",
+        "Ashgabat"
+      ],
+      "iso_numeric": "795"
+    },
+    {
+      "iso3": "TCA",
+      "iso2": "TC",
+      "name": "Turks and Caicos Islands",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Cockburn Town",
+      "keywords": [
+        "Turks and Caicos Islands"
+      ],
+      "iso_numeric": "796"
+    },
+    {
+      "iso3": "TUV",
+      "iso2": "TV",
+      "name": "Tuvalu",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Funafuti",
+      "keywords": [
+        "Tuvalu"
+      ],
+      "iso_numeric": "798"
+    },
+    {
+      "iso3": "UMI",
+      "iso2": "UM",
+      "name": "U.S. Minor Outlying Islands",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "",
+      "keywords": [
+        "U.S. Minor Outlying Islands"
+      ],
+      "iso_numeric": "581"
+    },
+    {
+      "iso3": "VIR",
+      "iso2": "VI",
+      "name": "U.S. Virgin Islands",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Charlotte Amalie",
+      "keywords": [
+        "U.S. Virgin Islands"
+      ],
+      "iso_numeric": "850"
+    },
+    {
+      "iso3": "UGA",
+      "iso2": "UG",
+      "name": "Uganda",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Kampala",
+      "keywords": [
+        "Uganda",
+        "Kampala",
+        "Ugandan",
+        "Ugandans"
+      ],
+      "iso_numeric": "800"
+    },
+    {
+      "iso3": "UKR",
+      "iso2": "UA",
+      "name": "Ukraine",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Kyiv",
+      "keywords": [
+        "Ukraine",
+        "Kyiv",
+        "Ukrainian",
+        "Ukrainians",
+        "Kiev",
+        "Kharkiv",
+        "Odesa",
+        "Odessa"
+      ],
+      "iso_numeric": "804"
+    },
+    {
+      "iso3": "ARE",
+      "iso2": "AE",
+      "name": "United Arab Emirates",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Abu Dhabi",
+      "keywords": [
+        "United Arab Emirates",
+        "Abu Dhabi",
+        "UAE",
+        "U.A.E.",
+        "Emirati",
+        "Emirates",
+        "Dubai"
+      ],
+      "iso_numeric": "784"
+    },
+    {
+      "iso3": "GBR",
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "London",
+      "keywords": [
+        "United Kingdom",
+        "London",
+        "U.K.",
+        "UK",
+        "Britain",
+        "British",
+        "Britons",
+        "England",
+        "Scotland",
+        "Scottish",
+        "Wales",
+        "Welsh",
+        "Northern Ireland",
+        "Westminster",
+        "Downing Street"
+      ],
+      "iso_numeric": "826"
+    },
+    {
+      "iso3": "USA",
+      "iso2": "US",
+      "name": "United States",
+      "continent_code": "NA",
+      "continent": "North America",
+      "capital": "Washington",
+      "keywords": [
+        "United States",
+        "U.S.",
+        "U.S.A.",
+        "US",
+        "USA",
+        "America",
+        "American",
+        "Americans",
+        "Washington",
+        "White House",
+        "Pentagon"
+      ],
+      "iso_numeric": "840"
+    },
+    {
+      "iso3": "URY",
+      "iso2": "UY",
+      "name": "Uruguay",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Montevideo",
+      "keywords": [
+        "Uruguay",
+        "Montevideo",
+        "Uruguayan",
+        "Uruguayans"
+      ],
+      "iso_numeric": "858"
+    },
+    {
+      "iso3": "UZB",
+      "iso2": "UZ",
+      "name": "Uzbekistan",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Tashkent",
+      "keywords": [
+        "Uzbekistan",
+        "Tashkent",
+        "Uzbek"
+      ],
+      "iso_numeric": "860"
+    },
+    {
+      "iso3": "VUT",
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Port Vila",
+      "keywords": [
+        "Vanuatu"
+      ],
+      "iso_numeric": "548"
+    },
+    {
+      "iso3": "VAT",
+      "iso2": "VA",
+      "name": "Vatican City",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Vatican",
+      "keywords": [
+        "Vatican City",
+        "Vatican",
+        "Holy See"
+      ],
+      "iso_numeric": "336"
+    },
+    {
+      "iso3": "VEN",
+      "iso2": "VE",
+      "name": "Venezuela",
+      "continent_code": "SA",
+      "continent": "South America",
+      "capital": "Caracas",
+      "keywords": [
+        "Venezuela",
+        "Caracas",
+        "Venezuelan",
+        "Venezuelans"
+      ],
+      "iso_numeric": "862"
+    },
+    {
+      "iso3": "VNM",
+      "iso2": "VN",
+      "name": "Vietnam",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Hanoi",
+      "keywords": [
+        "Vietnam",
+        "Hanoi",
+        "Vietnamese",
+        "Ho Chi Minh City"
+      ],
+      "iso_numeric": "704"
+    },
+    {
+      "iso3": "WLF",
+      "iso2": "WF",
+      "name": "Wallis and Futuna",
+      "continent_code": "OC",
+      "continent": "Oceania",
+      "capital": "Mata-Utu",
+      "keywords": [
+        "Wallis and Futuna"
+      ],
+      "iso_numeric": "876"
+    },
+    {
+      "iso3": "ESH",
+      "iso2": "EH",
+      "name": "Western Sahara",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "El Aaiún",
+      "keywords": [
+        "Western Sahara",
+        "El Aaiún"
+      ],
+      "iso_numeric": "732"
+    },
+    {
+      "iso3": "YEM",
+      "iso2": "YE",
+      "name": "Yemen",
+      "continent_code": "AS",
+      "continent": "Asia",
+      "capital": "Sanaa",
+      "keywords": [
+        "Yemen",
+        "Sanaa",
+        "Yemeni",
+        "Yemenis",
+        "Houthi",
+        "Houthis"
+      ],
+      "iso_numeric": "887"
+    },
+    {
+      "iso3": "ZMB",
+      "iso2": "ZM",
+      "name": "Zambia",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Lusaka",
+      "keywords": [
+        "Zambia",
+        "Lusaka"
+      ],
+      "iso_numeric": "894"
+    },
+    {
+      "iso3": "ZWE",
+      "iso2": "ZW",
+      "name": "Zimbabwe",
+      "continent_code": "AF",
+      "continent": "Africa",
+      "capital": "Harare",
+      "keywords": [
+        "Zimbabwe",
+        "Harare",
+        "Zimbabwean",
+        "Zimbabweans"
+      ],
+      "iso_numeric": "716"
+    },
+    {
+      "iso3": "ALA",
+      "iso2": "AX",
+      "name": "Åland",
+      "continent_code": "EU",
+      "continent": "Europe",
+      "capital": "Mariehamn",
+      "keywords": [
+        "Åland"
+      ],
+      "iso_numeric": "248"
+    }
+  ],
+  "stop_phrases": [
+    "New Jersey",
+    "Washington Post",
+    "The Washington Post",
+    "Washington state",
+    "Washington State",
+    "University of Washington",
+    "George Washington",
+    "Denzel Washington",
+    "Bank of America",
+    "American Airlines",
+    "American Express",
+    "Latin America",
+    "Latin American",
+    "South America",
+    "South American",
+    "North America",
+    "North American",
+    "Central America",
+    "Central American",
+    "South China Morning Post",
+    "New England",
+    "English Channel",
+    "English language",
+    "English-language",
+    "English Premier League",
+    "French fries",
+    "French Open",
+    "French toast",
+    "Swiss cheese",
+    "Dutch oven",
+    "Spanish-language",
+    "Spanish language",
+    "Indian Ocean",
+    "West Indies",
+    "Georgia Tech",
+    "University of Georgia",
+    "Atlanta, Georgia",
+    "Savannah, Georgia",
+    "Georgia Bulldogs",
+    "Michael Jordan",
+    "Jordan Peele",
+    "Jordan Peterson",
+    "Air Jordan",
+    "Chadwick",
+    "Persian Gulf",
+    "Guinea pig",
+    "guinea pig",
+    "New Guinea",
+    "Times of India",
+    "Japan Today",
+    "Japan Times",
+    "Korea Times",
+    "Buenos Aires Times",
+    "Rio Times",
+    "Mexico News Daily",
+    "Colombia Reports",
+    "Jerusalem Post",
+    "Times of Israel",
+    "Taipei Times",
+    "Bangkok Post",
+    "China Daily",
+    "Kyiv Post",
+    "Kyiv Independent",
+    "Straits Times",
+    "Channel NewsAsia",
+    "The Hindu",
+    "Al Jazeera",
+    "France 24",
+    "Deutsche Welle",
+    "BBC Africa",
+    "BBC Asia",
+    "BBC Europe",
+    "BBC Middle East",
+    "BBC Latin America",
+    "ABC News Australia",
+    "SBS News",
+    "Radio New Zealand"
+  ]
+}

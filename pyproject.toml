@@ -1,27 +1,44 @@
-[tool.poetry]
-name = "TheNewsroom"
-version = "0.1.0"
-description = "which country is in the spotlight"
-authors = ["Andrea Giacobino <no.andrea@gmail.com>"]
-license = "MIT"
-
-[tool.poetry.dependencies]
-python = "^3.7"
-pycountry = "^19.8.18"
-feedparser = "^5.2.1"
-psycopg2 = "^2.8.4"
-trafilatura = "^0.3.0"
-nltk = "^3.4.5"
-beautifulsoup4 = "^4.8.2"
-goose3 = "^3.1.6"
-numpy = "^1.18.1"
-scipy = "^1.4.1"
-Pillow = "^7.0.0"
-
-[tool.poetry.dev-dependencies]
-flake8 = "^3.7.9"
-pytest = "^5.3.4"
-
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thenewsroom"
+version = "2.0.0"
+description = "Which country is in the spotlight — worldwide news aggregation, scoring, and visualization"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Andrea Giacobino", email = "no.andrea@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "feedparser>=6.0.11",
+    "httpx>=0.27.0",
+    "trafilatura>=2.0.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+thenewsroom = "newsroom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["newsroom*"]
+
+[tool.setuptools.package-data]
+newsroom = ["data/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["legacy", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
