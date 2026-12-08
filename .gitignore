@@ -1,8 +1,27 @@
-*.tsv
-*.json
-*.csv
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime databases, exports & logs
 *.db
+*.db-wal
+*.db-shm
 *.log
-__pycache__
-**/*.pyc
-**/_build
+www/data/*.json
+
+# Legacy artifacts
+legacy/*.db
+legacy/*.log
+legacy/*.pyc
+legacy/**/table_data.json
+legacy/www/data/
+
+# OS / Editor
+.DS_Store
+.vscode/

@@ -1,286 +1,207 @@
 <!doctype html>
-<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
-<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en"> <![endif]-->
-<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<html lang="en" data-theme="dark">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<meta name="msapplication-tap-highlight" content="no" />
-	<script src="js/jquery-2.0.0.min.js"></script>
-	
-
-	<title>Rainbow News</title>
-
-	<meta name="description" content="">
-	<meta name="author" content="">
-
-	<meta name="viewport" content="initial-scale=1, maximum-scale=1" />
-	<meta name="apple-mobile-web-app-capable" content="yes" />
-
-	<link rel="stylesheet" href="css/normalize.css">
-	<link rel="stylesheet" href="css/bamboo.css">
-
-	<style type="text/css">
-		#today{
-			width:140px;
-			height: 140px;
-			position: absolute;
-			top: 50%;
-			left:50%;
-			margin-left: -72px;
-			margin-top: -72px;
-
-			border:4px solid #fff;
-			text-align: center;
-			color:#fff;
-
-			pointer-events:none;
-			line-height: 
-
-		}
-
-		#day{
-			font-size:102px;
-			font-weight:600;
-			line-height:112px;
-		}
-
-		#month-year{
-			font-size:24px; 
-			text-transform:uppercase;
-			line-height:10px;
-			display:block;
-		}
-	</style>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Newsroom — Which Country Is in the Spotlight</title>
+  <meta name="description" content="Worldwide news spotlight tracker: measuring global media attention across countries, publishers, and continents." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">The Newsroom</h1>
+          <p class="brand-sub">Which country is in the global spotlight</p>
+        </div>
+      </div>
 
-	<!--<div id="console">test</div>-->
+      <nav class="nav-tabs" role="tablist" aria-label="Views">
+        <button class="tab-btn active" data-view="spotlight" role="tab" aria-selected="true">Spotlight</button>
+        <button class="tab-btn" data-view="map" role="tab" aria-selected="false">World Map</button>
+        <button class="tab-btn" data-view="timeline" role="tab" aria-selected="false">Timeline</button>
+        <button class="tab-btn" data-view="network" role="tab" aria-selected="false">Relations</button>
+        <button class="tab-btn" data-view="sources" role="tab" aria-selected="false">Sources &amp; Math</button>
+      </nav>
 
-	<nav id="main-nav" class="navigation overflow">
-		<ul id="news-feed">
-			<li><a href="#">Menu item</a></li>
-			<li><a href="#">Menu item 2</a></li>
-			<li><a href="#">Menu item 3</a></li>
-			<li><a href="#">Menu item 4</a></li>
-			<li><a href="#">Menu item 5</a></li>
-			<li><a href="#">Menu item 6</a></li>
-		</ul>
-	</nav>
+      <div class="topbar-actions">
+        <div class="window-toggle" role="group" aria-label="Time window">
+          <button class="win-btn" data-window="1d">24h</button>
+          <button class="win-btn active" data-window="7d">7d</button>
+          <button class="win-btn" data-window="30d">30d</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span class="theme-icon">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-	<div id="container">
-		<div id="today">
-			<span id="day">25</span>
-			<span id="month-year">dec 2013</span>
-		</div>
-		<!--<header class="primary">
-			<span class="open icon">&#9776;</span>
-			
-		</header>-->
+  <section class="status-strip">
+    <div class="status-strip-inner">
+      <div class="status-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Updated</span>
+          <span class="metric-value mono" id="stat-updated">—</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Articles</span>
+          <span class="metric-value mono" id="stat-articles">—</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Publishers</span>
+          <span class="metric-value mono" id="stat-publishers">—</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Countries</span>
+          <span class="metric-value mono" id="stat-countries">—</span>
+        </div>
+      </div>
+      <div class="continent-filters" id="continent-filters" aria-label="Filter by continent">
+        <button class="chip active" data-continent="ALL">All Regions</button>
+        <button class="chip" data-continent="EU">Europe</button>
+        <button class="chip" data-continent="AS">Asia</button>
+        <button class="chip" data-continent="NA">North America</button>
+        <button class="chip" data-continent="SA">South America</button>
+        <button class="chip" data-continent="AF">Africa</button>
+        <button class="chip" data-continent="OC">Oceania</button>
+      </div>
+    </div>
+  </section>
 
-		<section id="scroller" class="overflow" >
-			
-			<ul id="rainbow">
-				<!-- <li class="color1"><a href="#"><label>Russia</label></a> </li>
-				<li class="color2"><a href="#"><label>Egypt</label></a></li>
-				<li class="color3"><a href="#"><label>United States</label></a></li>
-				<li class="color4"><a href="#"><label>France</label></a></li>
-				<li class="color5"><a href="#"><label>China</label></a></li>
-				<li class="color6"><a href="#"><label>Syria</label></a></li>
-				<li class="color7"><a href="#"><label>India</label></a></li>
-				<li class="color8"><a href="#"><label>Sudan</label></a></li>
-				<li class="color9"><a href="#"><label>Turkey</label></a></li>
-				<li class="color10"><a href="#"><label>Turkey</label></a></li>
-				<li class="color11"><a href="#"><label>Turkey</label></a></li>
-				<li class="color12"><a href="#"><label>Turkey</label></a></li>
-				<li class="color13"><a href="#"><label>Turkey</label></a></li>
-				<li class="color14"><a href="#"><label>Turkey</label></a></li>
-				<li class="color15"><a href="#"><label>Turkey</label></a></li>
-				<li class="color16"><a href="#"><label>Turkey</label></a></li>
-				<li class="color17"><a href="#"><label>Turkey</label></a></li>
-				<li class="color18"><a href="#"><label>Turkey</label></a></li>
-				<li class="color19"><a href="#"><label>Turkey</label></a></li>
-				<li class="color20"><a href="#"><label>Turkey</label></a></li>
-				<li class="color21"><a href="#"><label>Turkey</label></a></li>
-				<li class="color22"><a href="#"><label>Turkey</label></a></li>
-				<li class="color23"><a href="#"><label>Turkey</label></a></li>
-				<li class="color24"><a href="#"><label>Turkey</label></a></li>
-				<li class="color25"><a href="#"><label>Turkey</label></a></li>
-				<li class="color26"><a href="#"><label>Turkey</label></a></li>
-				<li class="color27"><a href="#"><label>Turkey</label></a></li>
-				<li class="color28"><a href="#"><label>Turkey</label></a></li>
-				<li class="color29"><a href="#"><label>Turkey</label></a></li>
-				<li class="color30"><a href="#"><label>Turkey</label></a></li>
-				<li class="color31"><a href="#"><label>Turkey</label></a></li>
-				<li class="color32"><a href="#"><label>Turkey</label></a></li>
-				<li class="color33"><a href="#"><label>Turkey</label></a></li>
-				<li class="color34"><a href="#"><label>Turkey</label></a></li>
-				<li class="color35"><a href="#"><label>Turkey</label></a></li>
-				<li class="color36"><a href="#"><label>Turkey</label></a></li>
-				<li class="color37"><a href="#"><label>Turkey</label></a></li>
-				<li class="color38"><a href="#"><label>Turkey</label></a></li>
-				<li class="color39"><a href="#"><label>Turkey</label></a></li>
-				<li class="color40"><a href="#"><label>Turkey</label></a></li>
-				<li class="color41"><a href="#"><label>Turkey</label></a></li>
-				<li class="color42"><a href="#"><label>Turkey</label></a></li>
-				<li class="color43"><a href="#"><label>Turkey</label></a></li>
-				<li class="color44"><a href="#"><label>Turkey</label></a></li>
-				<li class="color45"><a href="#"><label>Turkey</label></a></li> -->
+  <main class="main-container">
+    <div id="loading-banner" class="loading-banner">Loading global news spotlight…</div>
+    <div id="error-banner" class="error-banner hidden"></div>
 
-				
-			</ul>
+    <!-- VIEW 1: SPOTLIGHT (RAINBOW + LIVE HEADLINES) -->
+    <section id="view-spotlight" class="view-panel active">
+      <div class="spotlight-grid">
+        <div class="card rainbow-card">
+          <div class="card-header">
+            <div>
+              <h2>Spotlight Spectrum</h2>
+              <p class="card-sub">Proportional share of worldwide news coverage. Click a country to filter stories.</p>
+            </div>
+            <div class="card-controls">
+              <label class="toggle-label">
+                <input type="checkbox" id="color-by-continent" />
+                <span>Color by continent</span>
+              </label>
+            </div>
+          </div>
+          <div id="rainbow-list" class="rainbow-list"></div>
+        </div>
 
-		</section>
+        <aside class="card feed-card">
+          <div class="card-header">
+            <div>
+              <h2 id="feed-heading">Latest Headlines</h2>
+              <p class="card-sub" id="feed-subheading">Substantive world stories across all tracked sources</p>
+            </div>
+            <button id="clear-country-btn" class="ghost-btn hidden">Show all</button>
+          </div>
 
-	</div>
-	<script type="text/javascript">
-		$.get('https://thenewsroom-world-data.s3-eu-west-1.amazonaws.com/aggregate_news_feed.json',function( data ){
-			var news_feed = $('#news-feed');
-			news_feed.empty();
-			data.forEach(function(record){
-				var li = $('<li></li>')
-				record.iso.forEach(function(iso){
-					li.addClass(iso)
-				});
+          <div id="country-inspector" class="country-inspector hidden"></div>
 
-				news_feed.append(li.append($('<a target="_blank"></a>').text(record.title).attr('href',record.url)));
-			});
-		});
-	</script>
+          <div class="feed-controls">
+            <input type="search" id="headline-search" class="search-input" placeholder="Filter headlines or sources…" aria-label="Search headlines" />
+            <label class="toggle-label small">
+              <input type="checkbox" id="intl-only-toggle" />
+              <span>Cross-border only</span>
+            </label>
+          </div>
 
-	<script type="text/javascript">
-    // print the date
-    var last_update = new Date();
-    var month = new Intl.DateTimeFormat('en-US', {month:'short'}).format(last_update);
-		
-    $('#day').text(last_update.getDate());
-		$('#month-year').text(month + ' '+last_update.getFullYear());
-    $('#hour').text(last_update.getHours() + ' ' + last_update.getMinutes());
+          <div id="headlines-list" class="headlines-list"></div>
+        </aside>
+      </div>
+    </section>
 
-    $.get('https://thenewsroom-world-data.s3-eu-west-1.amazonaws.com/last_update.json', function(data){
-      last_update = new Date(data.updated_at)
-      month = new Intl.DateTimeFormat('en-US', {month:'short'}).format(last_update);
-		  $('#day').text(last_update.getDate());
-		  $('#month-year').text(month + ' '+last_update.getFullYear());
-      $('#hour').text(last_update.getHours() + ':' + last_update.getMinutes());
+    <!-- VIEW 2: WORLD MAP -->
+    <section id="view-map" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Global Attention Map</h2>
+            <p class="card-sub">Choropleth shaded by Spotlight Score. Hover for breakdown, click any country to read its stories.</p>
+          </div>
+          <div id="map-legend" class="map-legend"></div>
+        </div>
+        <div id="world-map-container" class="viz-container map-container"></div>
+      </div>
+    </section>
 
-    });
+    <!-- VIEW 3: TIMELINE & MATRIX -->
+    <section id="view-timeline" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Coverage Over Time</h2>
+            <p class="card-sub">Daily Spotlight Score trajectory across top nations and continents.</p>
+          </div>
+          <div class="segmented" id="timeline-mode">
+            <button class="seg-btn active" data-mode="stream">Streamgraph</button>
+            <button class="seg-btn" data-mode="matrix">Country × Day Matrix</button>
+          </div>
+        </div>
+        <div id="timeline-container" class="viz-container timeline-container"></div>
+      </div>
+    </section>
 
-		// get the news
-		$.get('https://thenewsroom-world-data.s3-eu-west-1.amazonaws.com/aggregate_top_scores.json',function( data ){
-			var rainbow = $('#rainbow');
-			rainbow.empty();
-			var index = 1;
-			var size = data.length;
+    <!-- VIEW 4: RELATIONS (CHORD / CO-OCCURRENCE) -->
+    <section id="view-network" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Geopolitical Co-occurrence</h2>
+            <p class="card-sub">Countries frequently reported together in the same news articles. Hover an arc to inspect bilateral links.</p>
+          </div>
+        </div>
+        <div class="network-layout">
+          <div id="network-container" class="viz-container network-container"></div>
+          <div id="network-pairs" class="network-pairs"></div>
+        </div>
+      </div>
+    </section>
 
-			// document size
-			var body = document.body;
-			var html = document.documentElement;
+    <!-- VIEW 5: SOURCES & METHODOLOGY -->
+    <section id="view-sources" class="view-panel">
+      <div class="sources-grid">
+        <div class="card math-card">
+          <div class="card-header">
+            <div>
+              <h2>2026 Spotlight Scoring Model</h2>
+              <p class="card-sub">Transparent, publisher-balanced math replacing the 2013 prototype.</p>
+            </div>
+          </div>
+          <div id="math-explainer" class="math-body"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Worldwide Feed Roster</h2>
+              <p class="card-sub">Active RSS sources spanning all inhabited continents.</p>
+            </div>
+          </div>
+          <div id="sources-table-wrap" class="sources-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-			var page_height = Math.max( body.scrollHeight, body.offsetHeight, 
-                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+  <div id="viz-tooltip" class="viz-tooltip hidden" role="tooltip"></div>
 
-			var h_start = 300;
-			var h_end =   180;
-			var h_step =  (h_start - h_end)/size;
-			var h_current = h_start;
+  <footer class="footer">
+    <p>The Newsroom · Open-source global news spotlight · Data refreshed from worldwide RSS feeds</p>
+  </footer>
 
-			sum_rank = 0
-			data.forEach(function(entry){
-				console.log(entry[1])
-				sum_rank += parseFloat(entry[1])
-			});
-			console.log("sum_rank", sum_rank)
-			console.log("len ranks", data.length)
-			console.log("page height", page_height)
-			mul = page_height / sum_rank
-
-			data.forEach(function(entry){
-				var rank = entry[1]
-			
-				var label = $('<label>'+entry[0]+'</label>');
-				var a = $('<a href="#"></a>').on('click',function(){
-					$('#news-feed').find('li').not('.'+entry[2]).slideUp();
-					$('#news-feed').find('.'+entry[2]).slideDown();
-				});
-
-
-				//var li = $('<li data-rank="'+rank+'" class="color'+index+'""> </li>');
-				var li = $('<li  style="background-color:hsl('+h_current+',79%,54%)""> </li>')
-					.attr('data-rank',rank);
-				h_current -= h_step;
-				
-
-
-				var h = rank * mul;
-	 			if(h < 5) h = 5;
-	 			a.height(h);
-	 			var alpha = (h - 14) / 150;
-	 			if(alpha>0.5) alpha = 0.5;
-	 			var size = h / 2.5;
-	 			if(size<10) size = 10;
-	 			if(size>24) size = 24;
-	 			label.css('font-size',size+'px');
-	 			label.css('line-height',size+'px');
-	 			if(h<15)
-	 			 	{
-	 			 		label.hide()
-	 			 		a.css('display','block')
-	 				}
-	 			 	else
-	 			 	{
-	 			 		label.css('color', 'rgba(0,0,0,' + alpha + ')');
-	 			 		a.css('display','table')
-	 			 	}
-
-	 			 li.append(a.append(label))
-
-
-				rainbow.append(li)
-				index++;
-
-			})
-
-		});
-				
-	</script>
-
-	<script src="js/bamboo.0.1.js"></script>
-	<script>
-		var site = new Bamboo();
-	</script>
-	<script>
-		// $( "#rainbow>li>a" ).each(function( index ) {
- 	// 		 var h = (45-index)*2;
- 	// 		 if(h < 5) h = 5;
- 	// 		 $(this).height(h);
- 	// 		 var alpha = (h - 14) / 150;
- 	// 		 if(alpha>0.5) alpha = 0.5;
- 	// 		 var size = h / 2.5;
- 	// 		 if(size<10) size = 10;
- 	// 		 if(size>24) size = 24;
- 	// 		 $(this).show().find("label").css('font-size',size+'px');
- 	// 		 $(this).show().find("label").css('line-height',size+'px');
- 	// 		 if(h<15)
- 	// 		 	{
- 	// 		 		$(this).find("label").hide()
- 	// 		 		$(this).css('display','block')
- 	// 			}
- 	// 		 	else
- 	// 		 	{
- 	// 		 		$(this).show().find("label").css('color', 'rgba(0,0,0,' + alpha + ')');
- 	// 		 		$(this).css('display','table')
- 	// 		 	}
- 			 
- 	// 	});
-
-
-	</script>
-	
-
+  <script type="module" src="js/app.js"></script>
 </body>
-
-</html>	
+</html>

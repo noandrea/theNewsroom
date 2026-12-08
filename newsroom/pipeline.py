@@ -1,0 +1,577 @@
+"""Async ETL & static JSON export pipeline for The Newsroom."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+from calendar import timegm
+from collections import defaultdict
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+
+import feedparser
+import httpx
+import trafilatura
+from bs4 import BeautifulSoup
+
+from newsroom.db import DEFAULT_DB_PATH, NewsroomDB
+from newsroom.matcher import CountryMatcher
+from newsroom.scoring import (
+    HALF_LIFE_DAYS,
+    HOME_ORIGIN_DAMPENING,
+    REGION_BREADTH_BONUS,
+    TITLE_BOOST,
+    compute_cooccurrence_edges,
+    compute_daily_metrics,
+    compute_window_rankings,
+)
+
+log = logging.getLogger("newsroom")
+
+USER_AGENT = "TheNewsroom/2.0 (+https://github.com/noandrea/theNewsroom)"
+
+TRACKING_PARAMS = {
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "utm_id",
+    "fbclid",
+    "gclid",
+    "mc_cid",
+    "mc_eid",
+    "ref",
+    "src",
+    "ocid",
+    "ncid",
+}
+
+
+def canonicalize_url(raw_url: str) -> str:
+    """Strip common tracking query parameters and fragments for clean deduplication."""
+    parsed = urlparse(raw_url.strip())
+    query_pairs = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+        if k.lower() not in TRACKING_PARAMS and not k.lower().startswith("utm_")
+    ]
+    cleaned = parsed._replace(query=urlencode(query_pairs), fragment="")
+    return urlunparse(cleaned)
+
+
+def hash_url(url: str) -> str:
+    return hashlib.sha1(canonicalize_url(url).encode("utf-8")).hexdigest()
+
+
+def clean_html_text(raw: str | None) -> str:
+    if not raw:
+        return ""
+    if "<" not in raw and "&" not in raw:
+        return " ".join(raw.split())
+    soup = BeautifulSoup(raw, "html.parser")
+    return " ".join(soup.get_text(" ", strip=True).split())
+
+
+def parse_entry_datetime(entry: dict, fallback: datetime) -> datetime:
+    for field in ("published_parsed", "updated_parsed", "created_parsed"):
+        parsed = entry.get(field)
+        if parsed:
+            try:
+                dt = datetime.fromtimestamp(timegm(parsed), tz=UTC)
+                # Guard against bogus far-future timestamps from broken feeds
+                if dt > fallback + timedelta(hours=12):
+                    return fallback
+                return dt
+            except (OverflowError, ValueError, TypeError):
+                continue
+    return fallback
+
+
+async def _fetch_single_feed(
+    client: httpx.AsyncClient,
+    sem: asyncio.Semaphore,
+    feed_row: dict,
+    *,
+    force: bool = False,
+) -> tuple[int, int | None, bytes | None, str | None, str | None, str | None]:
+    headers: dict[str, str] = {}
+    if not force:
+        if feed_row["etag"]:
+            headers["If-None-Match"] = feed_row["etag"]
+        if feed_row["modified"]:
+            headers["If-Modified-Since"] = feed_row["modified"]
+
+    async with sem:
+        try:
+            resp = await client.get(feed_row["url"], headers=headers, follow_redirects=True, timeout=15.0)
+            if resp.status_code == 304:
+                return (feed_row["feed_id"], 304, None, feed_row["etag"], feed_row["modified"], None)
+            if resp.status_code >= 400:
+                return (
+                    feed_row["feed_id"],
+                    resp.status_code,
+                    None,
+                    None,
+                    None,
+                    f"HTTP {resp.status_code}",
+                )
+            return (
+                feed_row["feed_id"],
+                resp.status_code,
+                resp.content,
+                resp.headers.get("etag"),
+                resp.headers.get("last-modified"),
+                None,
+            )
+        except Exception as exc:
+            return (feed_row["feed_id"], None, None, None, None, str(exc)[:180])
+
+
+async def fetch_feeds_async(
+    db: NewsroomDB,
+    *,
+    max_entries_per_feed: int = 30,
+    max_age_days: int = 14,
+    concurrency: int = 12,
+    force: bool = False,
+) -> dict[str, int]:
+    feeds = [dict(r) for r in db.get_active_feeds()]
+    if not feeds:
+        log.warning("No active feeds found. Run `import` first.")
+        return {"feeds": 0, "new_articles": 0, "errors": 0}
+
+    now = datetime.now(UTC)
+    cutoff = now - timedelta(days=max_age_days)
+    sem = asyncio.Semaphore(concurrency)
+
+    async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT}) as client:
+        results = await asyncio.gather(*(_fetch_single_feed(client, sem, f, force=force) for f in feeds))
+
+    feed_by_id = {f["feed_id"]: f for f in feeds}
+    new_articles = 0
+    errors = 0
+
+    for feed_id, status, content, etag, modified, err in results:
+        feed_meta = feed_by_id[feed_id]
+        if err:
+            errors += 1
+            log.warning("Feed failed [%s]: %s", feed_meta["name"], err)
+            db.update_feed_state(feed_id, status=status, error=err)
+            continue
+
+        if status == 304 or content is None:
+            log.info("Feed unchanged (304) [%s]", feed_meta["name"])
+            db.update_feed_state(feed_id, status=304, last_update=now.isoformat(), error=None)
+            continue
+
+        parsed = feedparser.parse(content)
+        feed_new = 0
+        for entry in parsed.entries[:max_entries_per_feed]:
+            link = entry.get("link")
+            title = clean_html_text(entry.get("title"))
+            if not link or not title:
+                continue
+
+            pub_dt = parse_entry_datetime(entry, now)
+            if pub_dt < cutoff:
+                continue
+
+            desc_raw = entry.get("summary") or entry.get("description") or ""
+            desc = clean_html_text(desc_raw)
+            author = entry.get("author")
+            clean_url = canonicalize_url(link)
+            a_hash = hash_url(clean_url)
+
+            if db.insert_article(
+                article_hash=a_hash,
+                feed_id=feed_id,
+                url=clean_url,
+                title=title,
+                published=pub_dt,
+                author=author,
+                description=desc,
+            ):
+                feed_new += 1
+
+        new_articles += feed_new
+        db.update_feed_state(
+            feed_id,
+            etag=etag,
+            modified=modified,
+            last_update=now.isoformat(),
+            status=status,
+            error=None,
+        )
+        log.info("Feed [%s]: +%d new articles (%d parsed)", feed_meta["name"], feed_new, len(parsed.entries))
+
+    db.conn.commit()
+    return {"feeds": len(feeds), "new_articles": new_articles, "errors": errors}
+
+
+async def _extract_single_article(
+    client: httpx.AsyncClient,
+    sem: asyncio.Semaphore,
+    row: dict,
+) -> tuple[str, str, str, str | None, bool]:
+    """Return (hash, text, method, img_url, is_error)."""
+    fallback_text = (row.get("description") or "").strip()
+    async with sem:
+        try:
+            resp = await client.get(row["url"], follow_redirects=True, timeout=12.0)
+            if resp.status_code < 400 and resp.text:
+                extracted = trafilatura.extract(
+                    resp.text,
+                    include_comments=False,
+                    include_tables=False,
+                    no_fallback=False,
+                )
+                if extracted and len(extracted.strip()) >= 120:
+                    return (row["hash"], extracted.strip(), "trafilatura", None, False)
+            # Paywall / short page / blocked -> gracefully use RSS summary
+            if fallback_text:
+                return (row["hash"], fallback_text, "rss_summary", None, False)
+            return (row["hash"], row["title"], "title_only", None, False)
+        except Exception:
+            if fallback_text:
+                return (row["hash"], fallback_text, "rss_summary", None, False)
+            return (row["hash"], "", "", None, True)
+
+
+async def extract_articles_async(
+    db: NewsroomDB,
+    *,
+    limit: int | None = None,
+    concurrency: int = 12,
+    skip_network: bool = False,
+) -> dict[str, int]:
+    rows = [dict(r) for r in db.get_articles_to_extract(limit=limit)]
+    if not rows:
+        return {"processed": 0, "full_text": 0, "rss_fallback": 0, "errors": 0}
+
+    full_text = 0
+    rss_fallback = 0
+    errors = 0
+
+    if skip_network:
+        for row in rows:
+            text = (row.get("description") or row["title"] or "").strip()
+            method = "rss_summary" if row.get("description") else "title_only"
+            db.mark_article_extracted(row["hash"], content=text, method=method)
+            rss_fallback += 1
+        db.conn.commit()
+        return {
+            "processed": len(rows),
+            "full_text": 0,
+            "rss_fallback": rss_fallback,
+            "errors": 0,
+        }
+
+    sem = asyncio.Semaphore(concurrency)
+    async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT}) as client:
+        # Process in chunks to commit incrementally and avoid unbounded tasks
+        chunk_size = 60
+        for idx in range(0, len(rows), chunk_size):
+            batch = rows[idx : idx + chunk_size]
+            results = await asyncio.gather(*(_extract_single_article(client, sem, r) for r in batch))
+            for a_hash, text, method, img_url, is_err in results:
+                if is_err:
+                    db.mark_article_extract_error(a_hash)
+                    errors += 1
+                else:
+                    db.mark_article_extracted(a_hash, content=text, method=method, img_url=img_url)
+                    if method == "trafilatura":
+                        full_text += 1
+                    else:
+                        rss_fallback += 1
+            db.conn.commit()
+            log.info(
+                "Extracted %d/%d articles (full=%d, rss_fallback=%d, err=%d)",
+                min(idx + chunk_size, len(rows)),
+                len(rows),
+                full_text,
+                rss_fallback,
+                errors,
+            )
+
+    return {
+        "processed": len(rows),
+        "full_text": full_text,
+        "rss_fallback": rss_fallback,
+        "errors": errors,
+    }
+
+
+def analyze_articles(
+    db: NewsroomDB,
+    matcher: CountryMatcher | None = None,
+    *,
+    reanalyze: bool = False,
+) -> dict[str, int]:
+    matcher = matcher or CountryMatcher()
+    rows = db.get_articles_to_analyze(reanalyze=reanalyze)
+    matched_articles = 0
+    total_links = 0
+
+    for row in rows:
+        body = row["content"] or row["description"] or ""
+        matches = matcher.extract(row["title"], body)
+        db.save_article_matches(row["hash"], row["feed_id"], row["article_day"], matches)
+        if any(m.is_substantive for m in matches):
+            matched_articles += 1
+        total_links += len(matches)
+
+    db.conn.commit()
+    log.info(
+        "Analyzed %d articles (%d matched at least one country, %d country links)",
+        len(rows),
+        matched_articles,
+        total_links,
+    )
+    return {
+        "analyzed": len(rows),
+        "matched_articles": matched_articles,
+        "country_links": total_links,
+    }
+
+
+def export_static_data(
+    db: NewsroomDB,
+    output_dir: Path | str = Path("www/data"),
+    matcher: CountryMatcher | None = None,
+) -> dict[str, object]:
+    matcher = matcher or CountryMatcher()
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    now_iso = datetime.now(UTC).isoformat()
+    ref_day = db.fetch_latest_article_day() or datetime.now(UTC).date()
+
+    # Load 60 days of signals so 30d trend comparisons have full prior-period context
+    since_day = ref_day - timedelta(days=60)
+    signals = db.fetch_signals(since_day=since_day)
+    daily_metrics = compute_daily_metrics(signals)
+
+    def serialize_rankings(window_days: int, use_decay: bool) -> list[dict]:
+        ranked = compute_window_rankings(
+            signals,
+            daily_metrics,
+            reference_day=ref_day,
+            window_days=window_days,
+            use_decay=use_decay,
+        )
+        items = []
+        for rank_idx, r in enumerate(ranked, start=1):
+            c_info = matcher.countries.get(r.iso3)
+            items.append(
+                {
+                    "rank": rank_idx,
+                    "iso3": r.iso3,
+                    "iso2": c_info.iso2 if c_info else "",
+                    "iso_numeric": c_info.iso_numeric if c_info else "",
+                    "name": c_info.name if c_info else r.iso3,
+                    "continent": c_info.continent if c_info else "Unknown",
+                    "continent_code": c_info.continent_code if c_info else "UN",
+                    "score": r.score,
+                    "share_pct": r.share_pct,
+                    "articles": r.articles_count,
+                    "publishers": r.publishers_count,
+                    "regions": r.regions_count,
+                    "headlines": r.headline_count,
+                    "international_ratio": r.international_ratio,
+                    "trend_pct": r.trend_pct,
+                }
+            )
+        return items
+
+    rankings_1d = serialize_rankings(1, use_decay=False)
+    rankings_7d = serialize_rankings(7, use_decay=True)
+    rankings_30d = serialize_rankings(30, use_decay=True)
+
+    counts = db.summary_counts()
+    summary = {
+        "updated_at": now_iso,
+        "reference_day": ref_day.isoformat(),
+        "stats": counts,
+        "scoring_model": {
+            "version": "2026.1",
+            "formula": "ln(1 + A) * (1 + ln(1 + S)) * (1 + 0.25 * max(0, R - 1))",
+            "title_weight": 3.0,
+            "title_boost": TITLE_BOOST,
+            "home_origin_dampening": HOME_ORIGIN_DAMPENING,
+            "region_breadth_bonus": REGION_BREADTH_BONUS,
+            "recency_half_life_days": HALF_LIFE_DAYS,
+        },
+        "rankings": {
+            "1d": rankings_1d,
+            "7d": rankings_7d,
+            "30d": rankings_30d,
+        },
+    }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Headlines feed (latest 500 substantive stories)
+    headlines = db.fetch_recent_headlines(limit=500)
+    (out / "headlines.json").write_text(
+        json.dumps({"updated_at": now_iso, "items": headlines}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    # Timeline (last 30 days, top 35 countries by 30d score + continent totals)
+    window_start = ref_day - timedelta(days=29)
+    days_list = sorted({m.day for m in daily_metrics if window_start <= m.day <= ref_day})
+    if not days_list:
+        days_list = [ref_day]
+    day_strs = [d.isoformat() for d in days_list]
+
+    top_35 = [r["iso3"] for r in rankings_30d[:35]]
+    metric_lookup = {(m.day.isoformat(), m.iso3): m for m in daily_metrics}
+
+    series = []
+    for iso3 in top_35:
+        c_info = matcher.countries.get(iso3)
+        points = []
+        for ds in day_strs:
+            m = metric_lookup.get((ds, iso3))
+            points.append(
+                {
+                    "day": ds,
+                    "score": round(m.score, 2) if m else 0.0,
+                    "articles": m.articles_count if m else 0,
+                    "publishers": m.publishers_count if m else 0,
+                }
+            )
+        series.append(
+            {
+                "iso3": iso3,
+                "name": c_info.name if c_info else iso3,
+                "continent": c_info.continent if c_info else "Unknown",
+                "continent_code": c_info.continent_code if c_info else "UN",
+                "points": points,
+            }
+        )
+
+    continent_daily: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for m in daily_metrics:
+        ds = m.day.isoformat()
+        if ds in day_strs:
+            c_info = matcher.countries.get(m.iso3)
+            cont = c_info.continent if c_info else "Other"
+            continent_daily[cont][ds] += m.score
+
+    continents_series = [
+        {
+            "continent": cont,
+            "points": [{"day": ds, "score": round(day_map.get(ds, 0.0), 2)} for ds in day_strs],
+        }
+        for cont, day_map in sorted(continent_daily.items())
+    ]
+
+    timeline = {
+        "updated_at": now_iso,
+        "days": day_strs,
+        "countries": series,
+        "continents": continents_series,
+    }
+    (out / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Bilateral country co-occurrence network (top 30 countries over 7d, fallback to 30d if sparse)
+    top_net_isos = {r["iso3"] for r in rankings_7d[:30]}
+    edges = compute_cooccurrence_edges(
+        signals, reference_day=ref_day, window_days=7, top_countries=top_net_isos, min_shared=2
+    )
+    if len(edges) < 5:
+        top_net_isos = {r["iso3"] for r in rankings_30d[:30]}
+        edges = compute_cooccurrence_edges(
+            signals, reference_day=ref_day, window_days=30, top_countries=top_net_isos, min_shared=1
+        )
+    connected_isos = {e["source"] for e in edges} | {e["target"] for e in edges}
+    rank_lookup = {r["iso3"]: r for r in rankings_7d}
+    nodes = []
+    for iso3 in sorted(connected_isos, key=lambda i: rank_lookup.get(i, {}).get("score", 0), reverse=True):
+        c_info = matcher.countries.get(iso3)
+        r_meta = rank_lookup.get(iso3, {})
+        nodes.append(
+            {
+                "iso3": iso3,
+                "name": c_info.name if c_info else iso3,
+                "continent": c_info.continent if c_info else "Unknown",
+                "continent_code": c_info.continent_code if c_info else "UN",
+                "score": r_meta.get("score", 0),
+                "articles": r_meta.get("articles", 0),
+            }
+        )
+
+    network = {
+        "updated_at": now_iso,
+        "window_days": 7,
+        "nodes": nodes,
+        "edges": edges[:80],
+    }
+    (out / "network.json").write_text(json.dumps(network, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Sources report
+    sources = db.fetch_source_stats()
+    (out / "sources.json").write_text(
+        json.dumps({"updated_at": now_iso, "sources": sources}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    log.info(
+        "Exported static JSON to %s (%d countries in 7d, %d headlines, %d network edges)",
+        out,
+        len(rankings_7d),
+        len(headlines),
+        len(edges),
+    )
+    return {
+        "output_dir": str(out),
+        "countries_7d": len(rankings_7d),
+        "headlines": len(headlines),
+        "edges": len(edges),
+    }
+
+
+def run_full_pipeline(
+    *,
+    db_path: Path | str = DEFAULT_DB_PATH,
+    feeds_path: Path | str = Path("feeds.json"),
+    output_dir: Path | str = Path("www/data"),
+    max_entries_per_feed: int = 30,
+    max_age_days: int = 14,
+    extract_limit: int | None = None,
+    skip_extract_network: bool = False,
+    reanalyze: bool = False,
+    force_fetch: bool = False,
+) -> dict[str, object]:
+    matcher = CountryMatcher()
+    with NewsroomDB(db_path) as db:
+        db.seed_countries(matcher.all_countries())
+        if Path(feeds_path).exists():
+            db.import_feeds(feeds_path)
+        fetch_res = asyncio.run(
+            fetch_feeds_async(
+                db,
+                max_entries_per_feed=max_entries_per_feed,
+                max_age_days=max_age_days,
+                force=force_fetch,
+            )
+        )
+        extract_res = asyncio.run(
+            extract_articles_async(
+                db,
+                limit=extract_limit,
+                skip_network=skip_extract_network,
+            )
+        )
+        analyze_res = analyze_articles(db, matcher=matcher, reanalyze=reanalyze)
+        export_res = export_static_data(db, output_dir=output_dir, matcher=matcher)
+    return {
+        "fetch": fetch_res,
+        "extract": extract_res,
+        "analyze": analyze_res,
+        "export": export_res,
+    }

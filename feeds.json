@@ -1,0 +1,464 @@
+{
+  "feeds": [
+    {
+      "name": "UN News",
+      "publisher": "un-news",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "region": "INTL",
+      "origin_country": "INTL",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Global Voices",
+      "publisher": "global-voices",
+      "url": "https://globalvoices.org/feed/",
+      "region": "INTL",
+      "origin_country": "INTL",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "New York Times World",
+      "publisher": "nytimes",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+      "region": "NA",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "NPR World",
+      "publisher": "npr",
+      "url": "https://feeds.npr.org/1004/rss.xml",
+      "region": "NA",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Washington Post World",
+      "publisher": "washpost",
+      "url": "https://feeds.washingtonpost.com/rss/world",
+      "region": "NA",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "PBS NewsHour World",
+      "publisher": "pbs",
+      "url": "https://www.pbs.org/newshour/feeds/rss/world",
+      "region": "NA",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Christian Science Monitor World",
+      "publisher": "csmonitor",
+      "url": "https://rss.csmonitor.com/feeds/world",
+      "region": "NA",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Global News World",
+      "publisher": "globalnews",
+      "url": "https://globalnews.ca/world/feed/",
+      "region": "NA",
+      "origin_country": "CAN",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Mexico News Daily",
+      "publisher": "mexiconewsdaily",
+      "url": "https://mexiconewsdaily.com/feed/",
+      "region": "NA",
+      "origin_country": "MEX",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "MercoPress",
+      "publisher": "mercopress",
+      "url": "https://en.mercopress.com/rss/",
+      "region": "SA",
+      "origin_country": "URY",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Rio Times",
+      "publisher": "riotimes",
+      "url": "https://www.riotimesonline.com/feed/",
+      "region": "SA",
+      "origin_country": "BRA",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Buenos Aires Times",
+      "publisher": "batimes",
+      "url": "https://www.batimes.com.ar/feed",
+      "region": "SA",
+      "origin_country": "ARG",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Latin America Reports",
+      "publisher": "latamreports",
+      "url": "https://latinamericareports.com/feed/",
+      "region": "SA",
+      "origin_country": "COL",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Tico Times",
+      "publisher": "ticotimes",
+      "url": "https://ticotimes.net/feed",
+      "region": "SA",
+      "origin_country": "CRI",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "BBC World",
+      "publisher": "bbc",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "region": "EU",
+      "origin_country": "GBR",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "The Guardian World",
+      "publisher": "guardian",
+      "url": "https://www.theguardian.com/world/rss",
+      "region": "EU",
+      "origin_country": "GBR",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Deutsche Welle World",
+      "publisher": "dw",
+      "url": "https://rss.dw.com/rdf/rss-en-world",
+      "region": "EU",
+      "origin_country": "DEU",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "France 24",
+      "publisher": "france24",
+      "url": "https://www.france24.com/en/rss",
+      "region": "EU",
+      "origin_country": "FRA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Euronews",
+      "publisher": "euronews",
+      "url": "https://www.euronews.com/rss?level=theme&name=news",
+      "region": "EU",
+      "origin_country": "FRA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Der Spiegel International",
+      "publisher": "spiegel",
+      "url": "https://www.spiegel.de/international/index.rss",
+      "region": "EU",
+      "origin_country": "DEU",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Politico Europe",
+      "publisher": "politico-eu",
+      "url": "https://www.politico.eu/feed/",
+      "region": "EU",
+      "origin_country": "BEL",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "El País English",
+      "publisher": "elpais",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+      "region": "EU",
+      "origin_country": "ESP",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "RTÉ World",
+      "publisher": "rte",
+      "url": "https://www.rte.ie/feeds/rss/?index=/news/world/",
+      "region": "EU",
+      "origin_country": "IRL",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Balkan Insight",
+      "publisher": "balkaninsight",
+      "url": "https://balkaninsight.com/feed/",
+      "region": "EU",
+      "origin_country": "SRB",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "ANSA English",
+      "publisher": "ansa",
+      "url": "https://www.ansa.it/english/news/english_nr_rss.xml",
+      "region": "EU",
+      "origin_country": "ITA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Al Jazeera",
+      "publisher": "aljazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "region": "ME",
+      "origin_country": "QAT",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Middle East Eye",
+      "publisher": "middleeasteye",
+      "url": "https://www.middleeasteye.net/rss",
+      "region": "ME",
+      "origin_country": "GBR",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "The New Arab",
+      "publisher": "newarab",
+      "url": "https://www.newarab.com/rss",
+      "region": "ME",
+      "origin_country": "GBR",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Al-Monitor",
+      "publisher": "al-monitor",
+      "url": "https://www.al-monitor.com/rss",
+      "region": "ME",
+      "origin_country": "USA",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Africanews",
+      "publisher": "africanews",
+      "url": "https://www.africanews.com/feed/rss",
+      "region": "AF",
+      "origin_country": "COG",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "AllAfrica",
+      "publisher": "allafrica",
+      "url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+      "region": "AF",
+      "origin_country": "ZAF",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "The Africa Report",
+      "publisher": "africareport",
+      "url": "https://www.theafricareport.com/feed/",
+      "region": "AF",
+      "origin_country": "FRA",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Daily Maverick",
+      "publisher": "dailymaverick",
+      "url": "https://www.dailymaverick.co.za/dmrss/",
+      "region": "AF",
+      "origin_country": "ZAF",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "BBC Africa",
+      "publisher": "bbc",
+      "url": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+      "region": "AF",
+      "origin_country": "GBR",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "South China Morning Post",
+      "publisher": "scmp",
+      "url": "https://www.scmp.com/rss/91/feed/",
+      "region": "AS",
+      "origin_country": "HKG",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Channel NewsAsia World",
+      "publisher": "cna",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311",
+      "region": "AS",
+      "origin_country": "SGP",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "The Straits Times World",
+      "publisher": "straitstimes",
+      "url": "https://www.straitstimes.com/news/world/rss.xml",
+      "region": "AS",
+      "origin_country": "SGP",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "The Hindu International",
+      "publisher": "thehindu",
+      "url": "https://www.thehindu.com/news/international/feeder/default.rss",
+      "region": "AS",
+      "origin_country": "IND",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "NDTV World",
+      "publisher": "ndtv",
+      "url": "https://feeds.feedburner.com/ndtvnews-world-news",
+      "region": "AS",
+      "origin_country": "IND",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Japan Today",
+      "publisher": "japantoday",
+      "url": "https://japantoday.com/feed",
+      "region": "AS",
+      "origin_country": "JPN",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Korea Times World",
+      "publisher": "koreatimes",
+      "url": "https://feed.koreatimes.co.kr/k/world.xml",
+      "region": "AS",
+      "origin_country": "KOR",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "Dawn",
+      "publisher": "dawn",
+      "url": "https://www.dawn.com/feeds/home",
+      "region": "AS",
+      "origin_country": "PAK",
+      "lang": "en",
+      "topic": "regional",
+      "active": true
+    },
+    {
+      "name": "Bangkok Post World",
+      "publisher": "bangkokpost",
+      "url": "https://www.bangkokpost.com/rss/data/world.xml",
+      "region": "AS",
+      "origin_country": "THA",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "ABC News Australia World",
+      "publisher": "abc-au",
+      "url": "https://www.abc.net.au/news/feed/45910/rss.xml",
+      "region": "OC",
+      "origin_country": "AUS",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "SBS News World",
+      "publisher": "sbs-au",
+      "url": "https://www.sbs.com.au/news/topic/world/feed",
+      "region": "OC",
+      "origin_country": "AUS",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    },
+    {
+      "name": "RNZ World",
+      "publisher": "rnz",
+      "url": "https://www.rnz.co.nz/rss/world.xml",
+      "region": "OC",
+      "origin_country": "NZL",
+      "lang": "en",
+      "topic": "world",
+      "active": true
+    }
+  ]
+}
