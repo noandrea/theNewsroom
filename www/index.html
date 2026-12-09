@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2026.13" />
+  <link rel="stylesheet" href="css/styles.css?v=2026.14" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 </head>
@@ -35,7 +35,13 @@
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <div>
-          <h1 class="brand-title">The Newsroom</h1>
+          <div class="brand-row">
+            <h1 class="brand-title">The Newsroom</h1>
+            <div class="edition-switcher" role="navigation" aria-label="Newsroom editions">
+              <span class="edition-pill active" aria-current="page">World</span>
+              <a class="edition-pill" href="https://crypto.thenewsroom.world/">Crypto</a>
+            </div>
+          </div>
           <p class="brand-sub">Which country is in the global spotlight</p>
         </div>
       </div>
@@ -312,7 +318,7 @@
   <div id="viz-tooltip" class="viz-tooltip hidden" role="tooltip"></div>
 
   <footer class="footer">
-    <p>The Newsroom · Open-source global news spotlight · Data refreshed from worldwide RSS feeds</p>
+    <p>The Newsroom · Open-source global news spotlight · Data refreshed from worldwide RSS feeds · <a href="https://crypto.thenewsroom.world/" class="footer-link">Crypto Edition ↗</a></p>
   </footer>
 
   <script type="module" src="js/app.js?v=2026.12"></script>

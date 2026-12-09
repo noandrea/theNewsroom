@@ -92,6 +92,13 @@ html, body {
   flex-shrink: 0;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .brand-title {
   margin: 0;
   font-family: "Instrument Serif", Georgia, serif;
@@ -101,8 +108,38 @@ html, body {
   line-height: 1.05;
 }
 
+.edition-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+
+.edition-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+a.edition-pill:hover {
+  color: var(--text);
+}
+
+.edition-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .brand-sub {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
@@ -1435,6 +1472,16 @@ table.sources-table th {
   color: var(--text-faint);
   font-size: 0.78rem;
   border-top: 1px solid var(--border);
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
 }
 
 .empty-state {
