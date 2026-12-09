@@ -11,7 +11,7 @@ import {
 } from "./data.js?v=2026.4";
 import { renderNetwork } from "./views/network.js?v=2026.4";
 import { renderSources } from "./views/sources.js?v=2026.4";
-import { renderSpotlight } from "./views/spotlight.js?v=2026.6";
+import { renderSpotlight } from "./views/spotlight.js?v=2026.8";
 import { renderTimeline } from "./views/timeline.js?v=2026.4";
 import { renderWorldMap } from "./views/worldmap.js?v=2026.4";
 
@@ -334,6 +334,18 @@ function setView(viewName) {
   renderActiveView();
 }
 
+function scrollToSelectedCountry() {
+  if (!state.selectedCountry) return;
+  requestAnimationFrame(() => {
+    const row = document.querySelector(`#rainbow-list .rainbow-row[data-iso="${CSS.escape(state.selectedCountry)}"]`);
+    if (!row) return;
+    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.classList.remove("just-focused");
+    void row.offsetWidth;
+    row.classList.add("just-focused");
+  });
+}
+
 function inspectCountry(iso3) {
   state.selectedCountry = iso3;
   if (state.activeView !== "spotlight") {
@@ -341,7 +353,10 @@ function inspectCountry(iso3) {
   } else {
     syncUrlState();
   }
-  maybeBackfillCountryHeadlines().then(() => renderActiveView());
+  maybeBackfillCountryHeadlines().then(() => {
+    renderActiveView();
+    scrollToSelectedCountry();
+  });
 }
 
 function resetFiltersForGlobalView() {
@@ -370,7 +385,7 @@ const callbacks = {
     syncUrlState();
     maybeBackfillCountryHeadlines().then(() => {
       renderActiveView();
-      document.querySelector(".feed-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      scrollToSelectedCountry();
     });
   },
   onResetLens() {

@@ -167,7 +167,9 @@ function renderRainbow(rankings, selectedCountry, byContinent, lensMeta, onSelec
   }
 
   const maxScore = Math.max(...rankings.map((r) => r.score), 1);
-  const topList = rankings.slice(0, 45);
+  const selectedIdx = selectedCountry ? rankings.findIndex((r) => r.iso3 === selectedCountry) : -1;
+  const visibleCount = selectedIdx >= 45 ? Math.min(rankings.length, selectedIdx + 3) : 45;
+  const topList = rankings.slice(0, visibleCount);
   const isLens = lensMeta.key !== "ALL";
 
   const html = topList
