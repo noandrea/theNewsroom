@@ -12,27 +12,42 @@ export function getDataBaseUrl() {
   return "./data";
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url, { cache: "no-cache" });
+async function fetchJson(url, cacheMode = "no-cache") {
+  const res = await fetch(url, { cache: cacheMode });
   if (!res.ok) {
     throw new Error(`Failed to fetch ${url} (HTTP ${res.status})`);
   }
   return res.json();
 }
 
-export async function loadAllData() {
+export async function loadAllData({ bustCache = false } = {}) {
   const base = getDataBaseUrl();
+  const mode = bustCache ? "reload" : "no-cache";
   const [summary, headlines, timeline, network, sources] = await Promise.all([
-    fetchJson(`${base}/summary.json`),
-    fetchJson(`${base}/headlines.json`),
-    fetchJson(`${base}/timeline.json`),
-    fetchJson(`${base}/network.json`),
-    fetchJson(`${base}/sources.json`),
+    fetchJson(`${base}/summary.json`, mode),
+    fetchJson(`${base}/headlines.json`, mode),
+    fetchJson(`${base}/timeline.json`, mode),
+    fetchJson(`${base}/network.json`, mode),
+    fetchJson(`${base}/sources.json`, mode),
   ]);
   return { summary, headlines, timeline, network, sources };
 }
 
+export async function checkRemoteVersion() {
+  const base = getDataBaseUrl();
+  try {
+    return await fetchJson(`${base}/version.json`, "no-store");
+  } catch {
+    const summary = await fetchJson(`${base}/summary.json`, "no-store");
+    return { updated_at: summary.updated_at, reference_day: summary.reference_day };
+  }
+}
+
 const archiveCache = new Map();
+
+export function clearArchiveCache() {
+  archiveCache.clear();
+}
 
 export async function loadArchiveDay(dayStr) {
   if (archiveCache.has(dayStr)) {

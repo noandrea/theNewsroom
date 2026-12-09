@@ -756,6 +756,16 @@ def export_static_data(
     # Social OpenGraph preview card (1200x630 PNG)
     generate_og_card(summary, out / "og-card.png")
 
+    # Lightweight version pointer written last so clients never see a new timestamp before files are ready
+    (out / "version.json").write_text(
+        json.dumps(
+            {"updated_at": now_iso, "reference_day": ref_day.isoformat()},
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
     log.info(
         "Exported static JSON to %s (%d countries in 7d, %d headlines, %d network edges, %d archive snapshots)",
         out,

@@ -1,4 +1,6 @@
 import {
+  checkRemoteVersion,
+  clearArchiveCache,
   formatDayLabel,
   formatShortDay,
   formatUpdated,
@@ -8,7 +10,7 @@ import {
   loadAllData,
   loadArchiveDay,
   showTooltip,
-} from "./data.js?v=2026.4";
+} from "./data.js?v=2026.12";
 import { renderNetwork } from "./views/network.js?v=2026.10";
 import { renderSources } from "./views/sources.js?v=2026.4";
 import { renderSpotlight } from "./views/spotlight.js?v=2026.8";
@@ -34,7 +36,11 @@ const state = {
   timelineMode: "stream",
   playTimer: null,
   loadToken: 0,
+  lastPollAt: 0,
+  isRefreshing: false,
 };
+
+const POLL_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes (matches edge cache)
 
 const VALID_VIEWS = new Set(["spotlight", "map", "timeline", "network", "sources"]);
 const VALID_WINDOWS = new Set(["1d", "7d", "30d"]);
@@ -589,9 +595,89 @@ function bindShareMenu() {
   });
 }
 
+async function reloadLiveData({ force = false } = {}) {
+  if (state.isRefreshing) return;
+  const refreshBtn = document.getElementById("refresh-btn");
+  const updatePill = document.getElementById("update-pill");
+  state.isRefreshing = true;
+  refreshBtn?.classList.remove("fresh");
+  refreshBtn?.classList.add("spinning");
+
+  try {
+    const currentStamp = state.liveData?.summary?.updated_at;
+    let hasNewer = force;
+    if (!force) {
+      const remote = await checkRemoteVersion();
+      state.lastPollAt = Date.now();
+      hasNewer = Boolean(remote?.updated_at && remote.updated_at !== currentStamp);
+    }
+
+    if (hasNewer) {
+      clearArchiveCache();
+      state.liveData = await loadAllData({ bustCache: true });
+      state.availableDays = state.liveData.summary.available_days || [];
+      if (state.selectedDay) {
+        const stillExists = state.availableDays.some((d) => d.day === state.selectedDay);
+        if (stillExists) {
+          state.activeSnapshot = await loadArchiveDay(state.selectedDay);
+        } else {
+          state.selectedDay = null;
+          state.activeSnapshot = null;
+        }
+      }
+      state.data = buildEffectiveData();
+      await maybeBackfillCountryHeadlines();
+      updatePill?.classList.add("hidden");
+      renderTimeBar();
+      renderStatusStrip();
+      renderActiveView();
+    }
+
+    if (refreshBtn) {
+      refreshBtn.classList.add("fresh");
+      refreshBtn.title = hasNewer ? "Updated to latest data" : "Already up to date";
+      setTimeout(() => {
+        refreshBtn.classList.remove("fresh");
+        refreshBtn.title = "Check for fresh data";
+      }, 2200);
+    }
+  } catch (err) {
+    console.warn("Refresh check failed:", err);
+  } finally {
+    state.isRefreshing = false;
+    refreshBtn?.classList.remove("spinning");
+  }
+}
+
+async function pollForUpdate() {
+  if (!state.liveData || document.visibilityState !== "visible" || state.isRefreshing) return;
+  state.lastPollAt = Date.now();
+  try {
+    const remote = await checkRemoteVersion();
+    const currentStamp = state.liveData.summary?.updated_at;
+    if (remote?.updated_at && currentStamp && remote.updated_at !== currentStamp) {
+      document.getElementById("update-pill")?.classList.remove("hidden");
+    }
+  } catch {
+    // Ignore transient network hiccups during background poll
+  }
+}
+
+function startUpdatePolling() {
+  state.lastPollAt = Date.now();
+  setInterval(pollForUpdate, POLL_INTERVAL_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - state.lastPollAt >= POLL_INTERVAL_MS) {
+      pollForUpdate();
+    }
+  });
+}
+
 function bindControls() {
   bindTooltips();
   bindShareMenu();
+  document.getElementById("refresh-btn")?.addEventListener("click", () => reloadLiveData({ force: false }));
+  document.getElementById("update-pill")?.addEventListener("click", () => reloadLiveData({ force: true }));
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
   });
@@ -775,6 +861,7 @@ async function init() {
     } else {
       renderActiveView();
     }
+    startUpdatePolling();
   } catch (err) {
     loading.classList.add("hidden");
     errBox.textContent = `Could not load spotlight data: ${err.message}. Run 'thenewsroom run' and serve via 'thenewsroom serve'.`;

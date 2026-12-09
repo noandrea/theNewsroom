@@ -79,8 +79,20 @@ def test_db_analyze_and_export_contract(tmp_path):
         export_res = export_static_data(db, output_dir=out_dir, matcher=matcher)
         assert export_res["countries_7d"] >= 2
 
-    for fname in ("summary.json", "headlines.json", "timeline.json", "network.json", "sources.json", "og-card.png"):
+    for fname in (
+        "summary.json",
+        "headlines.json",
+        "timeline.json",
+        "network.json",
+        "sources.json",
+        "version.json",
+        "og-card.png",
+    ):
         assert (out_dir / fname).exists()
+
+    version_data = json.loads((out_dir / "version.json").read_text(encoding="utf-8"))
+    assert version_data["reference_day"] == "2026-12-08"
+    assert version_data["updated_at"]
 
     from PIL import Image
 
