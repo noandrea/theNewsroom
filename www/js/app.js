@@ -11,7 +11,7 @@ import {
 } from "./data.js?v=2026.4";
 import { renderNetwork } from "./views/network.js?v=2026.4";
 import { renderSources } from "./views/sources.js?v=2026.4";
-import { renderSpotlight } from "./views/spotlight.js?v=2026.5";
+import { renderSpotlight } from "./views/spotlight.js?v=2026.6";
 import { renderTimeline } from "./views/timeline.js?v=2026.4";
 import { renderWorldMap } from "./views/worldmap.js?v=2026.4";
 
@@ -189,7 +189,10 @@ function renderTimeBar() {
 
   dateLabel.textContent = formatDayLabel(entry?.day || state.liveData.summary.reference_day);
   if (entry && entry.top_country) {
-    const artPart = typeof entry.articles === "number" ? ` · ${entry.articles} stories` : "";
+    const artPart =
+      typeof entry.articles === "number"
+        ? ` · ${entry.articles} ${entry.articles === 1 ? "story" : "stories"}`
+        : "";
     teaser.textContent = `#1 ${entry.top_country}${artPart}`;
   } else {
     teaser.textContent = "";
@@ -340,11 +343,42 @@ function inspectCountry(iso3) {
   maybeBackfillCountryHeadlines().then(() => renderActiveView());
 }
 
+function resetFiltersForGlobalView() {
+  state.mediaLens = "ALL";
+  state.continent = "ALL";
+  state.searchQuery = "";
+  document.querySelectorAll(".lens-chip").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lens === "ALL");
+  });
+  document.querySelectorAll("#continent-filters .chip").forEach((c) => {
+    c.classList.toggle("active", c.dataset.continent === "ALL");
+  });
+  const searchInput = document.getElementById("headline-search");
+  if (searchInput) searchInput.value = "";
+}
+
 const callbacks = {
   onSelectCountry(iso3) {
     state.selectedCountry = iso3;
     syncUrlState();
     maybeBackfillCountryHeadlines().then(() => renderActiveView());
+  },
+  onSelectBriefingCountry(iso3) {
+    resetFiltersForGlobalView();
+    state.selectedCountry = iso3;
+    syncUrlState();
+    maybeBackfillCountryHeadlines().then(() => {
+      renderActiveView();
+      document.querySelector(".feed-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  },
+  onResetLens() {
+    state.mediaLens = "ALL";
+    document.querySelectorAll(".lens-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lens === "ALL");
+    });
+    syncUrlState();
+    renderActiveView();
   },
   onInspectCountry: inspectCountry,
   onInspectCountryAtDay(iso3, dayStr) {

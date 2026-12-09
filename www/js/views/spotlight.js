@@ -28,7 +28,7 @@ export function renderSpotlight(state, callbacks) {
       ? rawRankings
       : rawRankings.filter((r) => r.continent_code === continent);
 
-  renderBriefing(data.summary.briefing, selectedDay, callbacks.onSelectCountry);
+  renderBriefing(data.summary.briefing, selectedDay, callbacks.onSelectBriefingCountry || callbacks.onSelectCountry);
   updateLensHeader(lensMeta, windowKey, data.summary.stats);
   renderRainbow(filtered, selectedCountry, colorByContinent, lensMeta, callbacks.onSelectCountry);
   renderInspector(filtered, rawRankings, selectedCountry, selectedDay, lensMeta);
@@ -40,7 +40,7 @@ export function renderSpotlight(state, callbacks) {
     searchQuery,
     intlOnly,
     groupStories,
-    callbacks.onSelectCountry
+    callbacks
   );
 }
 
@@ -346,8 +346,9 @@ function renderHeadlines(
   searchQuery,
   intlOnly,
   groupStories,
-  onSelectCountry
+  callbacks
 ) {
+  const onSelectCountry = callbacks.onSelectCountry;
   const container = document.getElementById("headlines-list");
   const q = (searchQuery || "").trim().toLowerCase();
 
@@ -373,10 +374,19 @@ function renderHeadlines(
   });
 
   if (!matching.length) {
-    const emptyMsg = selectedDay
-      ? `No stories matching this filter on ${formatDayLabel(selectedDay)}.`
-      : "No headlines match the current filters.";
-    container.innerHTML = `<div class="empty-state">${escapeHtml(emptyMsg)}</div>`;
+    let emptyHtml;
+    if (lensMeta.key !== "ALL" && selectedCountry) {
+      emptyHtml = `<div class="empty-state">No stories for this country under the <strong>${escapeHtml(lensMeta.label)}</strong> lens.<br/><button class="ghost-btn reset-lens-btn" style="margin-top:10px;" type="button">Switch to All Global</button></div>`;
+    } else {
+      const emptyMsg = selectedDay
+        ? `No stories matching this filter on ${formatDayLabel(selectedDay)}.`
+        : "No headlines match the current filters.";
+      emptyHtml = `<div class="empty-state">${escapeHtml(emptyMsg)}</div>`;
+    }
+    container.innerHTML = emptyHtml;
+    container.querySelector(".reset-lens-btn")?.addEventListener("click", () => {
+      if (callbacks.onResetLens) callbacks.onResetLens();
+    });
     return;
   }
 
