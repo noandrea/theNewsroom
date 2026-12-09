@@ -1,4 +1,4 @@
-import { escapeHtml, hideTooltip, showTooltip } from "../data.js";
+import { escapeHtml, getActiveRankings, getLensMeta, hideTooltip, showTooltip } from "../data.js";
 
 let cachedWorldTopo = null;
 
@@ -13,10 +13,22 @@ async function getWorldTopology() {
 export async function renderWorldMap(state, callbacks) {
   const container = document.getElementById("world-map-container");
   const legendEl = document.getElementById("map-legend");
-  const rankings = state.data.summary.rankings[state.windowKey] || [];
+  const lensMeta = getLensMeta(state.data, state.mediaLens);
+  const rankings = getActiveRankings(state.data, state.windowKey, state.mediaLens);
   const filtered = state.continent === "ALL"
     ? rankings
     : rankings.filter((r) => r.continent_code === state.continent);
+
+  const mapHeading = document.getElementById("map-heading");
+  const mapSub = document.getElementById("map-sub");
+  if (mapHeading && mapSub) {
+    mapHeading.textContent =
+      lensMeta.key === "ALL" ? "Global Attention Map" : `Attention Map · ${lensMeta.label} Media Lens`;
+    mapSub.textContent =
+      lensMeta.key === "ALL"
+        ? "Choropleth shaded by Spotlight Score. Hover for breakdown, click any country to read its stories."
+        : `Countries covered by ${lensMeta.label} outlets. Click any country to read its stories through this lens.`;
+  }
 
   const byNumeric = new Map();
   const byName = new Map();
@@ -105,11 +117,15 @@ export async function renderWorldMap(state, callbacks) {
         showTooltip(`<strong>${escapeHtml(label)}</strong><span>No substantive coverage in window</span>`, event);
         return;
       }
+      const topicsLine =
+        rec.topics && rec.topics.length
+          ? `<div style="margin-top:3px;color:var(--text-muted);">Topics: ${escapeHtml(rec.topics.join(", "))}</div>`
+          : "";
       showTooltip(
         `<strong>#${rec.rank} ${escapeHtml(rec.name)}</strong>
          <div>Spotlight Score: <span class="mono">${rec.score.toFixed(2)}</span> (${rec.share_pct.toFixed(1)}%)</div>
-         <div>${rec.articles} articles · ${rec.publishers} publishers · ${rec.regions} regions</div>
-         <div>Cross-border coverage: <span class="mono">${Math.round(rec.international_ratio * 100)}%</span></div>`,
+         <div>${rec.articles} articles · ${rec.publishers} publishers</div>
+         ${topicsLine}`,
         event
       );
     })

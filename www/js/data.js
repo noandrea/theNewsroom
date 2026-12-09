@@ -67,6 +67,32 @@ export function formatShortDay(dayStr) {
   });
 }
 
+export function getLensMeta(data, mediaLens) {
+  if (!mediaLens || mediaLens === "ALL") {
+    return { key: "ALL", label: "All Global", regions: null };
+  }
+  const persp = data.summary?.perspectives?.[mediaLens];
+  if (!persp) {
+    return { key: "ALL", label: "All Global", regions: null };
+  }
+  return {
+    key: mediaLens,
+    label: persp.label || mediaLens,
+    regions: new Set(persp.regions || []),
+  };
+}
+
+export function getActiveRankings(data, windowKey, mediaLens) {
+  if (mediaLens && mediaLens !== "ALL") {
+    const persp = data.summary?.perspectives?.[mediaLens];
+    if (persp) {
+      const wKey = windowKey === "1d" ? "1d" : "7d";
+      return persp[wKey] || [];
+    }
+  }
+  return data.summary?.rankings?.[windowKey] || [];
+}
+
 export const CONTINENT_COLORS = {
   EU: "#38bdf8",
   AS: "#fb923c",

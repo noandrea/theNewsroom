@@ -22,6 +22,28 @@ HOME_ORIGIN_DAMPENING = 0.65
 REGION_BREADTH_BONUS = 0.25
 HALF_LIFE_DAYS = 3.0
 
+PERSPECTIVE_LENSES: dict[str, tuple[str, frozenset[str]]] = {
+    "EU": ("Europe", frozenset({"EU"})),
+    "NA": ("North America", frozenset({"NA"})),
+    "AS": ("Asia-Pacific", frozenset({"AS", "OC"})),
+    "ME": ("Middle East", frozenset({"ME"})),
+    "AF": ("Africa", frozenset({"AF"})),
+    "SA": ("Latin America", frozenset({"SA"})),
+}
+
+WESTERN_REGIONS: frozenset[str] = frozenset({"NA", "EU"})
+NON_WESTERN_REGIONS: frozenset[str] = frozenset({"AF", "AS", "ME", "SA", "OC"})
+REGION_DISPLAY: dict[str, str] = {
+    "AF": "Africa",
+    "AS": "Asia",
+    "OC": "Oceania",
+    "ME": "Middle East",
+    "SA": "Latin America",
+    "EU": "Europe",
+    "NA": "North America",
+    "INTL": "Global",
+}
+
 
 @dataclass(frozen=True)
 class ArticleCountrySignal:
@@ -204,7 +226,7 @@ def compute_window_rankings(
         n_intl = len(intl_by_country[iso])
         prior = prior_score_by_country.get(iso, 0.0)
         trend_pct: float | None = None
-        if prior > 0.25:
+        if prior >= 2.0:
             trend_pct = round(((sc - prior) / prior) * 100.0, 1)
 
         ranked.append(
@@ -269,3 +291,92 @@ def compute_cooccurrence_edges(
         )
     edges.sort(key=lambda e: (e["count"], e["strength"]), reverse=True)
     return edges
+
+
+def compute_perspective_rankings(
+    signals: Iterable[ArticleCountrySignal],
+    reference_day: date,
+    *,
+    window_days: int = 7,
+    use_decay: bool = True,
+) -> dict[str, list[RankedCountry]]:
+    """Compute country rankings separately for each regional media lens."""
+    all_signals = list(signals)
+    by_lens: dict[str, list[RankedCountry]] = {}
+    for lens_key, (_, regions) in PERSPECTIVE_LENSES.items():
+        subset = [s for s in all_signals if s.feed_region in regions]
+        if not subset:
+            by_lens[lens_key] = []
+            continue
+        daily = compute_daily_metrics(subset)
+        by_lens[lens_key] = compute_window_rankings(
+            subset,
+            daily,
+            reference_day=reference_day,
+            window_days=window_days,
+            use_decay=use_decay,
+        )
+    return by_lens
+
+
+def compute_blindspot_candidates(
+    signals: Iterable[ArticleCountrySignal],
+    ranked_7d: Iterable[RankedCountry],
+    reference_day: date,
+    *,
+    window_days: int = 7,
+) -> list[dict]:
+    """Identify countries with strong regional coverage but minimal EU/NA media attention."""
+    start_day = reference_day - timedelta(days=window_days - 1)
+    rank_by_iso = {r.iso3: r for r in ranked_7d}
+
+    pubs_by_region: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    for sig in signals:
+        if not sig.is_substantive:
+            continue
+        if start_day <= sig.article_day <= reference_day and sig.publisher and sig.feed_region:
+            pubs_by_region[sig.country_iso3][sig.feed_region].add(sig.publisher)
+
+    candidates: list[dict] = []
+    for iso3, region_map in pubs_by_region.items():
+        r = rank_by_iso.get(iso3)
+        if not r or r.articles_count < 2:
+            continue
+
+        west_pubs: set[str] = set()
+        non_west_pubs: set[str] = set()
+        non_west_region_counts: dict[str, int] = {}
+
+        for reg, pubs in region_map.items():
+            if reg in WESTERN_REGIONS:
+                west_pubs |= pubs
+            elif reg in NON_WESTERN_REGIONS:
+                non_west_pubs |= pubs
+                non_west_region_counts[reg] = len(pubs)
+
+        total_regional = len(west_pubs | non_west_pubs)
+        if len(non_west_pubs) < 2 or total_regional == 0:
+            continue
+        non_west_share = len(non_west_pubs) / total_regional
+        if len(west_pubs) <= 1 and non_west_share >= 0.70:
+            top_regs = sorted(non_west_region_counts.items(), key=lambda x: x[1], reverse=True)
+            covered_by = [REGION_DISPLAY.get(reg, reg) for reg, _ in top_regs[:2]]
+            candidates.append(
+                {
+                    "iso3": iso3,
+                    "score": r.score,
+                    "articles": r.articles_count,
+                    "publishers": r.publishers_count,
+                    "western_publishers": len(west_pubs),
+                    "non_western_publishers": len(non_west_pubs),
+                    "non_western_share_pct": round(non_west_share * 100.0, 1),
+                    "covered_by_regions": covered_by,
+                }
+            )
+
+    # Prioritize 0-Western-coverage blindspots first, then highest spotlight score
+    candidates.sort(
+        key=lambda c: (c["western_publishers"] == 0, c["non_western_publishers"], c["score"]),
+        reverse=True,
+    )
+    return candidates

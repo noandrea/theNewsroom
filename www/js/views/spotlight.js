@@ -1,37 +1,178 @@
-import { countryColor, escapeHtml, formatDayLabel, formatRelativeTime } from "../data.js";
+import {
+  countryColor,
+  escapeHtml,
+  formatDayLabel,
+  formatRelativeTime,
+  getActiveRankings,
+  getLensMeta,
+} from "../data.js";
 
 export function renderSpotlight(state, callbacks) {
-  const { data, windowKey, continent, selectedCountry, selectedDay, colorByContinent, searchQuery, intlOnly } = state;
-  const rawRankings = data.summary.rankings[windowKey] || [];
-  const filtered = continent === "ALL"
-    ? rawRankings
-    : rawRankings.filter((r) => r.continent_code === continent);
+  const {
+    data,
+    windowKey,
+    continent,
+    mediaLens,
+    selectedCountry,
+    selectedDay,
+    colorByContinent,
+    searchQuery,
+    intlOnly,
+    groupStories,
+  } = state;
 
-  renderRainbow(filtered, selectedCountry, colorByContinent, callbacks.onSelectCountry);
-  renderInspector(filtered, rawRankings, selectedCountry, selectedDay);
-  renderHeadlines(data.headlines.items || [], selectedCountry, selectedDay, searchQuery, intlOnly, callbacks.onSelectCountry);
+  const lensMeta = getLensMeta(data, mediaLens);
+  const rawRankings = getActiveRankings(data, windowKey, mediaLens);
+  const filtered =
+    continent === "ALL"
+      ? rawRankings
+      : rawRankings.filter((r) => r.continent_code === continent);
+
+  renderBriefing(data.summary.briefing, selectedDay, callbacks.onSelectCountry);
+  updateLensHeader(lensMeta, windowKey, data.summary.stats);
+  renderRainbow(filtered, selectedCountry, colorByContinent, lensMeta, callbacks.onSelectCountry);
+  renderInspector(filtered, rawRankings, selectedCountry, selectedDay, lensMeta);
+  renderHeadlines(
+    data.headlines.items || [],
+    selectedCountry,
+    selectedDay,
+    lensMeta,
+    searchQuery,
+    intlOnly,
+    groupStories,
+    callbacks.onSelectCountry
+  );
 }
 
-function renderRainbow(rankings, selectedCountry, byContinent, onSelectCountry) {
+function renderTopicPills(topics) {
+  if (!topics || !topics.length) return "";
+  return `<div class="topic-pills">${topics
+    .slice(0, 3)
+    .map((t) => `<span class="topic-pill">${escapeHtml(t)}</span>`)
+    .join("")}</div>`;
+}
+
+function renderBriefing(briefing, selectedDay, onSelectCountry) {
+  const container = document.getElementById("briefing-strip");
+  if (!container) return;
+  if (!briefing || (!briefing.top_spotlight && !briefing.biggest_surge && !briefing.blindspot)) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const cards = [];
+
+  if (briefing.top_spotlight) {
+    const t = briefing.top_spotlight;
+    cards.push(`
+      <article class="briefing-card spotlight" data-iso="${escapeHtml(t.iso3)}" role="button" tabindex="0">
+        <span class="briefing-kicker">${selectedDay ? "Spotlight · " + escapeHtml(formatDayLabel(selectedDay)) : "In the Spotlight"}</span>
+        <div class="briefing-title-row">
+          <span class="briefing-country">${escapeHtml(t.name)}</span>
+          <span class="briefing-metric mono">${t.share_pct.toFixed(1)}% global share</span>
+        </div>
+        <div class="briefing-detail">${t.articles} stories · ${t.publishers} publishers · ${t.regions} regions</div>
+        ${renderTopicPills(t.topics)}
+      </article>
+    `);
+  }
+
+  if (briefing.biggest_surge) {
+    const s = briefing.biggest_surge;
+    const kicker = s.mode === "trend" ? "Biggest Surge" : "Breaking Momentum";
+    cards.push(`
+      <article class="briefing-card surge" data-iso="${escapeHtml(s.iso3)}" role="button" tabindex="0">
+        <span class="briefing-kicker">${kicker}</span>
+        <div class="briefing-title-row">
+          <span class="briefing-country">${escapeHtml(s.name)}</span>
+          <span class="briefing-metric mono">${escapeHtml(s.metric_label)}</span>
+        </div>
+        <div class="briefing-detail">${escapeHtml(s.continent)} · Score ${s.score.toFixed(1)}</div>
+        ${renderTopicPills(s.topics)}
+      </article>
+    `);
+  }
+
+  if (briefing.blindspot) {
+    const b = briefing.blindspot;
+    const regText = (b.covered_by_regions || []).join(" & ") || "Regional";
+    const westLabel = b.western_publishers === 0 ? "0 in EU/NA" : `only ${b.western_publishers} in EU/NA`;
+    cards.push(`
+      <article class="briefing-card blindspot" data-iso="${escapeHtml(b.iso3)}" role="button" tabindex="0">
+        <span class="briefing-kicker">Regional Blindspot</span>
+        <div class="briefing-title-row">
+          <span class="briefing-country">${escapeHtml(b.name)}</span>
+          <span class="briefing-metric mono">${b.non_western_publishers} ${escapeHtml(regText)} pubs</span>
+        </div>
+        <div class="briefing-detail">${b.articles} stories · ${westLabel}</div>
+        ${renderTopicPills(b.topics)}
+      </article>
+    `);
+  }
+
+  container.innerHTML = cards.join("");
+  container.querySelectorAll(".briefing-card").forEach((card) => {
+    const activate = () => onSelectCountry(card.dataset.iso);
+    card.addEventListener("click", activate);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+}
+
+function updateLensHeader(lensMeta, windowKey, stats) {
+  const note = document.getElementById("lens-note");
+  const heading = document.getElementById("rainbow-heading");
+  const sub = document.getElementById("rainbow-sub");
+  if (!note || !heading || !sub) return;
+
+  if (lensMeta.key === "ALL") {
+    const pubs = stats?.active_publishers ?? 45;
+    note.textContent = `Comparing all ${pubs} worldwide publishers`;
+    heading.textContent = "Spotlight Spectrum";
+    sub.textContent = "Proportional share of worldwide news coverage. Click a country to filter stories.";
+  } else {
+    const winLabel = windowKey === "1d" ? "24h" : "7d";
+    note.textContent = `Viewing through ${lensMeta.label} newsrooms (${winLabel}) · badges show shift vs global rank`;
+    heading.textContent = `${lensMeta.label} Media Lens`;
+    sub.textContent = `Which countries ${lensMeta.label} outlets put in the spotlight. Click any row to read their stories.`;
+  }
+}
+
+function renderRainbow(rankings, selectedCountry, byContinent, lensMeta, onSelectCountry) {
   const container = document.getElementById("rainbow-list");
   if (!rankings.length) {
-    container.innerHTML = `<div class="empty-state">No countries matched for this filter and time window.</div>`;
+    container.innerHTML = `<div class="empty-state">No countries matched for this lens, filter, and time window.</div>`;
     return;
   }
 
   const maxScore = Math.max(...rankings.map((r) => r.score), 1);
   const topList = rankings.slice(0, 45);
+  const isLens = lensMeta.key !== "ALL";
+
   const html = topList
     .map((c, idx) => {
       const color = countryColor(c, idx, topList.length, byContinent);
       const pct = Math.max(4, Math.round((c.score / maxScore) * 100));
       const isSelected = selectedCountry === c.iso3;
-      let trendHtml = "";
-      if (typeof c.trend_pct === "number" && Math.abs(c.trend_pct) >= 10) {
+
+      let badgeHtml = "";
+      if (isLens && typeof c.rank_delta === "number" && Math.abs(c.rank_delta) >= 2) {
+        const cls = c.rank_delta > 0 ? "rank-delta-up" : "rank-delta-down";
+        const arrow = c.rank_delta > 0 ? "▲ +" : "▼ ";
+        badgeHtml = `<span class="rank-delta-badge ${cls} mono" title="Rank compared to global (#${c.global_rank})">${arrow}${c.rank_delta}</span>`;
+      } else if (!isLens && typeof c.trend_pct === "number" && Math.abs(c.trend_pct) >= 10) {
         const cls = c.trend_pct > 0 ? "trend-up" : "trend-down";
         const sign = c.trend_pct > 0 ? "+" : "";
-        trendHtml = `<span class="trend-badge ${cls} mono">${sign}${Math.round(c.trend_pct)}%</span>`;
+        badgeHtml = `<span class="trend-badge ${cls} mono">${sign}${Math.round(c.trend_pct)}%</span>`;
       }
+
+      const metaText = isLens
+        ? `${c.articles} articles · ${c.publishers} ${lensMeta.label} ${c.publishers === 1 ? "pub" : "pubs"}`
+        : `${c.articles} articles · ${c.publishers} publishers · ${c.regions} ${c.regions === 1 ? "region" : "regions"}`;
 
       return `
         <div class="rainbow-row ${isSelected ? "selected" : ""}" data-iso="${escapeHtml(c.iso3)}" role="button" tabindex="0">
@@ -39,13 +180,14 @@ function renderRainbow(rankings, selectedCountry, byContinent, onSelectCountry) 
           <span class="rainbow-rank mono">#${c.rank}</span>
           <div class="rainbow-name-wrap">
             <span class="rainbow-name">${escapeHtml(c.name)}</span>
-            <span class="rainbow-meta">${c.articles} articles · ${c.publishers} publishers · ${c.regions} ${c.regions === 1 ? "region" : "regions"}</span>
+            <span class="rainbow-meta">${metaText}</span>
+            ${renderTopicPills(c.topics)}
           </div>
           <div class="rainbow-bar-track" aria-hidden="true">
             <div class="rainbow-bar-inner" style="width:${pct}%;background:${color};"></div>
           </div>
           <div class="rainbow-stats">
-            ${trendHtml}
+            ${badgeHtml}
             <span class="rainbow-score mono">${c.score.toFixed(1)}</span>
             <span class="rainbow-share mono">${c.share_pct.toFixed(1)}%</span>
           </div>
@@ -71,20 +213,21 @@ function renderRainbow(rankings, selectedCountry, byContinent, onSelectCountry) 
   });
 }
 
-function renderInspector(filteredRankings, allRankings, selectedCountry, selectedDay) {
+function renderInspector(filteredRankings, allRankings, selectedCountry, selectedDay, lensMeta) {
   const inspector = document.getElementById("country-inspector");
   const heading = document.getElementById("feed-heading");
   const sub = document.getElementById("feed-subheading");
   const clearBtn = document.getElementById("clear-country-btn");
   const daySuffix = selectedDay ? ` · ${formatDayLabel(selectedDay)}` : "";
+  const lensPrefix = lensMeta.key !== "ALL" ? `${lensMeta.label} lens · ` : "";
 
   if (!selectedCountry) {
     inspector.classList.add("hidden");
     clearBtn.classList.add("hidden");
     heading.textContent = selectedDay ? `Headlines (${formatDayLabel(selectedDay)})` : "Latest Headlines";
     sub.textContent = selectedDay
-      ? `Archived stories published on ${formatDayLabel(selectedDay)}`
-      : "Substantive world stories across all tracked sources";
+      ? `${lensPrefix}Archived stories published on ${formatDayLabel(selectedDay)}`
+      : `${lensPrefix}Substantive world stories across tracked sources`;
     return;
   }
 
@@ -95,8 +238,8 @@ function renderInspector(filteredRankings, allRankings, selectedCountry, selecte
   clearBtn.classList.remove("hidden");
   heading.textContent = info ? `${info.name} Headlines${daySuffix}` : `${selectedCountry} Headlines${daySuffix}`;
   sub.textContent = info
-    ? `${info.continent} · Ranked #${info.rank} (${info.share_pct.toFixed(1)}% global share)`
-    : "Filtered stories";
+    ? `${lensPrefix}${info.continent} · Ranked #${info.rank} (${info.share_pct.toFixed(1)}% share)`
+    : `${lensPrefix}Filtered stories`;
 
   if (!info) {
     inspector.classList.add("hidden");
@@ -124,11 +267,75 @@ function renderInspector(filteredRankings, allRankings, selectedCountry, selecte
   `;
 }
 
-function renderHeadlines(items, selectedCountry, selectedDay, searchQuery, intlOnly, onSelectCountry) {
+function renderHeadlineCard(item, siblings, selectedDay) {
+  const tags = item.countries
+    .slice(0, 5)
+    .map(
+      (c) =>
+        `<button class="country-tag ${c.in_title ? "in-title" : ""}" data-iso="${escapeHtml(c.iso3)}" title="${c.in_title ? "Mentioned in headline" : "Mentioned in article"}">${escapeHtml(c.name)}</button>`
+    )
+    .join("");
+  const summary = item.summary
+    ? `<p class="headline-summary">${escapeHtml(item.summary)}</p>`
+    : "";
+  const timeText = selectedDay
+    ? `${item.day}${item.published ? " · " + item.published.slice(11, 16) + "Z" : ""}`
+    : formatRelativeTime(item.published);
+
+  let clusterHtml = "";
+  if (siblings && siblings.length > 0) {
+    const pubSet = new Set([item.publisher, ...siblings.map((s) => s.publisher)].filter(Boolean));
+    const childRows = siblings
+      .map(
+        (s) => `
+          <div class="cluster-child">
+            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
+            <span class="cluster-child-source">${escapeHtml(s.source)}</span>
+          </div>
+        `
+      )
+      .join("");
+    clusterHtml = `
+      <div class="cluster-footer">
+        <button class="cluster-toggle" type="button" aria-expanded="false">
+          <span>+${siblings.length} related ${siblings.length === 1 ? "article" : "articles"} (${pubSet.size} ${pubSet.size === 1 ? "publisher" : "publishers"}) ▾</span>
+        </button>
+        <div class="cluster-children hidden">${childRows}</div>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="headline-item">
+      <div class="headline-top">
+        <span class="headline-source">${escapeHtml(item.source)}</span>
+        <span class="mono">${escapeHtml(timeText)}</span>
+      </div>
+      <a class="headline-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+      ${summary}
+      <div class="headline-tags">${tags}</div>
+      ${clusterHtml}
+    </article>
+  `;
+}
+
+function renderHeadlines(
+  items,
+  selectedCountry,
+  selectedDay,
+  lensMeta,
+  searchQuery,
+  intlOnly,
+  groupStories,
+  onSelectCountry
+) {
   const container = document.getElementById("headlines-list");
   const q = (searchQuery || "").trim().toLowerCase();
 
   const matching = items.filter((item) => {
+    if (lensMeta.regions && !lensMeta.regions.has(item.region)) {
+      return false;
+    }
     if (selectedCountry && !item.countries.some((c) => c.iso3 === selectedCountry)) {
       return false;
     }
@@ -154,38 +361,43 @@ function renderHeadlines(items, selectedCountry, selectedDay, searchQuery, intlO
     return;
   }
 
-  container.innerHTML = matching
-    .slice(0, 80)
-    .map((item) => {
-      const tags = item.countries
-        .slice(0, 5)
-        .map(
-          (c) =>
-            `<button class="country-tag ${c.in_title ? "in-title" : ""}" data-iso="${escapeHtml(c.iso3)}" title="${c.in_title ? "Mentioned in headline" : "Mentioned in article"}">${escapeHtml(c.name)}</button>`
-        )
-        .join("");
-      const summary = item.summary
-        ? `<p class="headline-summary">${escapeHtml(item.summary)}</p>`
-        : "";
-      const timeText = selectedDay
-        ? `${item.day}${item.published ? " · " + item.published.slice(11, 16) + "Z" : ""}`
-        : formatRelativeTime(item.published);
+  let html = "";
+  if (groupStories) {
+    const groups = [];
+    const byCluster = new Map();
+    for (const item of matching) {
+      const cid = item.cluster_id || item.id;
+      if (byCluster.has(cid)) {
+        byCluster.get(cid).siblings.push(item);
+      } else {
+        const g = { lead: item, siblings: [] };
+        byCluster.set(cid, g);
+        groups.push(g);
+      }
+    }
+    html = groups
+      .slice(0, 60)
+      .map((g) => renderHeadlineCard(g.lead, g.siblings, selectedDay))
+      .join("");
+  } else {
+    html = matching
+      .slice(0, 80)
+      .map((item) => renderHeadlineCard(item, null, selectedDay))
+      .join("");
+  }
 
-      return `
-        <article class="headline-item">
-          <div class="headline-top">
-            <span class="headline-source">${escapeHtml(item.source)}</span>
-            <span class="mono">${escapeHtml(timeText)}</span>
-          </div>
-          <a class="headline-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-          ${summary}
-          <div class="headline-tags">${tags}</div>
-        </article>
-      `;
-    })
-    .join("");
+  container.innerHTML = html;
 
   container.querySelectorAll(".country-tag").forEach((btn) => {
     btn.addEventListener("click", () => onSelectCountry(btn.dataset.iso));
+  });
+
+  container.querySelectorAll(".cluster-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const children = btn.nextElementSibling;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      children.classList.toggle("hidden", expanded);
+    });
   });
 }

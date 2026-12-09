@@ -22,12 +22,17 @@ from newsroom.matcher import CountryMatcher
 from newsroom.scoring import (
     HALF_LIFE_DAYS,
     HOME_ORIGIN_DAMPENING,
+    PERSPECTIVE_LENSES,
     REGION_BREADTH_BONUS,
     TITLE_BOOST,
+    RankedCountry,
+    compute_blindspot_candidates,
     compute_cooccurrence_edges,
     compute_daily_metrics,
+    compute_perspective_rankings,
     compute_window_rankings,
 )
+from newsroom.topics import cluster_headlines, extract_country_topics
 
 log = logging.getLogger("newsroom")
 
@@ -371,8 +376,47 @@ def export_static_data(
         signals = db.fetch_signals(since_day=since_day)
 
     daily_metrics = compute_daily_metrics(signals)
+    country_kw_map = {iso3: info.keywords for iso3, info in matcher.countries.items()}
 
-    def serialize_rankings(target_day: date, window_days: int, use_decay: bool) -> list[dict]:
+    def format_ranked(
+        ranked: list[RankedCountry],
+        topics_map: dict[str, list[str]],
+        global_rank_map: dict[str, int] | None = None,
+    ) -> list[dict]:
+        items = []
+        for rank_idx, r in enumerate(ranked, start=1):
+            c_info = matcher.countries.get(r.iso3)
+            entry = {
+                "rank": rank_idx,
+                "iso3": r.iso3,
+                "iso2": c_info.iso2 if c_info else "",
+                "iso_numeric": c_info.iso_numeric if c_info else "",
+                "name": c_info.name if c_info else r.iso3,
+                "continent": c_info.continent if c_info else "Unknown",
+                "continent_code": c_info.continent_code if c_info else "UN",
+                "score": r.score,
+                "share_pct": r.share_pct,
+                "articles": r.articles_count,
+                "publishers": r.publishers_count,
+                "regions": r.regions_count,
+                "headlines": r.headline_count,
+                "international_ratio": r.international_ratio,
+                "trend_pct": r.trend_pct,
+                "topics": topics_map.get(r.iso3, [])[:3],
+            }
+            if global_rank_map is not None:
+                g_rank = global_rank_map.get(r.iso3)
+                entry["global_rank"] = g_rank
+                entry["rank_delta"] = (g_rank - rank_idx) if g_rank is not None else None
+            items.append(entry)
+        return items
+
+    def serialize_rankings(
+        target_day: date,
+        window_days: int,
+        use_decay: bool,
+        topics_map: dict[str, list[str]],
+    ) -> tuple[list[RankedCountry], list[dict]]:
         ranked = compute_window_rankings(
             signals,
             daily_metrics,
@@ -380,29 +424,118 @@ def export_static_data(
             window_days=window_days,
             use_decay=use_decay,
         )
-        items = []
-        for rank_idx, r in enumerate(ranked, start=1):
-            c_info = matcher.countries.get(r.iso3)
-            items.append(
-                {
-                    "rank": rank_idx,
-                    "iso3": r.iso3,
-                    "iso2": c_info.iso2 if c_info else "",
-                    "iso_numeric": c_info.iso_numeric if c_info else "",
-                    "name": c_info.name if c_info else r.iso3,
-                    "continent": c_info.continent if c_info else "Unknown",
-                    "continent_code": c_info.continent_code if c_info else "UN",
-                    "score": r.score,
-                    "share_pct": r.share_pct,
-                    "articles": r.articles_count,
-                    "publishers": r.publishers_count,
-                    "regions": r.regions_count,
-                    "headlines": r.headline_count,
-                    "international_ratio": r.international_ratio,
-                    "trend_pct": r.trend_pct,
+        return ranked, format_ranked(ranked, topics_map)
+
+    def build_perspectives(
+        target_day: date,
+        topics_map: dict[str, list[str]],
+        r1_global: list[dict],
+        r7_global: list[dict],
+    ) -> dict[str, dict]:
+        g_rank_1d = {r["iso3"]: r["rank"] for r in r1_global}
+        g_rank_7d = {r["iso3"]: r["rank"] for r in r7_global}
+        persp_1d = compute_perspective_rankings(signals, target_day, window_days=1, use_decay=False)
+        persp_7d = compute_perspective_rankings(signals, target_day, window_days=7, use_decay=True)
+        result: dict[str, dict] = {}
+        for lens_key, (label, regions) in PERSPECTIVE_LENSES.items():
+            result[lens_key] = {
+                "label": label,
+                "regions": sorted(regions),
+                "1d": format_ranked(persp_1d.get(lens_key, [])[:25], topics_map, g_rank_1d),
+                "7d": format_ranked(persp_7d.get(lens_key, [])[:25], topics_map, g_rank_7d),
+            }
+        return result
+
+    def build_briefing(
+        target_day: date,
+        r1_items: list[dict],
+        r7_raw: list[RankedCountry],
+        r7_items: list[dict],
+        topics_map: dict[str, list[str]],
+    ) -> dict:
+        top_spotlight = None
+        if r7_items:
+            t = r7_items[0]
+            top_spotlight = {
+                "iso3": t["iso3"],
+                "name": t["name"],
+                "continent": t["continent"],
+                "score": t["score"],
+                "share_pct": t["share_pct"],
+                "articles": t["articles"],
+                "publishers": t["publishers"],
+                "regions": t["regions"],
+                "topics": t.get("topics", []),
+            }
+
+        # Biggest Surge: prioritize positive period-over-period trend_pct; fallback to 24h velocity
+        top_iso = top_spotlight["iso3"] if top_spotlight else None
+        trend_pool = [
+            r
+            for r in r7_items
+            if r["articles"] >= 3
+            and r["publishers"] >= 2
+            and isinstance(r.get("trend_pct"), float)
+            and r["trend_pct"] > 0
+        ]
+        biggest_surge = None
+        if trend_pool:
+            non_top = [r for r in trend_pool if r["iso3"] != top_iso]
+            chosen = max(non_top or trend_pool, key=lambda r: (r["trend_pct"], r["publishers"]))
+            biggest_surge = {
+                "mode": "trend",
+                "iso3": chosen["iso3"],
+                "name": chosen["name"],
+                "continent": chosen["continent"],
+                "metric_label": f"+{round(chosen['trend_pct'])}% vs prior week",
+                "score": chosen["score"],
+                "articles": chosen["articles"],
+                "publishers": chosen["publishers"],
+                "topics": chosen.get("topics", []),
+            }
+        elif r1_items:
+            r7_by_iso = {r["iso3"]: r for r in r7_items}
+            vel_pool = []
+            for r1 in r1_items:
+                if r1["articles"] < 2 or r1["publishers"] < 2:
+                    continue
+                r7_score = r7_by_iso.get(r1["iso3"], {}).get("score", r1["score"])
+                vel = round((r1["score"] / max(r7_score, 0.01)) * 100.0, 1)
+                vel_pool.append((vel, r1))
+            non_top_v = [item for item in vel_pool if item[1]["iso3"] != top_iso]
+            candidates_v = non_top_v or vel_pool
+            if candidates_v:
+                best_vel, chosen = max(candidates_v, key=lambda x: (x[0], x[1]["publishers"], x[1]["score"]))
+                biggest_surge = {
+                    "mode": "momentum",
+                    "iso3": chosen["iso3"],
+                    "name": chosen["name"],
+                    "continent": chosen["continent"],
+                    "metric_label": f"{chosen['articles']} stories today · {chosen['publishers']} publishers",
+                    "score": chosen["score"],
+                    "articles": chosen["articles"],
+                    "publishers": chosen["publishers"],
+                    "topics": chosen.get("topics", []),
                 }
-            )
-        return items
+
+        # Regional Blindspot: strong regional coverage with <= 1 Western (EU/NA) publisher
+        blindspots = compute_blindspot_candidates(signals, r7_raw, reference_day=target_day, window_days=7)
+        blindspot = None
+        if blindspots:
+            b = blindspots[0]
+            c_info = matcher.countries.get(b["iso3"])
+            blindspot = {
+                **b,
+                "name": c_info.name if c_info else b["iso3"],
+                "continent": c_info.continent if c_info else "Unknown",
+                "topics": topics_map.get(b["iso3"], [])[:3],
+            }
+
+        return {
+            "top_spotlight": top_spotlight,
+            "biggest_surge": biggest_surge,
+            "blindspot": blindspot,
+        }
 
     def build_network(target_day: date, r7d: list[dict], r30d: list[dict]) -> dict:
         top_net_isos = {r["iso3"] for r in r7d[:30]}
@@ -439,9 +572,16 @@ def export_static_data(
             "edges": edges[:80],
         }
 
-    rankings_1d = serialize_rankings(ref_day, 1, use_decay=False)
-    rankings_7d = serialize_rankings(ref_day, 7, use_decay=True)
-    rankings_30d = serialize_rankings(ref_day, 30, use_decay=True)
+    # Fetch live headlines first so we can extract TF-IDF topics & story clusters
+    raw_headlines = db.fetch_recent_headlines(limit=500)
+    headlines = cluster_headlines(raw_headlines)
+    live_topics = extract_country_topics(headlines, country_kw_map, top_k=4)
+
+    _, rankings_1d = serialize_rankings(ref_day, 1, False, live_topics)
+    r7_raw_live, rankings_7d = serialize_rankings(ref_day, 7, True, live_topics)
+    _, rankings_30d = serialize_rankings(ref_day, 30, True, live_topics)
+    live_perspectives = build_perspectives(ref_day, live_topics, rankings_1d, rankings_7d)
+    live_briefing = build_briefing(ref_day, rankings_1d, r7_raw_live, rankings_7d, live_topics)
 
     # Export per-day Time Machine snapshots (archive/YYYY-MM-DD.json)
     signals_by_day: dict[date, list] = defaultdict(list)
@@ -449,10 +589,19 @@ def export_static_data(
         signals_by_day[sig.article_day].append(sig)
 
     for day in days_to_export:
-        day_r1 = rankings_1d if day == ref_day else serialize_rankings(day, 1, use_decay=False)
-        day_r7 = rankings_7d if day == ref_day else serialize_rankings(day, 7, use_decay=True)
-        day_r30 = rankings_30d if day == ref_day else serialize_rankings(day, 30, use_decay=True)
-        day_headlines = db.fetch_headlines_for_day(day, limit=500)
+        day_headlines = cluster_headlines(db.fetch_headlines_for_day(day, limit=500))
+        day_topics = live_topics if day == ref_day else extract_country_topics(day_headlines, country_kw_map, top_k=4)
+        if day == ref_day:
+            day_r1, day_r7_raw, day_r7, day_r30 = rankings_1d, r7_raw_live, rankings_7d, rankings_30d
+            day_perspectives = live_perspectives
+            day_briefing = live_briefing
+        else:
+            _, day_r1 = serialize_rankings(day, 1, False, day_topics)
+            day_r7_raw, day_r7 = serialize_rankings(day, 7, True, day_topics)
+            _, day_r30 = serialize_rankings(day, 30, True, day_topics)
+            day_perspectives = build_perspectives(day, day_topics, day_r1, day_r7)
+            day_briefing = build_briefing(day, day_r1, day_r7_raw, day_r7, day_topics)
+
         day_sigs = signals_by_day.get(day, [])
         day_stats = {
             "articles": len({s.article_hash for s in day_sigs}),
@@ -463,6 +612,8 @@ def export_static_data(
             "day": day.isoformat(),
             "updated_at": now_iso,
             "stats": day_stats,
+            "briefing": day_briefing,
+            "perspectives": day_perspectives,
             "rankings": {
                 "1d": day_r1,
                 "7d": day_r7,
@@ -503,6 +654,8 @@ def export_static_data(
         "reference_day": ref_day.isoformat(),
         "available_days": available_days,
         "stats": counts,
+        "briefing": live_briefing,
+        "perspectives": live_perspectives,
         "scoring_model": {
             "version": "2026.1",
             "formula": "ln(1 + A) * (1 + ln(1 + S)) * (1 + 0.25 * max(0, R - 1))",
@@ -520,8 +673,7 @@ def export_static_data(
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Headlines feed (latest 500 substantive stories)
-    headlines = db.fetch_recent_headlines(limit=500)
+    # Headlines feed (latest 500 clustered substantive stories)
     (out / "headlines.json").write_text(
         json.dumps({"updated_at": now_iso, "items": headlines}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

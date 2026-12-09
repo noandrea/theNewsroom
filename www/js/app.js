@@ -21,10 +21,12 @@ const state = {
   activeView: "spotlight",
   windowKey: "7d",
   continent: "ALL",
+  mediaLens: "ALL",
   selectedCountry: null,
   colorByContinent: false,
   searchQuery: "",
   intlOnly: false,
+  groupStories: true,
   timelineMode: "stream",
   playTimer: null,
   loadToken: 0,
@@ -56,6 +58,8 @@ function buildEffectiveData() {
     summary: {
       ...state.liveData.summary,
       reference_day: snap.day,
+      briefing: snap.briefing || state.liveData.summary.briefing,
+      perspectives: snap.perspectives || state.liveData.summary.perspectives,
       rankings: snap.rankings || state.liveData.summary.rankings,
     },
     headlines: {
@@ -338,6 +342,30 @@ function bindControls() {
     });
   });
 
+  const setMediaLens = (lensKey) => {
+    state.mediaLens = lensKey;
+    document.querySelectorAll(".lens-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lens === lensKey);
+    });
+    const url = new URL(window.location.href);
+    if (lensKey && lensKey !== "ALL") {
+      url.searchParams.set("lens", lensKey);
+    } else {
+      url.searchParams.delete("lens");
+    }
+    window.history.replaceState({}, "", url.toString());
+    renderActiveView();
+  };
+
+  document.querySelectorAll(".lens-chip").forEach((btn) => {
+    btn.addEventListener("click", () => setMediaLens(btn.dataset.lens));
+  });
+
+  document.getElementById("group-stories-toggle").addEventListener("change", (e) => {
+    state.groupStories = e.target.checked;
+    renderActiveView();
+  });
+
   document.getElementById("color-by-continent").addEventListener("change", (e) => {
     state.colorByContinent = e.target.checked;
     renderActiveView();
@@ -415,7 +443,16 @@ async function init() {
     state.data = buildEffectiveData();
     loading.classList.add("hidden");
 
-    const requestedDate = new URLSearchParams(window.location.search).get("date");
+    const params = new URLSearchParams(window.location.search);
+    const requestedLens = params.get("lens");
+    if (requestedLens && state.liveData.summary.perspectives?.[requestedLens]) {
+      state.mediaLens = requestedLens;
+      document.querySelectorAll(".lens-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lens === requestedLens);
+      });
+    }
+
+    const requestedDate = params.get("date");
     const reqIdx = requestedDate
       ? state.availableDays.findIndex((d) => d.day === requestedDate)
       : -1;

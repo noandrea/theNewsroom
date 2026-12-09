@@ -107,12 +107,28 @@
 
     <!-- VIEW 1: SPOTLIGHT (RAINBOW + LIVE HEADLINES) -->
     <section id="view-spotlight" class="view-panel active">
+      <div id="briefing-strip" class="briefing-grid"></div>
+
+      <div class="lens-bar" id="lens-bar" role="group" aria-label="Media perspective lens">
+        <span class="lens-label">Media Lens</span>
+        <div class="lens-chips" id="lens-chips">
+          <button class="lens-chip active" data-lens="ALL">All Global</button>
+          <button class="lens-chip" data-lens="EU">Europe</button>
+          <button class="lens-chip" data-lens="NA">N. America</button>
+          <button class="lens-chip" data-lens="AS">Asia-Pacific</button>
+          <button class="lens-chip" data-lens="ME">Middle East</button>
+          <button class="lens-chip" data-lens="AF">Africa</button>
+          <button class="lens-chip" data-lens="SA">Latin America</button>
+        </div>
+        <span class="lens-note" id="lens-note">Comparing all 45 worldwide publishers</span>
+      </div>
+
       <div class="spotlight-grid">
         <div class="card rainbow-card">
           <div class="card-header">
             <div>
-              <h2>Spotlight Spectrum</h2>
-              <p class="card-sub">Proportional share of worldwide news coverage. Click a country to filter stories.</p>
+              <h2 id="rainbow-heading">Spotlight Spectrum</h2>
+              <p class="card-sub" id="rainbow-sub">Proportional share of worldwide news coverage. Click a country to filter stories.</p>
             </div>
             <div class="card-controls">
               <label class="toggle-label">
@@ -138,8 +154,12 @@
           <div class="feed-controls">
             <input type="search" id="headline-search" class="search-input" placeholder="Filter headlines or sources…" aria-label="Search headlines" />
             <label class="toggle-label small">
+              <input type="checkbox" id="group-stories-toggle" checked />
+              <span>Group stories</span>
+            </label>
+            <label class="toggle-label small">
               <input type="checkbox" id="intl-only-toggle" />
-              <span>Cross-border only</span>
+              <span>Cross-border</span>
             </label>
           </div>
 
@@ -153,10 +173,22 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>Global Attention Map</h2>
-            <p class="card-sub">Choropleth shaded by Spotlight Score. Hover for breakdown, click any country to read its stories.</p>
+            <h2 id="map-heading">Global Attention Map</h2>
+            <p class="card-sub" id="map-sub">Choropleth shaded by Spotlight Score. Hover for breakdown, click any country to read its stories.</p>
           </div>
           <div id="map-legend" class="map-legend"></div>
+        </div>
+        <div class="lens-bar inline" id="map-lens-bar" role="group" aria-label="Map media perspective lens">
+          <span class="lens-label">Media Lens</span>
+          <div class="lens-chips" id="map-lens-chips">
+            <button class="lens-chip active" data-lens="ALL">All Global</button>
+            <button class="lens-chip" data-lens="EU">Europe</button>
+            <button class="lens-chip" data-lens="NA">N. America</button>
+            <button class="lens-chip" data-lens="AS">Asia-Pacific</button>
+            <button class="lens-chip" data-lens="ME">Middle East</button>
+            <button class="lens-chip" data-lens="AF">Africa</button>
+            <button class="lens-chip" data-lens="SA">Latin America</button>
+          </div>
         </div>
         <div id="world-map-container" class="viz-container map-container"></div>
       </div>

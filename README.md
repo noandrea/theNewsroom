@@ -156,11 +156,14 @@ $$\text{score}(c, d) = \ln(1 + A_{c,d}) \cdot \bigl(1 + \ln(1 + S_{c,d})\bigr) \
 
 ## Web UI & Static Hosting
 
-The frontend in `www/` provides five interactive views with dark/light theme support, `24h` / `7d` / `30d` window toggles, continent filtering, and a **Time Machine** date slider:
+The frontend in `www/` provides five interactive views with dark/light theme support, `24h` / `7d` / `30d` window toggles, continent filtering, a **Regional Media Lens**, and a **Time Machine** date slider:
 
-- **Time Machine Slider**: Scrub backward/forward across any archived day, click **Play** to animate the World Map or Spotlight Spectrum day by day, click any archived headline to open its original URL, or share a direct link via `?date=YYYY-MM-DD`.
-1. **Spotlight**: Modernized *Rainbow Spectrum* proportional bars (rainbow or continent-colored) paired with a searchable Live Headlines panel, country inspector card, and cross-border-only filter.
-2. **World Map**: Interactive D3 v7 Natural Earth choropleth (`world-atlas@2` joined by exact ISO numeric code) with zoom/pan, rich hover tooltips, and click-to-inspect.
+- **Daily Briefing Strip**: Instant 3-card briefing highlighting today's **#1 Spotlight**, **Biggest Surge / Breaking Momentum**, and **Regional Blindspot** (stories heavily covered by regional media but largely missed by EU/NA outlets).
+- **Media Perspective Lens (`?lens=EU|NA|AS|ME|AF|SA`)**: Compare the global spotlight through European, North American, Asia-Pacific, Middle Eastern, African, or Latin American newsrooms — with rank-shift badges vs global media and live World Map re-coloring.
+- **Topic Pills & Story Clustering**: Pure-Python TF-IDF keywords appear under every country row explaining *why* it's trending, while duplicate multi-publisher coverage collapses into expandable story clusters.
+- **Time Machine Slider (`?date=YYYY-MM-DD`)**: Scrub backward/forward across any archived day, click **Play** to animate the World Map or Spotlight Spectrum day by day, and click any archived headline to open its original URL.
+1. **Spotlight**: Modernized *Rainbow Spectrum* proportional bars (rainbow or continent-colored) paired with a searchable, clustered Live Headlines panel, country inspector card, and cross-border-only filter.
+2. **World Map**: Interactive D3 v7 Natural Earth choropleth (`world-atlas@2` joined by exact ISO numeric code) with zoom/pan, Media Lens switching, topic tooltips, and click-to-inspect.
 3. **Timeline**: Toggle between a 30-day **Streamgraph** and a **Country × Day Heatmap Matrix** (click any cell to jump the Time Machine to that country and day).
 4. **Relations**: Interactive D3 v7 **Co-occurrence Chord** diagram and top bilateral country pairs.
 5. **Sources & Math**: Live feed roster health table and scoring methodology breakdown.

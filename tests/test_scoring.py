@@ -7,8 +7,10 @@ import pytest
 from newsroom.scoring import (
     ArticleCountrySignal,
     article_contribution,
+    compute_blindspot_candidates,
     compute_cooccurrence_edges,
     compute_daily_metrics,
+    compute_perspective_rankings,
     compute_window_rankings,
     daily_spotlight_score,
     decay_weight,
@@ -106,3 +108,27 @@ def test_cooccurrence_edges():
     assert edges[0]["target"] == "USA"
     assert edges[0]["count"] == 2
     assert edges[0]["strength"] == pytest.approx(2 / 3, rel=1e-3)
+
+
+def test_perspective_lenses_and_blindspot_detection():
+    day = date(2026, 12, 8)
+    signals = [
+        # Sudan covered heavily by African & Middle East outlets, 0 in EU/NA
+        _sig("s1", day, "SDN", pub="africanews", region="AF", origin="COG"),
+        _sig("s2", day, "SDN", pub="allafrica", region="AF", origin="ZAF"),
+        _sig("s3", day, "SDN", pub="aljazeera", region="ME", origin="QAT"),
+        # Germany covered by European & US outlets
+        _sig("g1", day, "DEU", pub="bbc", region="EU", origin="GBR"),
+        _sig("g2", day, "DEU", pub="nytimes", region="NA", origin="USA"),
+    ]
+    perspectives = compute_perspective_rankings(signals, reference_day=day, window_days=7)
+    assert perspectives["AF"][0].iso3 == "SDN"
+    assert perspectives["EU"][0].iso3 == "DEU"
+
+    daily = compute_daily_metrics(signals)
+    ranked_7d = compute_window_rankings(signals, daily, reference_day=day, window_days=7)
+    blindspots = compute_blindspot_candidates(signals, ranked_7d, reference_day=day, window_days=7)
+    assert len(blindspots) == 1
+    assert blindspots[0]["iso3"] == "SDN"
+    assert blindspots[0]["western_publishers"] == 0
+    assert blindspots[0]["non_western_publishers"] == 3
