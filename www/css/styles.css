@@ -44,6 +44,7 @@ html, body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 .mono {
@@ -537,6 +538,8 @@ html, body {
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-header {
@@ -1039,12 +1042,13 @@ html, body {
 .feed-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 12px;
 }
 
 .search-input {
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 0;
   background: var(--bg-elev-2);
   border: 1px solid var(--border);
@@ -1320,7 +1324,7 @@ table.sources-table th {
   .spotlight-grid,
   .network-layout,
   .sources-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lens-note {
     margin-left: 0;
@@ -1331,18 +1335,101 @@ table.sources-table th {
   }
 }
 
+@media (max-width: 768px) {
+  .topbar {
+    position: static;
+  }
+  .nav-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 7px 12px;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 640px) {
-  .topbar-inner, .status-strip-inner, .main-container {
-    padding-left: 14px;
-    padding-right: 14px;
+  .topbar-inner,
+  .status-strip-inner,
+  .timebar-inner,
+  .main-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .main-container {
+    padding-top: 14px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .timebar-status,
+  .timebar-controls {
+    min-width: 0;
+    width: 100%;
+  }
+  .status-metrics {
+    gap: 10px 14px;
+  }
+  .continent-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .continent-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .continent-filters .chip {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .rainbow-row {
-    grid-template-columns: 38px 1fr auto;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+  }
+  .rainbow-rank {
+    font-size: 0.72rem;
   }
   .rainbow-bar-track {
     display: none;
   }
+  .rainbow-stats {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .rainbow-share {
+    min-width: auto;
+  }
   .country-inspector {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .search-input {
+    flex: 1 1 100%;
+  }
+  .share-popover {
+    position: fixed;
+    top: auto;
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .briefing-title-row {
+    flex-wrap: wrap;
   }
 }
