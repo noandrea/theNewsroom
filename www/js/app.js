@@ -97,8 +97,9 @@ function buildSharePayload() {
     };
     parts.push(viewNames[state.activeView] || "Global Spotlight");
     const top3 = rankings.slice(0, 3).map((r) => r.name).join(", ");
+    const pubs = state.data?.summary?.stats?.active_publishers || 58;
     text = top3
-      ? `${viewNames[state.activeView] || "Global Spotlight"}${datePart}: ${top3} lead worldwide news coverage (${winLabel}) across 45 publishers on The Newsroom.`
+      ? `${viewNames[state.activeView] || "Global Spotlight"}${datePart}: ${top3} lead worldwide news coverage (${winLabel}) across ${pubs} publishers on The Newsroom.`
       : `Which country is in the global spotlight${datePart}? Explore The Newsroom.`;
   }
 

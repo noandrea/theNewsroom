@@ -179,3 +179,27 @@ def test_multi_day_archive_snapshots_preserve_historical_state(tmp_path):
         urls = {h["url"] for h in guaranteed}
         assert "https://bbc.co.uk/japan-story" in urls
         assert "https://bbc.co.uk/brazil-story" in urls
+
+        # Removing a feed from feeds.json deactivates it without deleting historical articles
+        feeds_file.write_text(
+            json.dumps(
+                {
+                    "feeds": [
+                        {
+                            "name": "Al Jazeera",
+                            "publisher": "aljazeera",
+                            "url": "https://www.aljazeera.com/xml/rss/all.xml",
+                            "region": "ME",
+                            "origin_country": "QAT",
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        db.import_feeds(feeds_file)
+        active = db.get_active_feeds()
+        assert len(active) == 1
+        assert active[0]["publisher"] == "aljazeera"
+        # Historical BBC articles remain intact for the Time Machine
+        assert db.summary_counts()["total_articles"] == 2

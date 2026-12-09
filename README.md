@@ -3,7 +3,7 @@
 > ~~It is too complicated to know the world.~~
 > **Which country is in the global spotlight?**
 
-**The Newsroom** is an open-source global news spotlight tracker. It aggregates RSS feeds from 46 international news outlets across every inhabited continent, extracts full article text, identifies substantive country mentions, calculates a publisher-balanced **Spotlight Score**, and renders a zero-build interactive D3 v7 web interface.
+**The Newsroom** is an open-source global news spotlight tracker. It aggregates RSS feeds from 60 international news outlets across every inhabited continent, extracts full article text, identifies substantive country mentions, calculates a publisher-balanced **Spotlight Score**, and renders a zero-build interactive D3 v7 web interface.
 
 ---
 
@@ -11,7 +11,7 @@
 
 ```mermaid
 flowchart LR
-    Feeds["feeds.json (46 worldwide RSS feeds)"] --> Fetch["Async RSS Fetcher (httpx + feedparser)"]
+    Feeds["feeds.json (60 worldwide RSS feeds)"] --> Fetch["Async RSS Fetcher (httpx + feedparser)"]
     Fetch --> Extract["Async Text Extractor (trafilatura + RSS fallback)"]
     Extract --> DB["SQLite (WAL mode)"]
     Countries["countries.json (250 countries + aliases + stop-phrases)"] --> Match["Country Matcher (longest-match-first regex)"]
@@ -75,18 +75,18 @@ You can also invoke `./thenewsroom.py <command>` directly.
 
 ## Worldwide News Sources
 
-`feeds.json` ships with **46 verified English-language feeds** from **45 independent publishers**, balanced across regions:
+`feeds.json` ships with **60 verified English-language feeds** from **58 independent publishers**, balanced across regions (67% non-Western/global, only 10% North America):
 
 | Region | Sources |
 | --- | --- |
 | **Global / Multilateral (2)** | UN News, Global Voices |
-| **North America (7)** | New York Times World, NPR World, Washington Post World, PBS NewsHour World, Christian Science Monitor World, Global News World (CA), Mexico News Daily |
-| **Latin America (5)** | MercoPress, Rio Times, Buenos Aires Times, Latin America Reports, Tico Times |
-| **Europe (11)** | BBC World, The Guardian World, Deutsche Welle World, France 24, Euronews, Der Spiegel International, Politico Europe, El País English, RTÉ World, Balkan Insight, ANSA English |
-| **Middle East (4)** | Al Jazeera, Middle East Eye, The New Arab, Al-Monitor |
-| **Africa (5)** | Africanews, AllAfrica, The Africa Report, Daily Maverick, BBC Africa |
-| **Asia (9)** | South China Morning Post, Channel NewsAsia World, The Straits Times World, The Hindu International, NDTV World, Japan Today, Korea Times World, Dawn, Bangkok Post World |
-| **Oceania (3)** | ABC News Australia World, SBS News World, RNZ World |
+| **North America (6)** | New York Times World, NPR World, Washington Post World, PBS NewsHour World, Christian Science Monitor World, Global News World (CA) |
+| **Latin America (5)** | MercoPress, Rio Times, Latin America Reports, Argentina Reports, BBC Latin America |
+| **Europe (14)** | BBC World, The Guardian World, Deutsche Welle World, France 24, Euronews, Politico Europe, El País English, RTÉ World, Balkan Insight, Kyiv Post, Meduza English, Notes from Poland, ERR News Estonia, Yle News English |
+| **Middle East (7)** | Al Jazeera, The National UAE, Jerusalem Post, Daily Sabah World, Middle East Eye, The New Arab, Al-Monitor |
+| **Africa (8)** | Africanews, AllAfrica, The Africa Report, Daily Maverick, Premium Times Nigeria, Egypt Independent, Dabanga Sudan, BBC Africa |
+| **Asia (15)** | South China Morning Post, Channel NewsAsia World, The Straits Times World, The Hindu International, Hindustan Times World, Japan Times, The Diplomat, Korea Times World, Bangkok Post World, Antara News Indonesia, VNExpress International, Rappler World, Dawn, Astana Times, OC Media |
+| **Oceania (3)** | Sydney Morning Herald World, SBS News World, RNZ Pacific |
 
 ### Adding or Editing Feeds
 
@@ -217,7 +217,7 @@ make lint
 
 ```text
 .
-├── feeds.json                 # 46 verified worldwide RSS sources
+├── feeds.json                 # 60 verified worldwide RSS sources
 ├── Makefile                   # Common dev, pipeline, lint, and test targets
 ├── pyproject.toml             # Python 3.11+ package, Ruff, and Pytest config
 ├── requirements.txt           # Runtime dependencies

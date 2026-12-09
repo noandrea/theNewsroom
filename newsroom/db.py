@@ -125,8 +125,10 @@ class NewsroomDB:
         raw = json.loads(Path(feeds_path).read_text(encoding="utf-8"))
         feeds = raw.get("feeds", [])
         inserted = 0
+        imported_urls: list[str] = []
         for f in feeds:
             active = 1 if f.get("active", True) else 0
+            imported_urls.append(f["url"])
             cur = self.conn.execute(
                 """
                 INSERT INTO feeds (name, publisher, url, region, origin_country, lang, topic, active)
@@ -153,6 +155,15 @@ class NewsroomDB:
             )
             if cur.rowcount > 0:
                 inserted += 1
+
+        # Deactivate any previously imported feeds removed from feeds.json (preserving historical articles)
+        if imported_urls:
+            placeholders = ",".join("?" for _ in imported_urls)
+            self.conn.execute(
+                f"UPDATE feeds SET active = 0 WHERE url NOT IN ({placeholders})",
+                imported_urls,
+            )
+
         self.conn.commit()
         return len(feeds), inserted
 
@@ -541,6 +552,7 @@ class NewsroomDB:
             FROM feeds f
             LEFT JOIN articles a ON a.feed_id = f.feed_id
             LEFT JOIN article_country ac ON ac.article_hash = a.hash AND ac.is_substantive = 1
+            WHERE f.active = 1
             GROUP BY f.feed_id
             ORDER BY total_articles DESC, f.name ASC
             """
