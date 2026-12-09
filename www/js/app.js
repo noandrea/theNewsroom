@@ -2,14 +2,16 @@ import {
   formatDayLabel,
   formatShortDay,
   formatUpdated,
+  hideTooltip,
   loadAllData,
   loadArchiveDay,
-} from "./data.js?v=2026.2";
-import { renderNetwork } from "./views/network.js?v=2026.2";
-import { renderSources } from "./views/sources.js?v=2026.2";
-import { renderSpotlight } from "./views/spotlight.js?v=2026.2";
-import { renderTimeline } from "./views/timeline.js?v=2026.2";
-import { renderWorldMap } from "./views/worldmap.js?v=2026.2";
+  showTooltip,
+} from "./data.js?v=2026.3";
+import { renderNetwork } from "./views/network.js?v=2026.3";
+import { renderSources } from "./views/sources.js?v=2026.3";
+import { renderSpotlight } from "./views/spotlight.js?v=2026.3";
+import { renderTimeline } from "./views/timeline.js?v=2026.3";
+import { renderWorldMap } from "./views/worldmap.js?v=2026.3";
 
 const state = {
   liveData: null,
@@ -321,7 +323,68 @@ function renderActiveView() {
   }
 }
 
+function bindTooltips() {
+  let activeEl = null;
+
+  const positionFromElement = (el) => {
+    const rect = el.getBoundingClientRect();
+    showTooltip(el.dataset.tip, {
+      clientX: rect.left + rect.width / 2,
+      clientY: rect.bottom + 4,
+    });
+  };
+
+  document.addEventListener("mouseover", (e) => {
+    const tipEl = e.target.closest?.("[data-tip]");
+    if (tipEl) {
+      activeEl = tipEl;
+      showTooltip(tipEl.dataset.tip, e);
+    }
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (activeEl && activeEl.contains(e.target)) {
+      showTooltip(activeEl.dataset.tip, e);
+    }
+  });
+
+  document.addEventListener("mouseout", (e) => {
+    if (!activeEl) return;
+    const related = e.relatedTarget;
+    if (!related || !activeEl.contains(related)) {
+      activeEl = null;
+      hideTooltip();
+    }
+  });
+
+  document.addEventListener("focusin", (e) => {
+    const tipEl = e.target.closest?.("[data-tip]");
+    if (tipEl) {
+      activeEl = tipEl;
+      positionFromElement(tipEl);
+    }
+  });
+
+  document.addEventListener("focusout", () => {
+    if (activeEl) {
+      activeEl = null;
+      hideTooltip();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const tipBtn = e.target.closest?.(".info-tip");
+    if (tipBtn) {
+      e.stopPropagation();
+      e.preventDefault();
+      activeEl = tipBtn;
+      positionFromElement(tipBtn);
+    }
+  });
+}
+
 function bindControls() {
+  bindTooltips();
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
   });

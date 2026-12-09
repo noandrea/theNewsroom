@@ -1,4 +1,4 @@
-import { escapeHtml, getActiveRankings, getLensMeta, hideTooltip, showTooltip } from "../data.js?v=2026.2";
+import { escapeHtml, getActiveRankings, getLensMeta, hideTooltip, showTooltip } from "../data.js?v=2026.3";
 
 let cachedWorldTopo = null;
 

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2026.2" />
+  <link rel="stylesheet" href="css/styles.css?v=2026.3" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 </head>
@@ -85,6 +85,7 @@
       <div class="timebar-status">
         <span class="time-badge live" id="time-badge">LIVE</span>
         <strong class="time-date mono" id="time-date-label">—</strong>
+        <span class="info-tip" tabindex="0" role="button" aria-label="About Time Machine" data-tip="<strong>Time Machine</strong>Scrub backward to inspect any archived day's global rankings, map, and original clickable headlines. Press ▶ to animate day by day.">i</span>
         <span class="time-teaser" id="time-teaser"></span>
       </div>
 
@@ -110,7 +111,10 @@
       <div id="briefing-strip" class="briefing-grid"></div>
 
       <div class="lens-bar" id="lens-bar" role="group" aria-label="Media perspective lens">
-        <span class="lens-label">Media Lens</span>
+        <span class="lens-label">
+          Media Lens
+          <span class="info-tip" tabindex="0" role="button" aria-label="About Media Lens" data-tip="<strong>Regional Media Lens</strong>View the world through newsrooms from a specific region. Unlike the continent filter above (which filters countries), Media Lens filters which outlets are counted—showing what each region puts in the spotlight.">i</span>
+        </span>
         <div class="lens-chips" id="lens-chips">
           <button class="lens-chip active" data-lens="ALL">All Global</button>
           <button class="lens-chip" data-lens="EU">Europe</button>
@@ -127,7 +131,10 @@
         <div class="card rainbow-card">
           <div class="card-header">
             <div>
-              <h2 id="rainbow-heading">Spotlight Spectrum</h2>
+              <h2 class="heading-with-tip">
+                <span id="rainbow-heading">Spotlight Spectrum</span>
+                <span class="info-tip" tabindex="0" role="button" aria-label="About Spotlight Score" data-tip="<strong>Spotlight Score</strong>Ranks countries by relevance-weighted articles, independent publisher count, and cross-continental breadth. Headline mentions carry 3× weight, domestic self-coverage is dampened, and 7d/30d windows apply a 3-day recency half-life.">i</span>
+              </h2>
               <p class="card-sub" id="rainbow-sub">Proportional share of worldwide news coverage. Click a country to filter stories.</p>
             </div>
             <div class="card-controls">
@@ -153,11 +160,11 @@
 
           <div class="feed-controls">
             <input type="search" id="headline-search" class="search-input" placeholder="Filter headlines or sources…" aria-label="Search headlines" />
-            <label class="toggle-label small">
+            <label class="toggle-label small" data-tip="<strong>Group Stories</strong>Collapse multiple outlets covering the same news event into a single expandable cluster.">
               <input type="checkbox" id="group-stories-toggle" checked />
               <span>Group stories</span>
             </label>
-            <label class="toggle-label small">
+            <label class="toggle-label small" data-tip="<strong>Cross-Border Only</strong>Hide domestic self-coverage and show only international reporting from outlets outside each country.">
               <input type="checkbox" id="intl-only-toggle" />
               <span>Cross-border</span>
             </label>
@@ -179,7 +186,10 @@
           <div id="map-legend" class="map-legend"></div>
         </div>
         <div class="lens-bar inline" id="map-lens-bar" role="group" aria-label="Map media perspective lens">
-          <span class="lens-label">Media Lens</span>
+          <span class="lens-label">
+            Media Lens
+            <span class="info-tip" tabindex="0" role="button" aria-label="About Media Lens" data-tip="<strong>Regional Media Lens</strong>Recolor the map using only outlets from the selected region to see how global attention shifts by geography.">i</span>
+          </span>
           <div class="lens-chips" id="map-lens-chips">
             <button class="lens-chip active" data-lens="ALL">All Global</button>
             <button class="lens-chip" data-lens="EU">Europe</button>
@@ -258,6 +268,6 @@
     <p>The Newsroom · Open-source global news spotlight · Data refreshed from worldwide RSS feeds</p>
   </footer>
 
-  <script type="module" src="js/app.js?v=2026.2"></script>
+  <script type="module" src="js/app.js?v=2026.3"></script>
 </body>
 </html>

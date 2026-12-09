@@ -5,7 +5,7 @@ import {
   formatRelativeTime,
   getActiveRankings,
   getLensMeta,
-} from "../data.js?v=2026.2";
+} from "../data.js?v=2026.3";
 
 export function renderSpotlight(state, callbacks) {
   const {
@@ -66,7 +66,10 @@ function renderBriefing(briefing, selectedDay, onSelectCountry) {
     const t = briefing.top_spotlight;
     cards.push(`
       <article class="briefing-card spotlight" data-iso="${escapeHtml(t.iso3)}" role="button" tabindex="0">
-        <span class="briefing-kicker">${selectedDay ? "Spotlight · " + escapeHtml(formatDayLabel(selectedDay)) : "In the Spotlight"}</span>
+        <span class="briefing-kicker kicker-with-tip">
+          <span>${selectedDay ? "Spotlight · " + escapeHtml(formatDayLabel(selectedDay)) : "In the Spotlight"}</span>
+          <span class="info-tip" tabindex="0" role="button" aria-label="About In the Spotlight" data-tip="<strong>In the Spotlight</strong>The #1 country globally by Spotlight Score—combining relevance-weighted articles, independent publisher count, and cross-continental breadth.">i</span>
+        </span>
         <div class="briefing-title-row">
           <span class="briefing-country">${escapeHtml(t.name)}</span>
           <span class="briefing-metric mono">${t.share_pct.toFixed(1)}% global share</span>
@@ -80,9 +83,16 @@ function renderBriefing(briefing, selectedDay, onSelectCountry) {
   if (briefing.biggest_surge) {
     const s = briefing.biggest_surge;
     const kicker = s.mode === "trend" ? "Biggest Surge" : "Breaking Momentum";
+    const tipText =
+      s.mode === "trend"
+        ? "<strong>Biggest Surge</strong>The country with the sharpest percentage jump in Spotlight Score compared to the prior 7-day period."
+        : "<strong>Breaking Momentum</strong>The country with the strongest concentration of breaking coverage in the last 24 hours across multiple publishers.";
     cards.push(`
       <article class="briefing-card surge" data-iso="${escapeHtml(s.iso3)}" role="button" tabindex="0">
-        <span class="briefing-kicker">${kicker}</span>
+        <span class="briefing-kicker kicker-with-tip">
+          <span>${kicker}</span>
+          <span class="info-tip" tabindex="0" role="button" aria-label="About ${kicker}" data-tip="${tipText}">i</span>
+        </span>
         <div class="briefing-title-row">
           <span class="briefing-country">${escapeHtml(s.name)}</span>
           <span class="briefing-metric mono">${escapeHtml(s.metric_label)}</span>
@@ -99,7 +109,10 @@ function renderBriefing(briefing, selectedDay, onSelectCountry) {
     const westLabel = b.western_publishers === 0 ? "0 in EU/NA" : `only ${b.western_publishers} in EU/NA`;
     cards.push(`
       <article class="briefing-card blindspot" data-iso="${escapeHtml(b.iso3)}" role="button" tabindex="0">
-        <span class="briefing-kicker">Regional Blindspot</span>
+        <span class="briefing-kicker kicker-with-tip">
+          <span>Regional Blindspot</span>
+          <span class="info-tip" tabindex="0" role="button" aria-label="About Regional Blindspot" data-tip="<strong>Regional Blindspot</strong>A country receiving strong coverage from regional outlets (Africa, Asia, Middle East, or Latin America) while covered by 1 or fewer European/North American publishers.">i</span>
+        </span>
         <div class="briefing-title-row">
           <span class="briefing-country">${escapeHtml(b.name)}</span>
           <span class="briefing-metric mono">${b.non_western_publishers} ${escapeHtml(regText)} pubs</span>
@@ -112,12 +125,16 @@ function renderBriefing(briefing, selectedDay, onSelectCountry) {
 
   container.innerHTML = cards.join("");
   container.querySelectorAll(".briefing-card").forEach((card) => {
-    const activate = () => onSelectCountry(card.dataset.iso);
+    const activate = (e) => {
+      if (e.target && e.target.closest(".info-tip")) return;
+      onSelectCountry(card.dataset.iso);
+    };
     card.addEventListener("click", activate);
     card.addEventListener("keydown", (e) => {
+      if (e.target && e.target.closest(".info-tip")) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        activate();
+        onSelectCountry(card.dataset.iso);
       }
     });
   });
@@ -248,19 +265,19 @@ function renderInspector(filteredRankings, allRankings, selectedCountry, selecte
 
   inspector.classList.remove("hidden");
   inspector.innerHTML = `
-    <div class="insp-stat">
+    <div class="insp-stat" data-tip="<strong>Spotlight Score</strong>Recency-weighted prominence score for this country in the active window.">
       <span class="insp-label">Spotlight</span>
       <span class="insp-val mono">${info.score.toFixed(2)}</span>
     </div>
-    <div class="insp-stat">
+    <div class="insp-stat" data-tip="<strong>Independent Publishers</strong>Distinct news networks covering this country (multiple feeds from the same network count once).">
       <span class="insp-label">Publishers</span>
       <span class="insp-val mono">${info.publishers}</span>
     </div>
-    <div class="insp-stat">
+    <div class="insp-stat" data-tip="<strong>Headline Salience</strong>Articles mentioning this country directly in the headline out of total matched stories.">
       <span class="insp-label">Headlines</span>
       <span class="insp-val mono">${info.headlines}/${info.articles}</span>
     </div>
-    <div class="insp-stat">
+    <div class="insp-stat" data-tip="<strong>Cross-Border Share</strong>Percentage of stories published by newsrooms headquartered outside this country.">
       <span class="insp-label">Cross-Border</span>
       <span class="insp-val mono">${Math.round(info.international_ratio * 100)}%</span>
     </div>

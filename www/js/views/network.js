@@ -1,4 +1,4 @@
-import { CONTINENT_COLORS, escapeHtml, hideTooltip, showTooltip } from "../data.js?v=2026.2";
+import { CONTINENT_COLORS, escapeHtml, hideTooltip, showTooltip } from "../data.js?v=2026.3";
 
 export function renderNetwork(state, callbacks) {
   const container = document.getElementById("network-container");
