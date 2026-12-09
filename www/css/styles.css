@@ -871,7 +871,7 @@ html, body {
 .rainbow-row {
   position: relative;
   display: grid;
-  grid-template-columns: 32px minmax(120px, 1.1fr) minmax(90px, 1.6fr) auto;
+  grid-template-columns: 44px minmax(120px, 1.1fr) minmax(90px, 1.6fr) auto;
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
@@ -1321,7 +1321,7 @@ table.sources-table th {
     padding-right: 14px;
   }
   .rainbow-row {
-    grid-template-columns: 24px 1fr auto;
+    grid-template-columns: 38px 1fr auto;
   }
   .rainbow-bar-track {
     display: none;

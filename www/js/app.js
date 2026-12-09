@@ -11,7 +11,7 @@ import {
 } from "./data.js?v=2026.4";
 import { renderNetwork } from "./views/network.js?v=2026.4";
 import { renderSources } from "./views/sources.js?v=2026.4";
-import { renderSpotlight } from "./views/spotlight.js?v=2026.4";
+import { renderSpotlight } from "./views/spotlight.js?v=2026.5";
 import { renderTimeline } from "./views/timeline.js?v=2026.4";
 import { renderWorldMap } from "./views/worldmap.js?v=2026.4";
 

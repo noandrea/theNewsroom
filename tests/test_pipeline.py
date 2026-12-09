@@ -168,3 +168,14 @@ def test_multi_day_archive_snapshots_preserve_historical_state(tmp_path):
     assert snap2["headlines"][0]["url"] == "https://bbc.co.uk/brazil-story"
     # On Dec 5, Dec 1's Japan story is still within the 7-day rolling window
     assert {r["iso3"] for r in snap2["rankings"]["7d"]} == {"BRA", "JPN"}
+
+    # Even with limit=1, ensure_since_day guarantees older long-tail countries remain clickable
+    with NewsroomDB(db_path) as db:
+        guaranteed = db.fetch_recent_headlines(
+            limit=1,
+            ensure_since_day=day1.date(),
+            min_per_country=1,
+        )
+        urls = {h["url"] for h in guaranteed}
+        assert "https://bbc.co.uk/japan-story" in urls
+        assert "https://bbc.co.uk/brazil-story" in urls

@@ -411,7 +411,13 @@ class NewsroomDB:
             )
         return headlines
 
-    def fetch_recent_headlines(self, limit: int = 500) -> list[dict]:
+    def fetch_recent_headlines(
+        self,
+        limit: int = 600,
+        *,
+        ensure_since_day: date | None = None,
+        min_per_country: int = 3,
+    ) -> list[dict]:
         rows = self.conn.execute(
             """
             SELECT
@@ -436,6 +442,51 @@ class NewsroomDB:
             """,
             (limit,),
         ).fetchall()
+
+        seen_hashes = {r["hash"] for r in rows}
+
+        # Guarantee every ranked country in the window has clickable headlines even when
+        # high-volume outlets push older long-tail countries past the global limit.
+        if ensure_since_day is not None and min_per_country > 0:
+            extra_rows = self.conn.execute(
+                """
+                WITH ranked AS (
+                    SELECT
+                        a.hash,
+                        a.title,
+                        a.url,
+                        a.published,
+                        a.article_day,
+                        a.description,
+                        f.name AS source_name,
+                        f.publisher,
+                        f.region AS feed_region,
+                        f.origin_country,
+                        ROW_NUMBER() OVER (
+                            PARTITION BY ac.country_iso3
+                            ORDER BY a.published DESC
+                        ) AS rn
+                    FROM article_country ac
+                    JOIN articles a ON a.hash = ac.article_hash
+                    JOIN feeds f ON f.feed_id = a.feed_id
+                    WHERE ac.is_substantive = 1 AND ac.article_day >= ?
+                )
+                SELECT
+                    hash, title, url, published, article_day, description,
+                    source_name, publisher, feed_region, origin_country
+                FROM ranked
+                WHERE rn <= ?
+                ORDER BY published DESC
+                """,
+                (ensure_since_day.isoformat(), min_per_country),
+            ).fetchall()
+            for er in extra_rows:
+                if er["hash"] not in seen_hashes:
+                    seen_hashes.add(er["hash"])
+                    rows.append(er)
+
+            rows.sort(key=lambda r: r["published"], reverse=True)
+
         return self._hydrate_headlines(rows)
 
     def fetch_headlines_for_day(self, day: date, limit: int = 500) -> list[dict]:

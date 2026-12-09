@@ -573,8 +573,12 @@ def export_static_data(
             "edges": edges[:80],
         }
 
-    # Fetch live headlines first so we can extract TF-IDF topics & story clusters
-    raw_headlines = db.fetch_recent_headlines(limit=500)
+    # Fetch live headlines first (guaranteeing every country in the 30d window has clickable stories)
+    raw_headlines = db.fetch_recent_headlines(
+        limit=600,
+        ensure_since_day=ref_day - timedelta(days=29),
+        min_per_country=3,
+    )
     headlines = cluster_headlines(raw_headlines)
     live_topics = extract_country_topics(headlines, country_kw_map, top_k=4)
 

@@ -187,9 +187,11 @@ function renderRainbow(rankings, selectedCountry, byContinent, lensMeta, onSelec
         badgeHtml = `<span class="trend-badge ${cls} mono">${sign}${Math.round(c.trend_pct)}%</span>`;
       }
 
+      const artWord = c.articles === 1 ? "article" : "articles";
+      const pubWord = c.publishers === 1 ? "publisher" : "publishers";
       const metaText = isLens
-        ? `${c.articles} articles · ${c.publishers} ${lensMeta.label} ${c.publishers === 1 ? "pub" : "pubs"}`
-        : `${c.articles} articles · ${c.publishers} publishers · ${c.regions} ${c.regions === 1 ? "region" : "regions"}`;
+        ? `${c.articles} ${artWord} · ${c.publishers} ${lensMeta.label} ${c.publishers === 1 ? "pub" : "pubs"}`
+        : `${c.articles} ${artWord} · ${c.publishers} ${pubWord} · ${c.regions} ${c.regions === 1 ? "region" : "regions"}`;
 
       return `
         <div class="rainbow-row ${isSelected ? "selected" : ""}" data-iso="${escapeHtml(c.iso3)}" role="button" tabindex="0">
