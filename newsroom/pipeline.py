@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 
 from newsroom.db import DEFAULT_DB_PATH, NewsroomDB
 from newsroom.matcher import CountryMatcher
+from newsroom.og_card import generate_og_card
 from newsroom.scoring import (
     HALF_LIFE_DAYS,
     HOME_ORIGIN_DAMPENING,
@@ -747,6 +748,9 @@ def export_static_data(
         json.dumps({"updated_at": now_iso, "sources": sources}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+    # Social OpenGraph preview card (1200x630 PNG)
+    generate_og_card(summary, out / "og-card.png")
 
     log.info(
         "Exported static JSON to %s (%d countries in 7d, %d headlines, %d network edges, %d archive snapshots)",

@@ -79,8 +79,13 @@ def test_db_analyze_and_export_contract(tmp_path):
         export_res = export_static_data(db, output_dir=out_dir, matcher=matcher)
         assert export_res["countries_7d"] >= 2
 
-    for fname in ("summary.json", "headlines.json", "timeline.json", "network.json", "sources.json"):
+    for fname in ("summary.json", "headlines.json", "timeline.json", "network.json", "sources.json", "og-card.png"):
         assert (out_dir / fname).exists()
+
+    from PIL import Image
+
+    with Image.open(out_dir / "og-card.png") as og_img:
+        assert og_img.size == (1200, 630)
 
     summary = json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
     top_isos = [r["iso3"] for r in summary["rankings"]["7d"]]

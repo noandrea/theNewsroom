@@ -14,6 +14,7 @@ build/
 *.db-shm
 *.log
 www/data/*.json
+www/data/og-card.png
 www/data/archive/
 
 # Legacy artifacts
