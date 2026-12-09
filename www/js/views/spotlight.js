@@ -5,7 +5,7 @@ import {
   formatRelativeTime,
   getActiveRankings,
   getLensMeta,
-} from "../data.js";
+} from "../data.js?v=2026.2";
 
 export function renderSpotlight(state, callbacks) {
   const {

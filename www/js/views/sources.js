@@ -1,4 +1,4 @@
-import { escapeHtml, formatRelativeTime } from "../data.js";
+import { escapeHtml, formatRelativeTime } from "../data.js?v=2026.2";
 
 const REGION_LABELS = {
   INTL: "Global / Multilateral",
