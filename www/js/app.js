@@ -9,7 +9,7 @@ import {
   loadArchiveDay,
   showTooltip,
 } from "./data.js?v=2026.4";
-import { renderNetwork } from "./views/network.js?v=2026.4";
+import { renderNetwork } from "./views/network.js?v=2026.9";
 import { renderSources } from "./views/sources.js?v=2026.4";
 import { renderSpotlight } from "./views/spotlight.js?v=2026.8";
 import { renderTimeline } from "./views/timeline.js?v=2026.4";
